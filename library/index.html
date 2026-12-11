@@ -11,7 +11,7 @@
    IDEA: lab index cards on a dotted workbench mat
    PICTURE: drawn bench with 3D cube, manual, worksheet and screen
    COLOUR and TYPE: cream mat, paper cards, lab orange; Chakra Petch titles, JetBrains Mono numbers, Anuphan body
-   LAYOUT: title + picture, course chips, one card per course with four kind rows */
+   LAYOUT: title + picture, course chips grouped as in the ปวส. 2567 civil curriculum, one card per course with four kind rows, courses without media listed per group */
 :root{color-scheme:light;
 --bg:#f6efe3;--dot:rgba(120,90,50,.13);
 --paper:#fffaf2;--ink:#23272b;--mute:#6d6a64;
@@ -29,10 +29,10 @@ h1,h2,h3{font-family:"Chakra Petch",Anuphan,sans-serif;font-weight:700;line-heig
 .hero h1{font-size:clamp(30px,4.4vw,46px)}.hero h1 em{font-style:normal;color:var(--acc)}
 .hero p{color:var(--mute);max-width:34em;margin:12px 0 22px}
 .hero svg{width:100%;height:auto;display:block}
-.nav{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 6px}
-.nav a{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
-.nav a:hover,.nav a:focus-visible{border-color:var(--acc);outline:none}
-.nav b{font:700 13px "JetBrains Mono",monospace;color:var(--acc)}
+.nav{padding:18px 0 6px}
+.navg a{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.navg a:hover,.navg a:focus-visible{border-color:var(--acc);outline:none}
+.navg b{font:700 13px "JetBrains Mono",monospace;color:var(--acc)}
 main{padding:clamp(20px,3vw,36px) max(5vw,16px) 56px}
 .course{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 auto 20px;max-width:1180px;overflow:hidden;scroll-margin-top:16px;box-shadow:0 10px 30px -12px var(--shadow)}
 .ch{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
@@ -55,6 +55,19 @@ main{padding:clamp(20px,3vw,36px) max(5vw,16px) 56px}
 .labs a:hover,.labs a:focus-visible{border-color:var(--acc);outline:none}
 .labs b{font:700 15px "JetBrains Mono",monospace;color:var(--acc);min-width:1.6em}
 .none{color:var(--mute);font-size:15px;padding-top:9px}
+.sec{max-width:1180px;margin:8px auto 18px;scroll-margin-top:16px}
+.sec>h2{font-size:clamp(24px,3vw,32px);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.sec>h2 small,.grp h3 small{font:500 14px Anuphan,sans-serif;color:var(--mute)}
+.sec>p{color:var(--mute);margin:6px 0 0;font-size:15px}
+.grp{max-width:1180px;margin:26px auto 14px;scroll-margin-top:16px}
+.grp h3{font-size:clamp(19px,2.2vw,23px);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:12px;border-left:4px solid var(--acc)}
+.soon{max-width:1180px;margin:0 auto 22px;background:rgba(255,250,242,.7);border:1px dashed var(--line);border-radius:14px;padding:12px 16px}
+.soon p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.soon ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.soon li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mute);background:var(--paper)}
+.soon li b{font:700 12px "JetBrains Mono",monospace;margin-right:6px}
+.navg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+.navg>span{font-weight:600;font-size:14px;color:var(--mute);flex-basis:100%}
 .note{max-width:1180px;margin:8px auto 0;color:var(--mute);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:440px}.row{grid-template-columns:1fr;gap:8px}}
@@ -82,7 +95,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
  <nav class="nav" id="nav" aria-label="รายวิชา"></nav>
 </div></header>
 <main id="main"></main>
-<footer>อัปเดต 7 ธันวาคม 2569</footer>
+<footer>อัปเดต 11 ธันวาคม 2569 · จัดหมวดตามหลักสูตร ปวส. 2567 สาขาวิชาโยธา</footer>
 <script>
 {
 const D=id=>'https://drive.google.com/file/d/'+id+'/view',F=id=>'https://drive.google.com/drive/folders/'+id,
@@ -179,6 +192,15 @@ const C=[
  ws:[{t:'รวมใบงาน 1–13',s:'PDF 26 หน้า',u:D('1mpIItSVD3w4OIJUnt91RDPJtQozX1CmQ')},{t:'โฟลเดอร์ใบงานแยกใบ',u:F('1IpwYokBBYfQ-EM-bZs3fMSdED_AQ3ReM')}],
  sl:[{t:'สไลด์การสอน',s:'PDF 124 สไลด์',u:D('1QKvGdWX-e1XTtSossyA4Zhv6h_crnoz1')}]}
 ];
+// โครงสร้างหลักสูตร ปวส. 2567 สาขาวิชาโยธา (สอศ.)
+const S=[
+ {id:'s-pro',h:'หมวดวิชาสมรรถนะวิชาชีพ',s:'ไม่น้อยกว่า 62 หน่วยกิต',g:[
+  {id:'g-base',t:'กลุ่มสมรรถนะวิชาชีพพื้นฐาน',s:'17 หน่วยกิต',c:[['30001-1001','การเป็นผู้ประกอบการ'],['30001-1002','องค์การและการบริหารงานคุณภาพ'],['30001-1003','การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ'],['30100-1005','กฎหมายในงานอาชีพอุตสาหกรรมก่อสร้าง'],['30100-1014','กลศาสตร์วิศวกรรม'],['30100-1015','ความแข็งแรงของวัสดุ']]},
+  {id:'g-core',t:'กลุ่มสมรรถนะวิชาชีพเฉพาะ · วิชาบังคับ',s:'เรียนทุกวิชา 30121-2001 ถึง 30121-2008',c:[['30121-2001','ทฤษฎีโครงสร้าง'],['30121-2002','การทดสอบวัสดุงานโยธา'],['30121-2003','คอนกรีตเทคโนโลยี'],['30121-2004','ปฐพีกลศาสตร์'],['30121-2005','การเขียนแบบโยธาด้วยคอมพิวเตอร์'],['30121-2006','การประมาณราคางานโยธา'],['30121-2007','การออกแบบโครงสร้างคอนกรีตเสริมเหล็ก'],['30121-2008','การสำรวจเส้นทาง']]},
+  {id:'g-elec',t:'กลุ่มสมรรถนะวิชาชีพเฉพาะ · วิชาเลือก',s:'เลือกเรียนจนกลุ่มวิชาชีพเฉพาะครบไม่น้อยกว่า 45 หน่วยกิต',c:[['30121-2009','การควบคุมและวางแผนการก่อสร้างงานโยธา'],['30121-2010','เทคนิคงานโยธา'],['30121-2011','วิศวกรรมการทาง'],['30121-2012','วิศวกรรมฐานราก'],['30121-2013','งานโยธา'],['30121-2014','การออกแบบโครงสร้างไม้และเหล็ก'],['30121-2015','วัสดุงานทางและการทดสอบ'],['30121-2016','การวิเคราะห์โครงสร้าง'],['30121-2017','การสำรวจเพื่อการก่อสร้างงานโยธา'],['30121-2018','ระบบสุขาภิบาล'],['30121-2019','เทคโนโลยีเครื่องจักรกลงานโยธา'],['30121-2020','ชลศาสตร์'],['30121-2021','ความปลอดภัยในการปฏิบัติงานโยธา'],['30121-2022','นวัตกรรมชิ้นส่วนงานโครงสร้าง'],['30121-2023','เทคโนโลยีการสำรวจโยธา'],['30121-2024','หุ่นจำลองทางด้านงานโยธา'],['30121-2025','นวัตกรรมทางเทคโนโลยีโยธาในการออกแบบ'],['30121-2026','โครงงานด้านโยธา'],['30121-2027','โครงงานด้านโยธา 1'],['30121-2028','โครงงานด้านโยธา 2']]}]},
+ {id:'s-prep',h:'รายวิชาปรับพื้นฐานวิชาชีพ',s:'15 หน่วยกิต',p:'สำหรับผู้เข้าเรียนที่จบ ม.6 หรือ ปวช. สาขาอื่นที่ไม่มีพื้นฐานวิชาชีพ',g:[
+  {id:'g-prep',c:[['30121-0001','กลศาสตร์โครงสร้าง'],['30121-0002','วัสดุก่อสร้าง'],['30121-0003','เทคนิคการก่อสร้างงานโยธา'],['30121-0004','พื้นฐานการประมาณราคางานโยธา'],['30121-0005','พื้นฐานงานโยธา']]}]}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lk=l=>`<a class="btn${l.main?' main':''}" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}${l.s?` <small>${esc(l.s)}</small>`:''}${l.lock?' <span class="lock">ยังไม่แชร์</span>':''}</a>`;
 const row=(k,inner)=>`<div class="row"><div class="kind">${IC[k]}${K[k]}</div><div>${inner}</div></div>`;
@@ -190,8 +212,15 @@ function three(c){
  return row('3d',`<div class="links"><a class="btn main" href="${esc(t.base+1)}" target="_blank" rel="noopener">${esc(t.title)} <small>เริ่มที่ 1</small></a></div><div class="labs">${chips}</div>`);
 }
 const list=(k,a)=>row(k,a.length?`<div class="links">${a.map(lk).join('')}</div>`:'<div class="none">ยังไม่มี</div>');
-document.getElementById('nav').innerHTML=C.map(c=>`<a href="#${c.id}"><b>${c.code}</b> ${esc(c.name)}</a>`).join('');
-document.getElementById('main').innerHTML=C.map(c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}</section>`).join('');
+const BY=Object.fromEntries(C.map(c=>[c.code,c]));
+const card=c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}</section>`;
+const has=g=>g.c.filter(([k])=>BY[k]),miss=g=>g.c.filter(([k])=>!BY[k]);
+const gname=(x,g)=>g.t||x.h;
+document.getElementById('nav').innerHTML=S.flatMap(x=>x.g.map(g=>{const h=has(g);return `<div class="navg"><span>${esc(gname(x,g))}</span>${h.length?h.map(([k])=>`<a href="#${BY[k].id}"><b>${k}</b> ${esc(BY[k].name)}</a>`).join(''):`<a href="#${g.id}">ยังไม่มีสื่อ ดูรายวิชา</a>`}</div>`})).join('');
+document.getElementById('main').innerHTML=S.map(x=>`<div class="sec" id="${x.id}"><h2>${esc(x.h)} <small>${esc(x.s)}</small></h2>${x.p?`<p>${esc(x.p)}</p>`:''}</div>`+x.g.map(g=>{const h=has(g),m=miss(g);
+ return (g.t?`<div class="grp" id="${g.id}"><h3>${esc(g.t)} <small>${esc(g.s)} · มีสื่อ ${h.length} จาก ${g.c.length} วิชา</small></h3></div>`:`<div class="grp" id="${g.id}"></div>`)
+ +h.map(([k])=>card(BY[k])).join('')
+ +(m.length?`<div class="soon"><p>${h.length?'วิชาในกลุ่มนี้ที่ยังไม่มีสื่อ':'ยังไม่มีสื่อ'}</p><ul>${m.map(([k,n])=>`<li><b>${k}</b>${esc(n)}</li>`).join('')}</ul></div>`:'');}).join('')).join('');
 }
 </script>
 <!--SIG-FOOTER--><footer style="text-align:center;padding:20px 12px 28px;color:#6d6a64;font:14px/1.5 Anuphan,'Noto Sans Thai',sans-serif;border-top:1px solid #d9cbb2;margin-top:24px">นายจักรพงษ์ ศิริชัยราวรรณ์ · แผนกวิชาโยธา วิทยาลัยเทคนิคสกลนคร</footer><!--/SIG-FOOTER--></body>
