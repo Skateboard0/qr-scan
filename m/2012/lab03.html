@@ -375,7 +375,7 @@ return {
     {p: () => new THREE.Vector3(XC + M.B / 2 * k, yb() - calc(M).qmax * dia.s - .05, M.B * k / 2 + .05), t: () => `qmax = ${f2(calc(M).qmax)} kPa`, c: () => '#e8692c', hl: true},
     {p: () => new THREE.Vector3(XC - M.B / 2 * k, yb() - Math.max(0, calc(M).qmin) * dia.s - .05, M.B * k / 2 + .05), t: () => calc(M).lift ? 'ฐานยกตัว q = 0' : `qmin = ${f2(calc(M).qmin)} kPa`, c: () => calc(M).lift ? '#c8452f' : '#e8692c'},
     {p: () => new THREE.Vector3(XC + M.B / 2 * k + .2, Y0 + .1, .2), t: () => `B = ${M.B} m · B/6 = ${f3(M.B / 6)} m`, c: () => '#1f6f78'}],
-   update(n) { M = Object.assign({}, n); const r = calc(n), Bs = n.B * k, y = yb(), z = Bs / 2 + .03; dia.s = .9 / 400;
+   update(n) { M = Object.assign({}, n); const r = calc(n), Bs = n.B * k, y = yb(), z = Bs / 2 + .03; dia.s = Math.min(.9 / 400, (y - .08) / Math.max(1, r.qmax));
     ft.set(XC, y, Bs, .5 * k, .4 * k, Y0 + 1.1);
     const q = x => { const xx = x + n.B / 2; return r.lift ? Math.max(0, r.qmax * (1 - (n.B - xx) / r.Lc)) : r.qmin + (r.qmax - r.qmin) * xx / n.B; };
     const pts = []; for (let i = 0; i <= 40; i++) { const x = -n.B / 2 + n.B * i / 40; pts.push([XC + x * k, -q(x) * dia.s]); }

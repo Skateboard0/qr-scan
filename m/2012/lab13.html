@@ -349,13 +349,13 @@ const CFG = (() => {
 const {f2, f1, C} = SL;
 const calc = m => SL.group(m);
 const X = {P: 1400, My: 180, m: 2, nn: 3, s: 1.2, D: .3, Qa: 300}, R = calc(X);
-const k = .55, Y0 = 1.5, PL = 1.6, PW = .3 * k;
-let M = {}, RED, Bk, cap, col, piles = [], rx = [], pA, mA = [];
+const k = .55, Y0 = 1.9, PL = 1.4, PW = .3 * k;
+let M = {}, ZC = .5, RED, Bk, cap, col, piles = [], rx = [], pA, mA = [];
 return {
  n: 13, title: 'ฐานรากกลุ่มเสาเข็ม',
  intro: 'ทำ 3 ด่าน: สังเกตแรงในเข็มแต่ละต้นเมื่อมีโมเมนต์ · แบบฝึกหัดตามใบงาน · คำถามแนวคิด แล้วส่งผล',
  model: {P: 900, My: 120, m: 2, nn: 2, s: 1.2, D: .3, Qa: 238},
- view: {pos: [2.6, 3.6, 6.4], target: [0, .9, 0], min: 2.4, max: 14, table: [7, 3.8]},
+ view: {pos: [2.6, 3.8, 7.0], target: [0, 1.3, .3], min: 2.4, max: 14, table: [7, 3.8]},
  main: `แบบฝึกหัด P ${X.P} kN My ${X.My} kN·m เข็ม ${X.m}×${X.nn} → Qmax = ${f2(R.Qmax)} · Qmin = ${f2(R.Qmin)} · Qg = ${f2(R.Qg)} kN`,
  ctl: [{k: 'P', type: 'range', label: 'แรงในแนวดิ่ง P', min: 400, max: 2000, step: 50, unit: 'kN'},
        {k: 'My', type: 'range', label: 'โมเมนต์ My', min: 0, max: 400, step: 10, unit: 'kN·m'},
@@ -366,26 +366,26 @@ return {
  freeAsk: 'เพิ่มโมเมนต์จนเข็มด้านหนึ่งรับแรงเกิน Q<sub>a</sub> (แท่งเป็นสีแดง) แล้วลองเพิ่มระยะห่าง s หรือจำนวนเข็ม ดูว่าแก้ได้หรือไม่ และประสิทธิภาพกลุ่มเข็ม E เปลี่ยนอย่างไร',
  freeExtra: `<p class="note">Q<sub>i</sub> = P/n ± M<sub>y</sub>x<sub>i</sub>/Σx² · θ = tan⁻¹(D/s) · E = 1 − θ[(n−1)m + (m−1)n]/(90mn) (สูตร Converse–Labarre) · Q<sub>g</sub> = E·n<sub>รวม</sub>·Q<sub>a</sub> · เข็ม D 0.30 m Q<sub>a</sub> 300 kN ต่อต้นในโมเดลอิสระ</p>`,
  build(api) { const {THREE, box, mat, MAT} = api;
-  Bk = SL.soilBlock(api, {x0: -2.6, x1: 2.6, Y0, k: PL / 6, dz: 3}); Bk.set([{h: 6, c: C.stiff}], null);
+  Bk = SL.soilBlock(api, {x0: -2.6, x1: 2.6, Y0, k: PL / 6, dz: 1.5}); Bk.set([{h: 6, c: C.stiff}], null);
   cap = box(1, .4 * k, 1, MAT.concrete()); col = box(.35 * k, .9, .35 * k, MAT.concrete());
   RED = mat(C.load); for (let i = 0; i < 9; i++) { const pp = box(PW, PL, PW, MAT.concrete()); pp.userData.m = pp.material; piles.push(pp); rx.push(SL.arrow(api, C.react, .03)); }
   pA = SL.arrow(api, C.load, .06); for (let i = 0; i < 2; i++) mA.push(SL.arrow(api, C.load, .04));
   const over = () => calc(M).Qmax > M.Qa;
-  return {legend: `<b id="rdo"></b>ลูกศรเขียวน้ำเงินใต้เข็ม = แรงในเข็มแต่ละต้น (ยาวมาก = แรงมาก) · ลูกศรแดงคู่บนฐาน = ทิศของโมเมนต์ M<sub>y</sub> · เข็มสีแดง = แรงเกิน Q<sub>a</sub>`,
+  return {legend: `<b id="rdo"></b>ดินถูกตัดเป็นฉากหลัง เข็มทั้งกลุ่มแสดงไว้ด้านหน้า · ลูกศรเขียวน้ำเงินใต้เข็ม = แรงในเข็มแต่ละต้น (ยาวมาก = แรงมาก) · ลูกศรแดงคู่บนฐาน = ทิศของโมเมนต์ M<sub>y</sub> · เข็มสีแดง = แรงเกิน Q<sub>a</sub>`,
    callouts: [
-    {p: () => { const r = calc(M); return new THREE.Vector3(r.xm * k, Y0 - .3 * k - PL - .45, 0); }, t: () => `Qmax = ${f2(calc(M).Qmax)} kN`, c: () => over() ? '#c8452f' : '#1f6f78', hl: true},
-    {p: () => { const r = calc(M); return new THREE.Vector3(-r.xm * k, Y0 - .3 * k - PL - .3, 0); }, t: () => `Qmin = ${f2(calc(M).Qmin)} kN`, c: () => '#1f6f78'},
-    {p: () => new THREE.Vector3(0, Y0 + 1.5, 0), t: () => `P ${M.P} kN · My ${M.My} kN·m`, c: () => '#c8452f'},
-    {p: () => new THREE.Vector3(0, Y0 + .1, (M.m - 1) / 2 * M.s * k + .4), t: () => `θ ${f2(calc(M).th)}° · E = ${calc(M).E.toFixed(3)} · Qg ${f2(calc(M).Qg)} kN`, c: () => '#1f6f78'}],
-   update(n) { M = Object.assign({}, n); const r = calc(n), W = ((n.nn - 1) * n.s + 1) * k, Dz = ((n.m - 1) * n.s + 1) * k, yc = Y0 + .1;
-    cap.scale.set(W, 1, Dz); cap.position.set(0, yc, 0); col.position.set(0, yc + .2 * k + .45, 0);
-    const pb = yc - .2 * k, rows = []; for (let rr = 0; rr < n.m; rr++) for (let i = 0; i < n.nn; i++) rows.push((rr - (n.m - 1) / 2) * n.s * k);
+    {p: () => { const r = calc(M); return new THREE.Vector3(r.xm * k, Y0 - .1 - PL - .25, ZC); }, t: () => `Qmax = ${f2(calc(M).Qmax)} kN`, c: () => over() ? '#c8452f' : '#1f6f78', hl: true},
+    {p: () => { const r = calc(M); return new THREE.Vector3(-r.xm * k, Y0 - .1 - PL - .15, ZC); }, t: () => `Qmin = ${f2(calc(M).Qmin)} kN`, c: () => '#1f6f78'},
+    {p: () => new THREE.Vector3(0, Y0 + 1.5, ZC), t: () => `P ${M.P} kN · My ${M.My} kN·m`, c: () => '#c8452f'},
+    {p: () => new THREE.Vector3(0, Y0 + .1, ZC + (M.m - 1) / 2 * M.s * k + .4), t: () => `θ ${f2(calc(M).th)}° · E = ${calc(M).E.toFixed(3)} · Qg ${f2(calc(M).Qg)} kN`, c: () => '#1f6f78'}],
+   update(n) { M = Object.assign({}, n); const r = calc(n), W = ((n.nn - 1) * n.s + 1) * k, Dz = ((n.m - 1) * n.s + 1) * k, yc = Y0 + .1; ZC = Dz / 2 - .25;
+    cap.scale.set(W, 1, Dz); cap.position.set(0, yc, ZC); col.position.set(0, yc + .2 * k + .45, ZC);
+    const pb = yc - .2 * k, rows = []; for (let rr = 0; rr < n.m; rr++) for (let i = 0; i < n.nn; i++) rows.push(ZC + (rr - (n.m - 1) / 2) * n.s * k);
     piles.forEach((p, i) => { const on = i < r.n; p.visible = on; rx[i].visible = on; if (!on) return; const x = r.xs[i] * k, z = rows[i], Q = r.Q(r.xs[i]);
       p.position.set(x, pb - PL / 2, z); p.material = Q > n.Qa ? RED : p.userData.m;
-      rx[i].put(x, pb - PL - .02, z, .1 + Math.max(0, Q) / 400 * .45, 'up'); });
-    pA.put(0, yc + .2 * k + .95, 0, .35 + n.P / 2000 * .45, 'down');
+      rx[i].put(x, pb - PL - .02, z, .08 + Math.min(400, Math.max(0, Q)) / 400 * .2, 'up'); });
+    pA.put(0, yc + .2 * k + .95, ZC, .35 + n.P / 2000 * .45, 'down');
     const mm = n.My / 400 * .4; mA[0].visible = mA[1].visible = n.My > 0;
-    mA[0].put(W / 2 - .1, yc + .45, Dz / 2 + .05, .12 + mm, 'down'); mA[1].put(-W / 2 + .1, yc + .2 * k + .02, Dz / 2 + .05, .12 + mm, 'up');
+    mA[0].put(W / 2 - .1, yc + .45, ZC + Dz / 2 + .05, .12 + mm, 'down'); mA[1].put(-W / 2 + .1, yc + .2 * k + .02, ZC + Dz / 2 + .05, .12 + mm, 'up');
     const e = document.getElementById('rdo'); if (e) e.textContent = `Qmax ${f2(r.Qmax)} kN ${r.Qmax > n.Qa ? '(เกิน Qa) ' : ''}`; },
    frame() {}}; },
  example: {model: {P: 900, My: 120, m: 2, nn: 2, s: 1.2, D: .3, Qa: 238}},

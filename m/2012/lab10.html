@@ -349,14 +349,14 @@ const CFG = (() => {
 const {f2, f3, f4, C} = SL;
 const calc = m => SL.wall(m);
 const X = {Hs: 4.5, tb: .5, toe: .7, ts: .3, heel: 2.2, g: 17, phi: 32, mu: .55}, R = calc(X);
-const k = .4, XT = -2.4, YB = .06;
+const k = .4, XT = -2.4, YB = .7;
 const st = (v, lim) => v >= lim ? 'ผ่าน' : 'ไม่ผ่าน';
 let M = {}, Bk, stem, base, front, dA, dB, aPa, aW = [];
 return {
  n: 10, title: 'การตรวจเสถียรภาพของกำแพงกันดินแบบยื่น',
  intro: 'ทำ 3 ด่าน: สังเกตเสถียรภาพกำแพงกันดินเมื่อเปลี่ยนขนาด · แบบฝึกหัดตรวจการพลิก การเลื่อน แรงดันใต้ฐานตามใบงาน · คำถามแนวคิด แล้วส่งผล',
  model: {Hs: 3.6, tb: .4, toe: .6, ts: .3, heel: 1.9, g: 18, phi: 30, mu: .5},
- view: {pos: [-.2, 3.0, 7.6], target: [-.8, 1.2, -.2], min: 2.4, max: 14, table: [7.2, 3.6]},
+ view: {pos: [-.2, 3.4, 7.8], target: [-.8, 1.6, -.2], min: 2.4, max: 14, table: [7.2, 3.6]},
  main: `แบบฝึกหัด สูงรวม ${X.Hs + X.tb} m ฐาน ${X.toe + X.ts + X.heel} m → FSOT = ${f2(R.FSo)} · FSs = ${f2(R.FSs)} · qmax = ${f2(R.qx)} · qmin = ${f2(R.qn)} kPa`,
  ctl: [{k: 'Hs', type: 'range', label: 'ลำตัวกำแพงสูง', min: 3, max: 6, step: .1, unit: 'm'},
        {k: 'heel', type: 'range', label: 'ส้นยาว', min: 1, max: 3, step: .1, unit: 'm'},
@@ -366,7 +366,7 @@ return {
  freeAsk: 'ลองยืดส้นให้ยาวขึ้น ดูน้ำหนักดินบนส้น (W3) ช่วยต้านการพลิกและการเลื่อน แล้วลองเพิ่มความสูงกำแพงจน FS ไม่ผ่าน',
  freeExtra: `<p class="note">P<sub>a</sub> = ½K<sub>a</sub>γH² บนระนาบดิ่งผ่านปลายส้น · M<sub>O</sub> = P<sub>a</sub>H/3 · FS<sub>OT</sub> = ΣM<sub>R</sub>/M<sub>O</sub> ≥ 2 · FS<sub>s</sub> = μΣW/P<sub>a</sub> ≥ 1.5 · e = B/2 − (ΣM<sub>R</sub> − M<sub>O</sub>)/ΣW ≤ B/6 · คอนกรีต 24 kN/m³ · ไม่คิดแรงดันดินเชิงรับหน้านิ้ว</p>`,
  build(api) { const {THREE, box, MAT} = api; const conc = MAT.concrete();
-  Bk = box(1, 1, 1.5, api.mat(C.fill, {roughness: .95})); stem = box(1, 1, 1.5, conc); base = box(1, 1, 1.5, conc); front = box(1, 1, 1.5, api.mat(C.sand, {roughness: .95}));
+  Bk = box(1, 1, 1.5, api.mat(C.fill, {roughness: .95})); stem = box(1, 1, 1.5, conc); base = box(1, 1, 1.5, conc); front = box(1, 1, 1.5, api.mat(C.sand, {roughness: .95})); { const fd = box(5.2, YB, 1, api.mat(C.stiff, {roughness: .95})); fd.position.set(-.2, YB / 2, -.75); }
   dA = SL.profile(api, C.eff, 0, 2, .03, .6); dB = api.makeDiagram(C.react, .6);
   aPa = SL.arrow(api, C.load, .045); for (let i = 0; i < 3; i++) aW.push(SL.arrow(api, 0x6d6a64, .03));
   const xs = x => XT + x * k;
@@ -384,7 +384,7 @@ return {
     const yf = YB + n.tb * k, XE = 2.5; Bk.scale.set(XE - x0, top - yf, 1); Bk.position.set((XE + x0) / 2, (top + yf) / 2, -.75);
     dA.position.set(xe, top, .03); const sA = .9 / (r.Ka * n.g * 7), P = []; for (let i = 0; i <= 20; i++) { const z = r.H * i / 20; P.push([z * k, r.Ka * n.g * z * sA]); } dA.draw(P);
     aPa.put(xe + .02, YB + H / 3, .3, .3 + Math.min(1, r.Pa / 120) * .6, 'left');
-    dB.s = .6 / 150; dB.position.set(0, YB, .03); const Q = []; for (let i = 0; i <= 20; i++) { const x = r.B * i / 20; Q.push([xs(x), -(r.qx + (r.qn - r.qx) * x / r.B) * dB.s]); } dB.draw(Q);
+    dB.s = Math.min(.6 / 150, (YB - .06) / Math.max(1, r.qx)); dB.position.set(0, YB, .03); const Q = []; for (let i = 0; i <= 20; i++) { const x = r.B * i / 20; Q.push([xs(x), -(r.qx + (r.qn - r.qx) * x / r.B) * dB.s]); } dB.draw(Q);
     [[r.W1, r.x1, YB + (n.tb + n.Hs / 2) * k], [r.W2, r.x2, YB + n.tb * k / 2], [r.W3, r.x3, YB + (n.tb + n.Hs / 2) * k]].forEach(([w, x, y], i) => aW[i].put(xs(x), y, .2, .15 + Math.min(1, w / 200) * .45, 'down'));
     const e = document.getElementById('rdo'); if (e) e.textContent = `FSOT ${f2(r.FSo)} · FSs ${f2(r.FSs)} `; },
    frame() {}}; },
