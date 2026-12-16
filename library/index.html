@@ -327,5 +327,27 @@ document.getElementById('main').innerHTML=S.map(x=>`<div class="sec" id="${x.id}
  +(m.length?`<div class="soon"><p>${h.length?'วิชาในกลุ่มนี้ที่ยังไม่มีสื่อ':'ยังไม่มีสื่อ'}</p><ul>${m.map(([k,n])=>`<li><b>${k}</b>${esc(n)}</li>`).join('')}</ul></div>`:'');}).join('')).join('');
 }
 </script>
+<!--TO-TOP--><script>
+/* ปุ่มกลับขึ้นบนสุด มุมขวาล่าง · เปิดตรง = ปุ่มในหน้านี้ · อยู่ในแท็บคลังสื่อของหน้าตรวจงาน = วางปุ่มบนหน้าแม่ */
+(function(){
+  var css='position:fixed;right:16px;bottom:20px;z-index:2147483001;width:48px;height:48px;border-radius:50%;border:1px solid #d9cbb2;'+
+    'background:#e8692c;color:#fff;font:700 22px/1 sans-serif;box-shadow:0 3px 10px rgba(80,55,20,.3);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0';
+  var W=window, D=document, fr=null;
+  try{ if(window.frameElement && window.parent && window.parent.document){ W=window.parent; D=W.document; fr=window.frameElement; } }catch(e){ W=window; D=document; fr=null; }
+  var old=D.getElementById('libToTop'); if(old) old.remove();
+  var b=D.createElement('button');
+  b.id='libToTop'; b.type='button'; b.title='กลับขึ้นบนสุด'; b.setAttribute('aria-label','กลับขึ้นบนสุด');
+  b.style.cssText=css; b.textContent='↑';
+  b.onclick=function(){ W.scrollTo({top:0,behavior:'smooth'}); };
+  D.body.appendChild(b);
+  function upd(){
+    var vis = !fr || (fr.isConnected && fr.offsetParent!==null);
+    b.style.display = (vis && (W.pageYOffset||D.documentElement.scrollTop) > 400) ? 'flex' : 'none';
+  }
+  W.addEventListener('scroll',upd,{passive:true}); W.addEventListener('resize',upd);
+  if(fr){ try{ new MutationObserver(upd).observe(D.body,{attributes:true,subtree:true,attributeFilter:['class']}); }catch(e){} }
+  upd();
+})();
+</script><!--/TO-TOP-->
 <!--SIG-FOOTER--><footer style="text-align:center;padding:20px 12px 28px;color:#6d6a64;font:14px/1.5 Anuphan,'Noto Sans Thai',sans-serif;border-top:1px solid #d9cbb2;margin-top:24px">นายจักรพงษ์ ศิริชัยราวรรณ์ · แผนกวิชาโยธา วิทยาลัยเทคนิคสกลนคร</footer><!--/SIG-FOOTER--></body>
 </html>
