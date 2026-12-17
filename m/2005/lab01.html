@@ -308,7 +308,7 @@ return {
    {t: 'เริ่มที่ A แล้วเขียน AB ด้วยพิกัดเชิงขั้ว', pts: 8, eq: 'LINE 0,0 ↵ @{L:s}&lt;{a0:s} ↵ → B = ({Bx}, 0.00)', ans: {L: X.AB, a0: 0, Bx: X.AB}},
    {t: 'หา Δx, Δy ของเส้น BC', pts: 14, eq: 'Δx = {L1:s} × cos {a1:s}° = {dx} ม. · Δy = {L2:s} × sin {a2:s}° = {dy} ม.', ans: {L1: X.BC, a1: X.ang, dx: G.dx, L2: X.BC, a2: X.ang, dy: G.dy}},
    {t: 'หาพิกัดจุด C', pts: 10, eq: 'C = ( {Cx} , {Cy} )', ans: {Cx: G.Cx, Cy: G.Cy}},
-   {t: 'ความยาว CD และพื้นที่ (คำสั่ง AREA)', pts: 14, eq: 'CD = {CD} ม. · A = ({a} + {b}) / 2 × {h} = {A} ม.²', ans: {CD: G.Cx, a: X.AB, b: G.Cx, h: G.Cy, A: G.A}, tol: {A: .1}},
+   {t: 'ความยาว CD และพื้นที่ (คำสั่ง AREA)', pts: 14, eq: 'CD = {CD} ม. · A = ({a} + {b}) / 2 × {h} = {A} ม.²', ans: {CD: G.Cx, a: X.AB, b: G.Cx, h: G.Cy, A: G.A}, tol: {A: .1}, alt: {A: [(X.AB + Math.round(G.Cx * 100) / 100) / 2 * Math.round(G.Cy * 100) / 100]}},
    {t: 'ถ้าค่า AREA ในโปรแกรมไม่ตรงกับที่คำนวณ ควรตรวจอะไรก่อน', pts: 4, choice: ['มุมและระยะที่พิมพ์ในพิกัดเชิงขั้ว', 'สีของเส้น', 'ชื่อชั้นแบบ', 'ขนาดตัวอักษร'], right: 0}]},
  questions: [
   {pts: 15, pen: 5, q: 'พิกัด 25,10 กับ @25,10 ต่างกันอย่างไร', opts: ['25,10 วัดจากจุด 0,0 ส่วน @25,10 วัดจากจุดล่าสุดที่คลิก', 'เหมือนกันทุกประการ', '@25,10 วัดจากจุด 0,0 เสมอ', '25,10 เป็นพิกัดเชิงขั้ว'], ans: 0},
@@ -445,7 +445,7 @@ function hud() {
   $('hScore').textContent = score(); $('hMiss').textContent = S.miss; $('hWho').textContent = S.who ? S.who.name : '–';
 }
 setInterval(() => { if (!S.t0) return; const t = Math.floor(((S.tEnd || Date.now()) - S.t0) / 1000); $('hTime').textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }, 1000);
-const num = v => parseFloat(String(v).replace(/,/g, '').replace(/[−–]/g, '-'));
+const num = v => { const t = String(v).trim().replace(/\s/g, '').replace(/[−–]/g, '-'); if (/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) return parseFloat(t.replace(/,/g, '')); if (/^[-+]?\d+,\d{1,2}$|^[-+]?\d+,\d{4,}$/.test(t)) return parseFloat(t.replace(',', '.')); return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN; };
 const near = (x, v, tol) => isFinite(x) && Math.abs(x - v) <= (tol != null ? tol : Math.max(.011, Math.abs(v) * .005));
 
 /* ---------- แผงขวา ---------- */
@@ -547,7 +547,7 @@ function stage2(el) {
       if (j === st.right) { b.classList.add('ok'); g.querySelectorAll('.opts button').forEach(x => x.disabled = true); pass(); }
       else { b.classList.add('bad'); b.disabled = true; miss('calc', X.pen); toast('ยังไม่ถูก', 'bad'); } });
     else $('xb' + i).onclick = () => { let ok = true;
-      Object.entries(st.ans).forEach(([id, v]) => { const e = $('x_' + id), good = near(num(e.value), v, st.tol && st.tol[id]); e.classList.toggle('ok', good); e.classList.toggle('bad', !good); ok = ok && good; });
+      Object.entries(st.ans).forEach(([id, v]) => { const e = $('x_' + id), x = num(e.value), tl = st.tol && st.tol[id], good = near(x, v, tl) || ((st.alt && st.alt[id]) || []).some(a => near(x, a, tl)); e.classList.toggle('ok', good); e.classList.toggle('bad', !good); ok = ok && good; });
       if (ok) { g.querySelectorAll('input').forEach(e => e.disabled = true); $('xb' + i).disabled = true; $('xm' + i).textContent = '✓ ถูกต้อง'; $('xm' + i).className = 'msg ok'; pass(); }
       else { miss('calc', X.pen); $('xm' + i).textContent = '✗ ช่องกรอบแดงยังไม่ถูก ' + (st.hint || ''); $('xm' + i).className = 'msg bad'; } };
   });
