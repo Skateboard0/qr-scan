@@ -752,7 +752,7 @@ function stage4(){
     w.append(h('div',{class:'fx'},h('div',{},'ผลรวมมวลหลังร่อน ΣW = ',h('b',{},f1(sum)),' ก.  ·  มวลก่อนร่อน W₂ = ',h('b',{},f1(D.W2)),' ก.'),h('div',{},'% ต่าง = (W₂ − ΣW) / W₂ × 100')));
     const inp=h('input',{inputmode:'decimal',placeholder:'เช่น 0.12'});const sel=h('select',{},h('option',{value:''},'— ผลการตรวจ —'),h('option',{value:'ok'},'ใช้ได้ (≤ 0.3 %)'),h('option',{value:'no'},'ใช้ไม่ได้ (> 0.3 %) ต้องทำใหม่'));
     const b=h('button',{class:'btn teal'},'ตรวจ');let fails=0;
-    b.onclick=()=>{const v=parseFloat(inp.value.replace(',','.'));const right=(W2=>(W2-sum)/W2*100)(D.W2);const okV=!isNaN(v)&&Math.abs(v-right)<=0.02;const okS=sel.value===(right<=0.3?'ok':'no');
+    b.onclick=()=>{const v=parseFloat(inp.value.replace(',','.'));const right=(W2=>(W2-sum)/W2*100)(D.W2);const okV=!isNaN(v)&&Math.abs(v-right)<=0.02;const okS=sel.value===(Math.abs(right)<=0.3?'ok':'no');
       if(okV&&okS){S.lossIn=v;S.done.loss=true;S.ded.loss=Math.min(MAX.loss,fails*2);hud();toast('ถูกต้อง ✓ ความคลาดเคลื่อน '+f2(right)+' %','ok');b.disabled=true;adv()}
       else{fails++;S.miss++;S.ded.loss=Math.min(MAX.loss,fails*2);hud();toast(okV?'ตัดสินผลไม่ถูก':'% ต่าง ยังไม่ถูก (ทศนิยม 2 ตำแหน่ง)','bad')}};
     w.append(h('div',{class:'row'},inp,h('span',{},'%'),sel,b))}

@@ -517,7 +517,7 @@ const LABCFG={
   const fcr=R1(fc+8.3);const T=LABCFG.WC;let i=0;while(i<T.length-2&&fcr>T[i+1][0])i++;const wcx=T[i][1]+(fcr-T[i][0])/(T[i+1][0]-T[i][0])*(T[i+1][1]-T[i][1]);const wc=R2(wcx);
   const C=R0(W/wc);const bb=R2((nms===19?.66:.71)-(FM-2.4)*.1);const god=R0(bb*RW);const gssd=R0(god*(1+ab/100));
   const Vs=+(1-(W/1000+C/3150+gssd/(Gg*1000)+air/100)).toFixed(3);const sand=R0(Vs*Gs*1000);
-  return{fc,nms,W,air,FM,RW,Gg,ab,Gs,fcr,wcx,wc,C,bb,god,gssd,Vs,sand,unit:W+C+gssd+sand}},
+  return{fc,nms,W,air,FM,RW,Gg,ab,Gs,fcr,wcx,wc,C,Cx:R1(W/wcx),bb,god,gssd,Vs,sand,unit:W+C+gssd+sand}},
  equip:[['spec','ใบข้อกำหนดงาน (f\'c ยุบตัว ขนาดหิน)'],['lab','สรุปผลทดสอบวัสดุ (ทดลองที่ 2–4)'],['table','ตาราง ACI 211.1'],['bag','ปูนซีเมนต์ประเภท 1 (ถ.พ. 3.15)'],['sand','ทรายตัวอย่าง'],['stone','หินตัวอย่าง']],
  steps:['อ่านข้อกำหนดงาน: f\'c การยุบตัว และขนาดหินใหญ่สุด','หา f\'cr = f\'c + 8.3 MPa (ไม่มีข้อมูลสถิติ)','เลือกน้ำและอากาศจากตาราง ตามการยุบตัวและขนาดหิน','เลือก w/c จากตาราง (เทียบส่วนที่ f\'cr) แล้วคำนวณซีเมนต์ = น้ำ ÷ (w/c)','หาปริมาตรหิน b/b₀ จาก FM แล้วคำนวณน้ำหนักหิน','หาปริมาตรทรายจากปริมาตรสัมบูรณ์ที่เหลือ แล้วคำนวณน้ำหนักทราย'],
  scene(a){const {B,M,box,cyl,mat}=a;
@@ -551,7 +551,7 @@ const LABCFG={
  ],
  calcInfo:D=>`① f'c ${D.fc} MPa · ② หิน ${D.nms} มม. · ③ FM ${D.FM.toFixed(2)} · ④ ${D.RW} กก./ลบ.ม. · ⑤ ${D.Gg.toFixed(3)} · ⑥ ${D.ab.toFixed(2)} % · ⑦ ${D.Gs.toFixed(3)} · ⑧ W ${D.W} กก. · ⑨ อากาศ ${D.air.toFixed(1)} % · ถ.พ. ซีเมนต์ 3.15<br>w/c (ไม่กักฟองอากาศ): 20.7 → 0.68 · 27.6 → 0.57 · 34.5 → 0.48 · 41.4 → 0.41 (เทียบส่วน) · b/b₀ หิน ${D.nms} มม.: ${D.nms===19?'0.66':'0.71'} − (FM − 2.4) × 0.1<br>V<sub>ทราย</sub> = 1 − (W ÷ 1000 + C ÷ 3150 + หิน SSD ÷ (⑤ × 1000) + ⑨ ÷ 100) · ทราย SSD = V<sub>ทราย</sub> × ⑦ × 1000`,
  calc:[{k:'fcr',l:"⑩ f'cr (MPa)",dp:1,tol:.06,v:D=>D.fcr,hint:"① + 8.3"},{k:'wc',l:'⑪ w/c (เทียบส่วน)',dp:2,tol:.006,v:D=>D.wc,hint:'เทียบส่วนระหว่างสองแถวที่คร่อม f\'cr'},
-  {k:'C',l:'⑫ ซีเมนต์ C (กก.)',dp:0,tol:1.5,v:D=>D.C,hint:'⑧ ÷ ⑪'},{k:'bb',l:'⑬ b/b₀',dp:2,tol:.011,v:D=>D.bb,hint:'ค่าที่ FM 2.4 − (③ − 2.4) × 0.1'},
+  {k:'C',l:'⑫ ซีเมนต์ C (กก.)',dp:0,tol:1.5,v:D=>D.C,alt:D=>D.Cx,hint:'⑧ ÷ ⑪ (ปัด w/c เป็น 2 ตำแหน่งก่อนหาร)'},{k:'bb',l:'⑬ b/b₀',dp:2,tol:.011,v:D=>D.bb,hint:'ค่าที่ FM 2.4 − (③ − 2.4) × 0.1'},
   {k:'gssd',l:'⑭ หิน SSD (กก.)',dp:0,tol:3,v:D=>D.gssd,hint:'⑬ × ④ × (1 + ⑥/100)'},{k:'Vs',l:'⑮ ปริมาตรทราย (ลบ.ม.)',dp:3,tol:.0025,v:D=>D.Vs,hint:'1 − (⑧/1000 + ⑫/3150 + ⑭/(⑤×1000) + ⑨/100)'},
   {k:'sand',l:'⑯ ทราย SSD (กก.)',dp:0,tol:6,v:D=>D.sand,hint:'⑮ × ⑦ × 1000'}],
  calcDone:D=>`ส่วนผสม SSD ต่อ 1 ลบ.ม.: ซีเมนต์ ${D.C} · น้ำ ${D.W} · ทราย ${D.sand} · หิน ${D.gssd} กก. (รวม ${D.unit.toLocaleString()} กก.) · อัตราส่วนโดยน้ำหนัก 1 : ${(D.sand/D.C).toFixed(2)} : ${(D.gssd/D.C).toFixed(2)} · ใช้ต่อในการผสมทดลอง (การทดลองที่ 7)`,
@@ -970,7 +970,7 @@ function stage4(){
   panel.append(h('h2',{},'ด่าน 4 · คำนวณ'),h('div',{class:'fx',html:CFG.calcInfo(D)}),h('p',{class:'note'},'ตอบตามจำนวนทศนิยมที่กำหนด · ผิดหักครั้งละ 2 คะแนน'));
   const ok={};const tb=h('table',{},h('tr',{},h('th',{},'รายการ'),h('th',{},'คำตอบ'),h('th',{},'')));
   C.forEach(q=>{const v=q.v(D);const inp=h('input',{inputmode:'decimal',placeholder:q.dp?'0.'+'0'.repeat(q.dp):'0'});const b=h('button',{class:'btn teal',style:'padding:5px 12px'},'ตรวจ');
-    b.onclick=()=>{const x=num(inp.value);if(isNaN(x))return;const tol=typeof q.tol==='function'?q.tol(D):q.tol!=null?q.tol:Math.pow(10,-q.dp);if(Math.abs(x-v)<=tol){inp.className='ok';inp.disabled=b.disabled=true;ok[q.k]=1;toast('ถูกต้อง ✓','ok');if(Object.keys(ok).length===C.length)fin()}
+    b.onclick=()=>{const x=num(inp.value);if(isNaN(x))return;const tol=typeof q.tol==='function'?q.tol(D):q.tol!=null?q.tol:Math.pow(10,-q.dp);if(Math.abs(x-v)<=tol||(q.alt&&Math.abs(x-q.alt(D))<=tol)){inp.className='ok';inp.disabled=b.disabled=true;ok[q.k]=1;toast('ถูกต้อง ✓','ok');if(Object.keys(ok).length===C.length)fin()}
       else{inp.className='bad';miss('calc',2);toast(q.hint||'ยังไม่ถูก ตรวจสูตรอีกครั้ง','bad')}};
     tb.append(h('tr',{},h('td',{style:'text-align:left'},q.l+(q.dp!=null?` (ทศนิยม ${q.dp})`:'')),h('td',{},inp),h('td',{},b)))});
   panel.append(h('div',{class:'tblw'},tb));
