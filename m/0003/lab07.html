@@ -345,7 +345,7 @@ return {
        {k: 'gmax', type: 'choice', label: 'ความหนาแน่นแห้งสูงสุดจากแล็บ', opts: [2.14, 2.15], fmt: v => (+v).toFixed(2)}],
  kpi: q => { const r = calc(q); return [['อัดแน่น (ลบ.ม.)', f1(r.Vc)], ['หลวม (ลบ.ม.)', f1(r.Vl)], ['เที่ยวรถ', `${f2(r.tr)} → ${r.trips}`], ['บดอัด RC (%)', `${f2(r.RC)} ${r.ok ? 'ผ่าน' : 'ไม่ผ่าน'}`]]; },
  freeAsk: 'เลื่อนความหนาแน่นสนามขึ้นทีละน้อย หาค่าที่ทำให้บดอัดผ่าน 95% พอดี',
- freeExtra: `<p class="note">V<sub>อัดแน่น</sub> = W × t × L · V<sub>หลวม</sub> = V<sub>อัดแน่น</sub> × ตัวคูณหลวม · เที่ยว = V<sub>หลวม</sub> / ความจุ ปัดขึ้น · RC = γ<sub>สนาม</sub> / γ<sub>max</sub> × 100 ต้องไม่น้อยกว่า 95% (เกณฑ์พื้นทางตามมาตรฐานกรมทางหลวง ตรวจกับต้นฉบับแล้ว ตัวคูณหลวมเป็นค่าสมมติ)</p>`,
+ freeExtra: `<p class="note">V<sub>อัดแน่น</sub> = W × t × L · V<sub>หลวม</sub> = V<sub>อัดแน่น</sub> × ตัวคูณหลวม · เที่ยว = V<sub>หลวม</sub> / ความจุ ปัดขึ้น · RC = γ<sub>สนาม</sub> / γ<sub>max</sub> × 100 ต้องไม่น้อยกว่า 95% (เกณฑ์ 95% อ้างข้อกำหนดกรมทางหลวง ยังไม่ได้ตรวจกับต้นฉบับ · ตัวคูณหลวมเป็นค่าฝึก)</p>`,
  build(api) { const {THREE, mat, box} = api, Ls = 5.6, k = .4, sg = mat(SB.SOIL, {roughness: 1}), bs = mat(0xbfae8a, {roughness: 1}), okm = mat(0x3f8f5a), bad = mat(0xc8452f), gm = mat(0xd8d3c9);
   const sub = box(Ls, .3, 1, sg, 0, .15, 0), base = box(1, 1, 1, bs), loose = box(1, 1, 1, mat(0xd3c29b, {roughness: 1}));
   const rol = SB.roller(api), tk = SB.truck(api); tk.g.position.set(-2.2, 0, -1.8); tk.load.scale.y = 1;
