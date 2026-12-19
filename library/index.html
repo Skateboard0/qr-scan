@@ -357,7 +357,7 @@ const C=[
  tc:[{t:'แผนการสอน',s:'PDF 56 หน้า',u:D('1yONLIhPHiOZD_L6PHAyQ5AccbZM6n_ij'),main:1},{t:'แผนการสอน',s:'Word',u:D('1o97SIaLVkU-eG8wQFIHidApYuchLu79A')}],
  sl:[{t:'สไลด์การสอน',s:'PDF 97 สไลด์',u:D('1_xBbGZhQMjmPakEh0_1fgmJtvSoqHWEP')}]}
 ];
-// คลังข้อสอบ (ครู) · เพิ่มวิชาใหม่ = เพิ่ม 1 บรรทัดในรายการนี้ เรียงตามรหัสวิชา
+// ข้อสอบ (ครู) · แสดงในการ์ดวิชาเดียวกัน ต่อจากแถวแผนการสอน · เพิ่มวิชาใหม่ = เพิ่ม 1 รายการในนี้
 // mid = สอบกลางภาค, fin = สอบปลายภาค ใส่เฉพาะที่มี
 const X=[
  {code:'30121-2002',who:'ข้อสอบพร้อมเฉลย PDF',
@@ -385,18 +385,15 @@ function three(c){
 }
 const list=(k,a)=>row(k,a.length?`<div class="links">${a.map(lk).join('')}</div>`:'<div class="none">ยังไม่มี</div>');
 const BY=Object.fromEntries(C.map(c=>[c.code,c]));
-const card=c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}${c.tc?list('tc',c.tc):''}</section>`;
+const XB=Object.fromEntries(X.map(e=>[e.code,e]));
+const card=c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}${c.tc?list('tc',c.tc):''}${XB[c.code]&&XB[c.code].mid?list('mid',XB[c.code].mid):''}${XB[c.code]&&XB[c.code].fin?list('fin',XB[c.code].fin):''}</section>`;
 const has=g=>g.c.filter(([k])=>BY[k]),miss=g=>g.c.filter(([k])=>!BY[k]);
 const gname=(x,g)=>g.t||x.h;
 document.getElementById('nav').innerHTML=S.flatMap(x=>x.g.map(g=>{const h=has(g);return `<div class="navg"><span>${esc(gname(x,g))}</span>${h.length?h.map(([k])=>`<a href="#${BY[k].id}"><b>${k}</b> ${esc(BY[k].name)}</a>`).join(''):`<a href="#${g.id}">ยังไม่มีสื่อ ดูรายวิชา</a>`}</div>`})).join('')
-const xname=e=>e.name||(BY[e.code]?BY[e.code].name:'');
-const xcard=e=>`<section class="course" id="x${e.code.slice(-4)}"><div class="ch"><span class="code">${e.code}</span><h2>${esc(xname(e))}</h2><span class="who">${esc(e.who||'')}</span></div>${e.mid?list('mid',e.mid):''}${e.fin?list('fin',e.fin):''}</section>`;
-document.getElementById('nav').innerHTML+=`<div class="navg"><span>คลังข้อสอบ (ครู)</span>${X.map(e=>`<a href="#x${e.code.slice(-4)}"><b>${e.code}</b> ${esc(xname(e))}</a>`).join('')}</div>`;
 document.getElementById('main').innerHTML=S.map(x=>`<div class="sec" id="${x.id}"><h2>${esc(x.h)} <small>${esc(x.s)}</small></h2>${x.p?`<p>${esc(x.p)}</p>`:''}</div>`+x.g.map(g=>{const h=has(g),m=miss(g);
  return (g.t?`<div class="grp" id="${g.id}"><h3>${esc(g.t)} <small>${esc(g.s)} · มีสื่อ ${h.length} จาก ${g.c.length} วิชา</small></h3></div>`:`<div class="grp" id="${g.id}"></div>`)
  +h.map(([k])=>card(BY[k])).join('')
- +(m.length?`<div class="soon"><p>${h.length?'วิชาในกลุ่มนี้ที่ยังไม่มีสื่อ':'ยังไม่มีสื่อ'}</p><ul>${m.map(([k,n])=>`<li><b>${k}</b>${esc(n)}</li>`).join('')}</ul></div>`:'');}).join('')).join('')
- +`<div class="sec" id="s-exam"><h2>คลังข้อสอบ <small>สำหรับครู · ${X.length} วิชา</small></h2><p>ข้อสอบกลางภาคและปลายภาค พร้อมเฉลย แยกตามรายวิชา</p></div>`+X.map(xcard).join('');
+ +(m.length?`<div class="soon"><p>${h.length?'วิชาในกลุ่มนี้ที่ยังไม่มีสื่อ':'ยังไม่มีสื่อ'}</p><ul>${m.map(([k,n])=>`<li><b>${k}</b>${esc(n)}</li>`).join('')}</ul></div>`:'');}).join('')).join('');
 }
 </script>
 <!--TO-TOP--><script>
