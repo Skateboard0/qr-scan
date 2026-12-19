@@ -107,8 +107,8 @@ const IC={
  tc:'<svg viewBox="0 0 28 28"><rect x="5" y="3" width="18" height="23" rx="2" fill="#fff" stroke="#23272b" stroke-width="1.5"/><rect x="10" y="1.5" width="8" height="4" rx="1" fill="#23272b"/><path d="M9 12l2 2 4-4M9 19h10" stroke="#e8692c" stroke-width="2" fill="none"/></svg>',
  mid:'<svg viewBox="0 0 28 28"><rect x="5" y="3" width="18" height="23" rx="2" fill="#fff" stroke="#23272b" stroke-width="1.5"/><g fill="#23272b"><rect x="8" y="8" width="3" height="3"/><rect x="8" y="14" width="3" height="3"/><rect x="8" y="20" width="3" height="3"/><rect x="13" y="9" width="7" height="1.5"/><rect x="13" y="15" width="7" height="1.5"/><rect x="13" y="21" width="6" height="1.5"/></g></svg>',
  sl:'<svg viewBox="0 0 28 28"><rect x="2" y="5" width="24" height="16" rx="2" fill="#23272b"/><rect x="5" y="8" width="9" height="10" fill="#e8692c"/><rect x="16" y="9" width="7" height="2" fill="#fff"/><rect x="16" y="13" width="6" height="2" fill="#fff"/><rect x="13" y="21" width="2" height="4" fill="#23272b"/></svg>'};
-IC.fin=IC.mid;
-const K={'3d':'สื่อ 3 มิติ',man:'คู่มือ',ws:'ใบงาน',sl:'สไลด์',tc:'แผนการสอน (ครู)',mid:'สอบกลางภาค',fin:'สอบปลายภาค'};
+IC.ex=IC.mid;
+const K={'3d':'สื่อ 3 มิติ',man:'คู่มือ',ws:'ใบงาน',sl:'สไลด์',tc:'แผนการสอน (ครู)',ex:'ข้อสอบ (ครู)'};
 const C=[
 {id:'c2002',code:'30121-2002',name:'การทดสอบวัสดุงานโยธา',who:'ปวส.2 กลุ่ม 1, 3, 4 · 14 การทดลอง',
  '3d':{title:'ห้องปฏิบัติการเสมือน 3 มิติ',base:G('2002'),
@@ -362,7 +362,7 @@ const C=[
 const X=[
  {code:'30121-2002',who:'ข้อสอบพร้อมเฉลย PDF',
   mid:[{t:'ข้อสอบกลางภาค',s:'PDF',u:D('1_UHSaw4t4mOeTKkr0HqdOzOq4QCV7SE6'),main:1},{t:'เฉลยกลางภาค',s:'PDF',u:D('1-zGVRqw-m7lhVDO0H2n_fnocCexYTEJR')}],
-  fin:[{t:'ข้อสอบปลายภาค',s:'PDF',u:D('18gdadMkoeRVre17MH3FdH-lsl2WjTfOG'),main:1},{t:'เฉลยปลายภาค',s:'PDF',u:D('1L13uiOTnCF4xNQQ1OCcQUJfZd9zcou_f')}]}
+  fin:[{t:'ข้อสอบปลายภาค',s:'PDF',u:D('18gdadMkoeRVre17MH3FdH-lsl2WjTfOG')},{t:'เฉลยปลายภาค',s:'PDF',u:D('1L13uiOTnCF4xNQQ1OCcQUJfZd9zcou_f')}]}
 ];
 // โครงสร้างหลักสูตร ปวส. 2567 สาขาวิชาโยธา (สอศ.)
 const S=[
@@ -386,7 +386,7 @@ function three(c){
 const list=(k,a)=>row(k,a.length?`<div class="links">${a.map(lk).join('')}</div>`:'<div class="none">ยังไม่มี</div>');
 const BY=Object.fromEntries(C.map(c=>[c.code,c]));
 const XB=Object.fromEntries(X.map(e=>[e.code,e]));
-const card=c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}${c.tc?list('tc',c.tc):''}${XB[c.code]&&XB[c.code].mid?list('mid',XB[c.code].mid):''}${XB[c.code]&&XB[c.code].fin?list('fin',XB[c.code].fin):''}</section>`;
+const card=c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}${c.tc?list('tc',c.tc):''}${XB[c.code]?list('ex',[...(XB[c.code].mid||[]),...(XB[c.code].fin||[])]):''}</section>`;
 const has=g=>g.c.filter(([k])=>BY[k]),miss=g=>g.c.filter(([k])=>!BY[k]);
 const gname=(x,g)=>g.t||x.h;
 document.getElementById('nav').innerHTML=S.flatMap(x=>x.g.map(g=>{const h=has(g);return `<div class="navg"><span>${esc(gname(x,g))}</span>${h.length?h.map(([k])=>`<a href="#${BY[k].id}"><b>${k}</b> ${esc(BY[k].name)}</a>`).join(''):`<a href="#${g.id}">ยังไม่มีสื่อ ดูรายวิชา</a>`}</div>`})).join('')
