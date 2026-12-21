@@ -404,7 +404,7 @@ const LABCFG={
    a.reg('blk',g,[1.7,0,.55],'ชิ้นงานเหล็กเหนียว','หนา ≥ 10 มม. ผิวเรียบ',{ly:.45})}
   {const g=B.group();const c=cyl(.17,.17,.08,mat(0xc49a45,{metalness:.7,roughness:.35}),28);c.position.y=.04;g.add(c);
    a.reg('tb',g,[2.9,0,-.5],'แท่งมาตรฐาน (Test Block)','ตรวจเทียบเครื่อง',{ly:.45})}
-  {const g=B.group();const p=box(.42,.006,.3,mat(0xb7793a,{roughness:1}));p.position.y=.003;g.add(p);
+  {const g=B.group();const p=box(.42,.014,.3,mat(0x9c5a2c,{roughness:1}));p.position.y=.02;p.castShadow=true;g.add(p);const sb=box(.2,.07,.11,mat(0xd9b27a,{roughness:.8}));sb.position.set(.06,.062,0);sb.castShadow=true;g.add(sb);
    a.reg('sand',g,[3.2,0,.9],'กระดาษทราย','ขัดผิวชิ้นงาน',{ly:.35})}
  },
  acts:(()=>{const ANV=[-2.9,.965,-.38],MIC=[.4,.04,-.55];
