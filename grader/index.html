@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6efe3">
+<title>ตรวจกระดาษคำตอบ · แผนกวิชาโยธา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* หน้าเครื่องมือครู: ครีม กระดาษ ส้มแล็บ เหมือนหน้าคลังสื่อ ใช้บนมือถือเป็นหลัก */
+:root{color-scheme:light;--bg:#f6efe3;--paper:#fffaf2;--ink:#23272b;--mute:#6d6a64;--line:#d9cbb2;--chip:#f8efe1;--acc:#e8692c;--acc2:#fde6d8;--ok:#1f8a4c;--okbg:#e3f4e9;--bad:#c23a2b;--badbg:#fbe4e1;--warn:#a26200;--warnbg:#fdf1d8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans Thai",sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:"Chakra Petch",Anuphan,sans-serif;font-weight:700;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:rgba(246,239,227,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+.bar h1{font-size:20px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .back{border:1px solid var(--line);background:var(--paper);border-radius:10px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:14px 16px 90px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.card h2{font-size:19px;margin-bottom:6px}
+.mute{color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:9px 14px;min-height:44px;font-size:15px;cursor:pointer;text-decoration:none;line-height:1.25}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.big{min-height:56px;font-size:17px;width:100%}
+.btn.danger{color:var(--bad);border-color:#e9b8b1;background:#fff5f3}
+.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quiz{display:block;text-decoration:none;cursor:pointer}
+.quiz .t{font-weight:600;font-size:17px}
+.code{font:700 14px "JetBrains Mono",monospace;color:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;min-height:42px;cursor:pointer;font-size:15px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+label.f{display:block;margin:8px 0}
+label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:3px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;min-height:44px}
+textarea{min-height:120px;font-family:"JetBrains Mono",Anuphan,monospace;font-size:14px}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}
+.kq{display:flex;align-items:center;gap:4px}
+.kq b{font:700 14px "JetBrains Mono",monospace;width:24px;text-align:right;color:var(--mute)}
+.kq button{width:30px;height:30px;border-radius:50%;border:1.5px solid #888;background:#fff;font-size:13px;padding:0;cursor:pointer}
+.kq button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kq.off{opacity:.35}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--paper);padding:8px 14px;min-height:42px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.stats b{display:block;font:700 22px "Chakra Petch",sans-serif}
+.stats span{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid #eadfcd;text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:500}
+tr.rec{cursor:pointer}
+tr.rec:hover{background:#fbf3e6}
+.num{font-family:"JetBrains Mono",monospace;font-size:14px}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-left:4px;background:var(--warnbg);color:var(--warn)}
+.tag.bad{background:var(--badbg);color:var(--bad)}
+.bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.bars div{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:13px;background:#fff;position:relative;overflow:hidden}
+.bars div i{position:absolute;left:0;bottom:0;height:4px;background:var(--acc)}
+.bars div.low{background:var(--badbg)}
+.note{background:var(--acc2);border-radius:12px;padding:10px 12px;font-size:14px}
+ol.how{padding-left:22px;margin:6px 0}
+ol.how li{margin:4px 0}
+.stu{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eadfcd}
+.stu .who{flex:1}
+.stu .who b{display:block;font-weight:600}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(680px,96vw);width:96vw;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(30,25,20,.55)}
+.dlg{padding:16px}
+.dlg h2{font-size:20px;margin-bottom:8px}
+.ansgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin:8px 0}
+.ansgrid .kq button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.ansgrid .kq button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.ansgrid .kq button.key{border-color:var(--ok);border-width:2.5px}
+canvas.sheet{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+/* กล้อง */
+#cam{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
+#cam.on{display:flex}
+#cam .view{position:relative;flex:1;overflow:hidden}
+#cam video,#cam canvas.ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#cam .top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;gap:8px;align-items:center;background:linear-gradient(rgba(0,0,0,.6),transparent);color:#fff;z-index:2}
+#cam .top .t{flex:1;font-size:15px}
+#cam .top button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;min-height:42px;min-width:44px;padding:0 12px;cursor:pointer}
+#cam .msg{position:absolute;left:0;right:0;bottom:0;padding:12px 14px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;z-index:2}
+#cam .msg .hint{font-size:15px;text-align:center}
+#cam .res{background:var(--paper);color:var(--ink);border-radius:16px;padding:12px 14px;margin-top:8px;display:none}
+#cam .res.on{display:block}
+#cam .res .sc{font:700 34px "Chakra Petch",sans-serif;line-height:1}
+#cam .res .sc small{font-size:18px;color:var(--mute)}
+#cam .frame{position:absolute;inset:12% 6%;border:2px dashed rgba(255,255,255,.35);border-radius:14px;pointer-events:none}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media print{
+ body{background:#fff}
+ .bar,main>*:not(#printArea),#cam{display:none!important}
+ main{padding:0;max-width:none}
+ #printArea{display:block!important}
+}
+#printArea{display:none}
+.slips{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.slip{border:1px dashed #999;padding:10px 12px;display:flex;gap:10px;align-items:center;break-inside:avoid;height:46mm}
+.slip .q svg{width:32mm;height:32mm;display:block}
+.slip .i{flex:1;font-size:13px}
+.slip .i b{font-size:15px}
+.slip .s{font:700 22px "Chakra Petch",sans-serif}
+</style>
+</head>
+<body>
+<div class="bar"><button class="back" id="back" aria-label="กลับ" hidden>‹</button><h1 id="title">ตรวจกระดาษคำตอบ</h1></div>
+<main id="app"></main>
+<div id="cam" aria-modal="true" role="dialog">
+ <div class="view"><video id="vid" playsinline muted autoplay></video><canvas class="ov" id="ov"></canvas><div class="frame"></div>
+  <div class="top"><button id="camClose" aria-label="ปิดกล้อง">✕</button><div class="t" id="camTitle">สแกน</div><button id="torch" hidden>ไฟฉาย</button><span id="camCount"></span></div>
+  <div class="msg"><div class="hint" id="hint">วางกระดาษคำตอบให้เห็นสี่เหลี่ยมดำครบทั้ง 4 มุม</div>
+   <div class="res" id="res"></div></div>
+ </div>
+</div>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<script src="omr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

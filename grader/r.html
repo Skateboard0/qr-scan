@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>ผลสอบของฉัน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe3;--paper:#fffaf2;--ink:#23272b;--mute:#6d6a64;--line:#d9cbb2;--acc:#e8692c;--ok:#1f8a4c;--okbg:#e3f4e9;--bad:#c23a2b;--badbg:#fbe4e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans Thai",sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 22px/1.2 "Chakra Petch",Anuphan,sans-serif;margin:0 0 4px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.mute{color:var(--mute);font-size:14px}
+.num{font-family:"JetBrains Mono",monospace}
+.score{display:flex;align-items:baseline;gap:8px;margin:8px 0 4px}
+.score b{font:700 56px/1 "Chakra Petch",sans-serif;color:var(--acc)}
+.score span{font-size:22px;color:var(--mute)}
+.bar{height:10px;border-radius:6px;background:#eadfcd;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.it{border-radius:10px;padding:6px 8px;font-size:14px;border:1px solid var(--line);background:#fff}
+.it.ok{background:var(--okbg);border-color:#b7dfc5}.it.bad{background:var(--badbg);border-color:#efc2bb}
+.it b{font-family:"JetBrains Mono",monospace}
+.err{text-align:center;padding:40px 10px}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+(function(){
+const CH=['–','ก','ข','ค','ง','หลายวง'],SET={mid:'กลางภาค',fin:'ปลายภาค'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=document.getElementById('m');
+let p=null;
+try{
+ let h=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';
+ const bin=atob(h),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ p=JSON.parse(new TextDecoder().decode(u));if(!p||p.v!==1)p=null;
+}catch(e){p=null}
+if(!p){m.innerHTML='<div class="card err"><h1>ไม่พบผลสอบ</h1><p class="mute">เปิดจากลิงก์หรือ QR ที่ครูส่งให้เท่านั้น ถ้ายังเปิดไม่ได้ ให้ขอลิงก์ใหม่จากครู</p></div>';return}
+const pct=p.m?Math.round(p.p*100/p.m):0,a=String(p.a||''),r=String(p.r||''),k=p.k?String(p.k):'';
+document.title='ผลสอบ '+(p.t||'');
+m.innerHTML=`<div class="card"><div class="mute">${esc(p.c)}${p.c&&p.s?' · ':''}${esc(SET[p.s]||'')}</div><h1>${esc(p.t)}</h1>
+<div class="mute">รหัส <span class="num">${esc(p.i)}</span>${p.n?' · '+esc(p.n):''}</div>
+<div class="score"><b>${p.p==null?'–':esc(p.p)}</b><span>/ ${p.m==null?'–':esc(p.m)} คะแนน</span></div>
+<div class="bar"><i style="width:${pct}%"></i></div><div class="mute" style="margin-top:6px">ร้อยละ ${pct} · ตรวจเมื่อ ${esc(new Date(p.d).toLocaleDateString('th-TH',{dateStyle:'long'}))}</div></div>
+<div class="card"><h1 style="font-size:18px">รายข้อ</h1><p class="mute" style="margin:0 0 8px">สีเขียว = ถูก · สีแดง = ผิดหรือไม่ได้ตอบ · ข้อที่ระบายหลายวงนับเป็นผิด</p>
+<div class="items">${[...a].map((x,q)=>{const ok=r[q]==='1',bad=r[q]==='0';return `<div class="it ${ok?'ok':bad?'bad':''}">ข้อ <b>${q+1}</b><br>ตอบ ${CH[+x]||'–'}${k&&bad&&+k[q]?` · เฉลย ${CH[+k[q]]}`:''}</div>`}).join('')}</div></div>
+<p class="mute" style="text-align:center">หน้านี้แสดงเฉพาะผลของเจ้าของลิงก์ ถ้าคะแนนไม่ตรงกับที่ระบาย ติดต่อครูผู้สอน</p>`;
+})();
+</script>
+</body>
+</html>
