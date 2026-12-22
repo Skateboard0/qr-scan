@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คลังสื่อการสอน ปวช. แผนกวิชาโยธา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: workshop hub, calm, same family as the 3D lab and worksheet-model pages
+   IDEA: lab index cards on a dotted workbench mat
+   PICTURE: drawn bench with 3D cube, manual, worksheet and screen
+   COLOUR and TYPE: cream mat, paper cards, lab orange; Chakra Petch titles, JetBrains Mono numbers, Anuphan body
+   LAYOUT: title + picture, course chips grouped as in the ปวส. 2567 civil curriculum, one card per course with four kind rows, courses without media listed per group */
+:root{color-scheme:light;
+--bg:#f6efe3;--dot:rgba(120,90,50,.13);
+--paper:#fffaf2;--ink:#23272b;--mute:#6d6a64;
+--line:#d9cbb2;--chip:#f8efe1;--acc:#e8692c;--acc2:#fde6d8;
+--shadow:rgba(80,55,20,.18)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#f6efe3}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip;
+ background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+a{color:inherit}
+h1,h2,h3{font-family:"Chakra Petch",Anuphan,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.top{padding:clamp(28px,4vw,52px) max(5vw,16px) 0}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(30px,4.4vw,46px)}.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mute);max-width:34em;margin:12px 0 22px}
+.hero svg{width:100%;height:auto;display:block}
+.nav{padding:18px 0 6px}
+.navg a{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.navg a:hover,.navg a:focus-visible{border-color:var(--acc);outline:none}
+.navg b{font:700 13px "JetBrains Mono",monospace;color:var(--acc)}
+main{padding:clamp(20px,3vw,36px) max(5vw,16px) 56px}
+.course{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 auto 20px;max-width:1180px;overflow:hidden;scroll-margin-top:16px;box-shadow:0 10px 30px -12px var(--shadow)}
+.ch{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.code{font:700 15px "JetBrains Mono",monospace;color:var(--acc)}
+.ch h2{font-size:clamp(22px,2.6vw,28px)}
+.ch .who{color:var(--mute);font-size:14px;flex-basis:100%}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.sub{padding-top:10px;background:#fbf8f2}
+.row.sub .kind{padding-left:16px;font-size:14px}
+.row.sub .kind svg{width:22px;height:22px}
+.kind{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.kind svg{width:28px;height:28px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:9px 14px;min-height:44px;font-size:15px;line-height:1.3}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:1px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn small{font-size:13px;opacity:.8}
+.lock{font-size:12px;background:var(--acc2);color:var(--acc);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.btn.main .lock{background:#fff}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin-top:10px;width:100%}
+.labs a{text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 10px;font-size:14px;display:flex;gap:8px;align-items:center;min-height:40px}
+.labs a:hover,.labs a:focus-visible{border-color:var(--acc);outline:none}
+.labs b{font:700 15px "JetBrains Mono",monospace;color:var(--acc);min-width:1.6em}
+.none{color:var(--mute);font-size:15px;padding-top:9px}
+.sec{max-width:1180px;margin:8px auto 18px;scroll-margin-top:16px}
+.sec>h2{font-size:clamp(24px,3vw,32px);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.sec>h2 small,.grp h3 small{font:500 14px Anuphan,sans-serif;color:var(--mute)}
+.sec>p{color:var(--mute);margin:6px 0 0;font-size:15px}
+.grp{max-width:1180px;margin:26px auto 14px;scroll-margin-top:16px}
+.grp h3{font-size:clamp(19px,2.2vw,23px);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:12px;border-left:4px solid var(--acc)}
+.soon{max-width:1180px;margin:0 auto 22px;background:rgba(255,250,242,.7);border:1px dashed var(--line);border-radius:14px;padding:12px 16px}
+.soon p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.soon ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.soon li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mute);background:var(--paper)}
+.soon li b{font:700 12px "JetBrains Mono",monospace;margin-right:6px}
+.navg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+.navg>span{font-weight:600;font-size:14px;color:var(--mute);flex-basis:100%}
+.note{max-width:1180px;margin:8px auto 0;color:var(--mute);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:440px}.row{grid-template-columns:1fr;gap:8px}}
+@media(prefers-reduced-motion:no-preference){.cube{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="hero">
+  <div>
+   <h1>คลังสื่อการสอน<br><em>แผนกวิชาโยธา ปวช.</em></h1>
+   <p>รวมลิงก์สื่อ 3 มิติ คู่มือ ใบงาน และสไลด์ของทุกรายวิชา ระดับ ปวช. · วิทยาลัยเทคนิคสกลนคร · ครูจักรพงษ์ ศิริชัยราวรรณ์</p>
+   <p style="margin:-10px 0 22px"><a class="btn main" href="../../grader/">โปรแกรมตรวจกระดาษคำตอบ <small>สแกนด้วยกล้องมือถือ</small></a> <a class="btn" href="../">คลังสื่อระดับ ปวส.</a></p>
+  </div>
+  <svg viewBox="0 0 440 210" role="img" aria-label="โต๊ะปฏิบัติการที่มีกล่อง 3 มิติ คู่มือ ใบงาน และจอสไลด์">
+   <defs><linearGradient id="tb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9a77a"/><stop offset="1" stop-color="#9c7a4f"/></linearGradient></defs>
+   <rect x="10" y="168" width="420" height="16" rx="3" fill="url(#tb)"/><rect x="10" y="168" width="420" height="3" fill="#e3cba6"/>
+   <rect x="30" y="184" width="12" height="26" fill="#3a332b"/><rect x="398" y="184" width="12" height="26" fill="#3a332b"/>
+   <g class="cube"><polygon points="70,92 112,72 154,92 112,112" fill="#f7c9a8"/><polygon points="70,92 112,112 112,160 70,140" fill="#e8692c"/><polygon points="154,92 112,112 112,160 154,140" fill="#b84f1d"/>
+    <path d="M70 92 112 112 154 92M112 112V160" stroke="#fff" stroke-opacity=".5" fill="none"/></g>
+   <g transform="translate(170 104)"><rect x="6" y="6" width="58" height="58" rx="3" fill="#3a332b" opacity=".35"/><rect width="58" height="58" rx="3" fill="#fff"/><rect width="10" height="58" fill="#23272b"/><rect x="18" y="10" width="32" height="6" rx="2" fill="#e8692c"/><rect x="18" y="22" width="30" height="3" fill="#e0d3bd"/><rect x="18" y="29" width="26" height="3" fill="#e0d3bd"/></g>
+   <g transform="translate(238 98) rotate(-6)"><rect width="52" height="66" rx="2" fill="#fffaf2"/><rect x="8" y="8" width="24" height="5" fill="#23272b"/><g fill="#e0d3bd"><rect x="8" y="20" width="36" height="3"/><rect x="8" y="27" width="32" height="3"/><rect x="8" y="34" width="36" height="3"/></g><rect x="30" y="44" width="16" height="16" fill="none" stroke="#23272b" stroke-width="2"/><rect x="34" y="48" width="4" height="4" fill="#23272b"/></g>
+   <g transform="translate(306 66)"><rect width="110" height="72" rx="6" fill="#3a332b"/><rect x="6" y="6" width="98" height="60" rx="3" fill="#fffaf2"/><rect x="14" y="14" width="44" height="7" rx="2" fill="#23272b"/><rect x="14" y="28" width="38" height="28" rx="2" fill="#e8692c" opacity=".85"/><g fill="#d9cbb2"><rect x="58" y="30" width="38" height="3"/><rect x="58" y="38" width="32" height="3"/><rect x="58" y="46" width="36" height="3"/></g><rect x="50" y="72" width="10" height="20" fill="#3a332b"/><rect x="36" y="92" width="38" height="6" rx="2" fill="#3a332b"/></g>
+  </svg>
+ </div>
+ <nav class="nav" id="nav" aria-label="รายวิชา"></nav>
+</div></header>
+<main id="main"></main>
+<footer>อัปเดต 23 ธันวาคม 2569 · จัดหมวดตามหลักสูตร ปวช. 2567 สาขาวิชาโยธา</footer>
+<script>
+{
+const D=id=>'https://drive.google.com/file/d/'+id+'/view',F=id=>'https://drive.google.com/drive/folders/'+id,
+G=code=>'https://skateboard0.github.io/qr-scan/m/'+code+'/?lab=';
+const IC={
+ '3d':'<svg viewBox="0 0 28 28"><polygon points="14,3 25,9 14,15 3,9" fill="#f7c9a8"/><polygon points="3,9 14,15 14,26 3,20" fill="#e8692c"/><polygon points="25,9 14,15 14,26 25,20" fill="#b84f1d"/></svg>',
+ man:'<svg viewBox="0 0 28 28"><rect x="5" y="3" width="19" height="23" rx="2" fill="#fff" stroke="#23272b" stroke-width="1.5"/><rect x="5" y="3" width="5" height="23" fill="#23272b"/><rect x="13" y="8" width="8" height="3" fill="#e8692c"/></svg>',
+ ws:'<svg viewBox="0 0 28 28"><rect x="6" y="3" width="17" height="22" rx="1.5" fill="#fff" stroke="#23272b" stroke-width="1.5"/><g fill="#23272b"><rect x="9" y="8" width="11" height="2"/><rect x="9" y="13" width="9" height="2"/><rect x="9" y="18" width="11" height="2"/></g></svg>',
+ tc:'<svg viewBox="0 0 28 28"><rect x="5" y="3" width="18" height="23" rx="2" fill="#fff" stroke="#23272b" stroke-width="1.5"/><rect x="10" y="1.5" width="8" height="4" rx="1" fill="#23272b"/><path d="M9 12l2 2 4-4M9 19h10" stroke="#e8692c" stroke-width="2" fill="none"/></svg>',
+ mid:'<svg viewBox="0 0 28 28"><rect x="5" y="3" width="18" height="23" rx="2" fill="#fff" stroke="#23272b" stroke-width="1.5"/><g fill="#23272b"><rect x="8" y="8" width="3" height="3"/><rect x="8" y="14" width="3" height="3"/><rect x="8" y="20" width="3" height="3"/><rect x="13" y="9" width="7" height="1.5"/><rect x="13" y="15" width="7" height="1.5"/><rect x="13" y="21" width="6" height="1.5"/></g></svg>',
+ sl:'<svg viewBox="0 0 28 28"><rect x="2" y="5" width="24" height="16" rx="2" fill="#23272b"/><rect x="5" y="8" width="9" height="10" fill="#e8692c"/><rect x="16" y="9" width="7" height="2" fill="#fff"/><rect x="16" y="13" width="6" height="2" fill="#fff"/><rect x="13" y="21" width="2" height="4" fill="#23272b"/></svg>'};
+IC.ex=IC.mid;IC.mc=IC.mid;
+const K={'3d':'สื่อ 3 มิติ',man:'คู่มือ',ws:'ใบงาน',sl:'สไลด์',tc:'แผนการสอน (ครู)',ex:'ข้อสอบ (ครู)',mc:'ข้อสอบปรนัย (ครู)'};
+const C=[{"id": "cv1008", "code": "20100-1008", "name": "พื้นฐานงานปูน", "who": "ปวช. · 0-6-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v1008/?lab=", "names": ["เครื่องมือและขนย้าย", "วัสดุและจัดเก็บ", "ผสมปูน", "ตีแนวแบ่งชั้น", "อิฐมอญครึ่งแผ่น", "เต็มแผ่นและเข้ามุม", "อิฐบล็อก", "อิฐมวลเบา", "เสาเอ็นทับหลัง", "นั่งร้านที่สูง", "จับปุ่มจับเหลี่ยม", "ผิวเพื่อประสาน", "ฉาบผิวเรียบ", "ตกแต่งผิว", "ตรวจและซ่อม", "โครงงานและต้นทุน"]}, "man": [{"t": "คู่มือปฏิบัติงาน", "s": "PDF 42 หน้า", "u": "../../m/v1008/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v1008/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 151 สไลด์", "u": "../../m/v1008/slides.pdf"}]}, {"id": "cv1009", "code": "20100-1009", "name": "เขียนแบบเบื้องต้น", "who": "ปวช. · 1-3-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v1009/?lab=", "names": ["เครื่องมือและฉาก", "กระดาษและกรอบ", "ชนิดเส้น", "ตัวอักษร", "มาตราส่วน", "การบอกขนาด", "แบ่งเส้นแบ่งมุม", "รูปหลายเหลี่ยม", "เส้นสัมผัส", "หลักภาพฉาย", "ภาพฉาย 3 ด้าน", "ผิวเอียงและรู", "ไอโซเมตริก", "ออบลีก", "รูปตัด", "แบบชิ้นงาน"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v1009/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v1009/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v1009/slides.pdf"}]}, {"id": "cv1010", "code": "20100-1010", "name": "การสำรวจเบื้องต้น", "who": "ปวช. · 1-6-3 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v1010/?lab=", "names": ["หลักการและความละเอียด", "มาตราส่วนแผนที่", "นับก้าว", "เทปพื้นราบ", "พื้นลาด", "เทปผิดมาตรฐาน", "อุณหภูมิและหย่อน", "สิ่งกีดขวาง", "ตั้งฉาก", "สามเหลี่ยมโซ่", "เส้นตรวจสอบ", "ระยะฉาก", "โยงสองจุด", "สมุดสนามและแนวโค้ง", "แผนที่เครื่องส่องฉาก", "ลงที่หมาย"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v1010/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v1010/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v1010/slides.pdf"}]}, {"id": "cv1011", "code": "20100-1011", "name": "ฝึกฝีมืองานไม้", "who": "ปวช. · 1-6-3 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v1011/?lab=", "names": ["เครื่องมือและขนย้าย", "วัดและร่างแบบ", "ลับสิ่วใบกบ", "แต่งเลื่อย", "เลื่อยตัดผ่า", "ไสไม้", "เจาะเดือยกลม", "ปริมาณไม้", "เพลาะไม้", "บากครึ่ง", "เดือยเหลี่ยม", "เซาะราง", "หางเหยี่ยว", "ประกอบชิ้นงาน", "ขัดและทาผิว", "โครงงานม้านั่ง"]}, "man": [{"t": "คู่มือปฏิบัติงาน", "s": "PDF 42 หน้า", "u": "../../m/v1011/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v1011/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 151 สไลด์", "u": "../../m/v1011/slides.pdf"}]}, {"id": "cv1012", "code": "20100-1012", "name": "ศิลปะและภาพร่าง", "who": "ปวช. · 1-3-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v1012/?lab=", "names": ["เส้นและการแรเงา", "น้ำหนักดินสอ", "แสงเงารูปทรง", "สัดส่วนทอง", "ความสมดุล", "สามส่วนและจังหวะ", "วงจรสี", "น้ำหนักสี", "โครงสี", "จิตวิทยาสี", "วัดสัดส่วน", "วงรีและทรงกระบอก", "หุ่นนิ่ง", "ทัศนียภาพ 1 จุด", "ทัศนียภาพ 2 จุด", "แผ่นนำเสนอ"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v1012/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v1012/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v1012/slides.pdf"}]}, {"id": "cv2001", "code": "20121-2001", "name": "การระดับเพื่องานโยธา", "who": "ปวช. · 1-3-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v2001/?lab=", "names": ["หลักการระดับ", "สามสายใย", "ตรวจกล้อง", "ระดับต่อเนื่อง", "วิธีขึ้นลง", "ความคลาดบรรจบ", "ปรับแก้ระดับ", "ระยะเล็งเท่ากัน", "ระดับตามยาว", "เปอร์เซ็นต์เกรด", "รูปตัดตามยาว", "ระดับตามขวาง", "พื้นที่หน้าตัด", "ปริมาตรดิน", "เส้นชั้นความสูง", "ระดับก่อสร้าง"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v2001/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v2001/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v2001/slides.pdf"}]}, {"id": "cv2002", "code": "20121-2002", "name": "การสำรวจเพื่อการก่อสร้าง", "who": "ปวช. · 1-3-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v2002/?lab=", "names": ["ระดับปรับพื้นที่", "ปริมาตรจากกริด", "วางผังตั้งฉาก", "หลักผัง", "วางจุดด้วยพิกัด", "ระดับฐานรากถึงพื้น", "ราวเล็งงานท่อ", "บ่อพักและร่องท่อ", "ท่อลอด", "สะพานและทางลอด", "หมุดลาดคันทาง", "ระดับชั้นทาง", "การทรุดตัว", "แนวราบ", "แนวดิ่ง", "ถ่ายระดับขึ้นชั้น"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v2002/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v2002/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v2002/slides.pdf"}]}, {"id": "cv2003", "code": "20121-2003", "name": "การสำรวจเส้นทาง", "who": "ปวช. · 1-3-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v2003/?lab=", "names": ["เลือกแนวทาง", "มุมเบี่ยงเบน", "หมุดสถานี", "เขตทาง", "เก็บรายละเอียด", "สำรวจภูมิประเทศ", "จุดตัดเป็นถม", "ระดับตามขวาง", "ส่วนประกอบโค้ง", "สถานีโค้ง", "วางโค้งด้วยกล้อง", "วางโค้งด้วยเทป", "โค้งดิ่ง", "ยกโค้ง", "รูปตัดตามยาว", "รูปตัดขวาง"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v2003/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v2003/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v2003/slides.pdf"}]}, {"id": "cv2004", "code": "20121-2004", "name": "การประมาณราคางานก่อสร้างอาคาร", "who": "ปวช. · 1-3-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v2004/?lab=", "names": ["ราคาต่อพื้นที่", "เผื่อและปัดหน่วย", "งานดิน", "คอนกรีตฐานราก", "คอนกรีตเสาคาน", "พื้นสำเร็จรูป", "เหล็กเสริม", "แบบหล่อ", "ก่อผนัง", "ฉาบและสี", "หลังคา", "พื้นและฝ้า", "งานชุดและจุด", "ราคาต่อหน่วย", "สรุป BOQ", "ราคาเสนอ"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v2004/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v2004/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v2004/slides.pdf"}]}, {"id": "cv2005", "code": "20121-2005", "name": "การประมาณราคางานโยธา", "who": "ปวช. · 1-3-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v2005/?lab=", "names": ["ราคาต่อกิโลเมตร", "เที่ยวรถและขนส่ง", "ถางและลอกหน้าดิน", "ดินถมคันทาง", "ชั้นพื้นทาง", "ผิวแอสฟัลต์", "ผิวคอนกรีต", "เครื่องหมายจราจร", "วางท่อระบายน้ำ", "กำแพงปากท่อ", "ท่อเหลี่ยม", "เหล็กและแบบท่อเหลี่ยม", "พื้นและคานสะพาน", "เสาเข็มสะพาน", "ราคาต่อหน่วยเครื่องจักร", "ราคากลาง"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v2005/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v2005/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v2005/slides.pdf"}]}, {"id": "cv2006", "code": "20121-2006", "name": "การเขียนแบบงานก่อสร้าง", "who": "ปวช. · 1-3-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v2006/?lab=", "names": ["จัดแผ่นแบบ", "แผนที่สังเขป", "ผังบริเวณ", "ที่ว่าง", "แปลนพื้น", "รูปด้าน", "รูปตัดและบันได", "ช่องเปิด", "ผังฐานราก", "ผังคานและพื้น", "แบบขยายฐานราก", "แบบขยายคาน", "ผังท่อระบายน้ำ", "ถังบำบัด", "ผังไฟฟ้า", "ตารางโหลด"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v2006/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v2006/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v2006/slides.pdf"}]}, {"id": "cv2007", "code": "20121-2007", "name": "การเขียนแบบโยธาเบื้องต้นด้วยคอมพิวเตอร์", "who": "ปวช. · 1-3-2 · 16 ใบงาน", "3d": {"title": "โมเดล 3 มิติตามใบงาน", "base": "../../m/v2007/?lab=", "names": ["พิกัด", "ตัวอักษร", "เรียงแถว", "โค้งราบ", "รูปตัดตามยาว", "รูปตัดขวาง", "ทางแยก", "หน้าตัดคลอง", "ระดับก้นคลอง", "ท่อเหลี่ยม", "กำแพงปีก", "รูปด้านสะพาน", "ตัดขวางสะพาน", "ฝาย", "แบบ 3 มิติ", "พิมพ์แบบ"]}, "man": [{"t": "คู่มือใบงาน", "s": "PDF 42 หน้า", "u": "../../m/v2007/manual.pdf", "main": 1}], "ws": [{"t": "ชุดใบงาน 16 ใบ", "s": "PDF รวม", "u": "../../m/v2007/ws-all.pdf", "main": 1}], "sl": [{"t": "สไลด์ 16 ใบงาน", "s": "PDF 119 สไลด์", "u": "../../m/v2007/slides.pdf"}]}];
+const S=[{"id": "s-pro", "h": "หมวดวิชาสมรรถนะวิชาชีพ", "s": "ปวช. 2567 สาขาวิชาโยธา", "g": [{"id": "g-base", "t": "กลุ่มสมรรถนะวิชาชีพพื้นฐาน · รายวิชาของสาขา", "s": "5 วิชา", "c": [["20100-1008", "พื้นฐานงานปูน"], ["20100-1009", "เขียนแบบเบื้องต้น"], ["20100-1010", "การสำรวจเบื้องต้น"], ["20100-1011", "ฝึกฝีมืองานไม้"], ["20100-1012", "ศิลปะและภาพร่าง"]]}, {"id": "g-core", "t": "กลุ่มสมรรถนะวิชาชีพเฉพาะ · วิชาบังคับ", "s": "12 วิชา", "c": [["20121-2001", "การระดับเพื่องานโยธา"], ["20121-2002", "การสำรวจเพื่อการก่อสร้าง"], ["20121-2003", "การสำรวจเส้นทาง"], ["20121-2004", "การประมาณราคางานก่อสร้างอาคาร"], ["20121-2005", "การประมาณราคางานโยธา"], ["20121-2006", "การเขียนแบบงานก่อสร้าง"], ["20121-2007", "การเขียนแบบโยธาเบื้องต้นด้วยคอมพิวเตอร์"], ["20121-2008", "เทคนิคคอนกรีตเสริมเหล็ก"], ["20121-2009", "เทคนิคงานโยธา"], ["20121-2010", "กลศาสตร์โครงสร้างเบื้องต้น"], ["20121-2011", "กลศาสตร์โครงสร้าง"], ["20121-2012", "เครื่องจักรกลงานโยธา"]]}, {"id": "g-elec", "t": "กลุ่มสมรรถนะวิชาชีพเฉพาะ · วิชาเลือก", "s": "17 วิชา", "c": [["20121-2013", "งานก่อสร้างอาคารคอนกรีตเสริมเหล็ก"], ["20121-2014", "งานก่อสร้างอาคารไม้และเหล็ก"], ["20121-2015", "เครื่องจักรกลงานไม้"], ["20121-2016", "งานโยธา"], ["20121-2017", "การอ่านแบบ"], ["20121-2018", "ท่อและสุขภัณฑ์"], ["20121-2019", "การเขียนแบบโยธาเบื้องต้น"], ["20121-2020", "การเขียนแบบโยธาด้วยคอมพิวเตอร์"], ["20121-2021", "การสำรวจเฉพาะแปลง"], ["20121-2022", "แบบหล่อคอนกรีตและโครงสร้างชั่วคราว"], ["20121-2023", "วัสดุก่อสร้าง"], ["20121-2024", "เทคนิคก่อสร้าง"], ["20121-2025", "หลักการพื้นฐานการออกแบบสถาปัตยกรรม"], ["20121-2026", "คณิตศาสตร์ช่างโยธา"], ["20121-2027", "โครงงานด้านโยธา"], ["20121-2028", "โครงงานด้านโยธา 1"], ["20121-2029", "โครงงานด้านโยธา 2"]]}]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lk=l=>`<a class="btn${l.main?' main':''}" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}${l.s?` <small>${esc(l.s)}</small>`:''}${l.lock?' <span class="lock">ยังไม่แชร์</span>':''}</a>`;
+const row=(k,inner,sub)=>`<div class="row${sub?' sub':''}"><div class="kind">${IC[k]}${K[k]}</div><div>${inner}</div></div>`;
+function three(c){
+ if(c.extra) return row('3d',`<div class="links">${lk(c.extra)}</div>`);
+ const t=c['3d']; if(!t) return row('3d',`<div class="none">${esc(c.none3d||'ยังไม่มี')}</div>`);
+ const n=t.names?t.names.length:t.labs;
+ const chips=Array.from({length:n},(_,i)=>`<a href="${esc(t.base+(i+1))}" target="_blank" rel="noopener"><b>${i+1}</b>${t.names?esc(t.names[i]):(t.title.includes('ใบงาน')?'ใบงาน ':'แล็ป ')+(i+1)}</a>`).join('');
+ return row('3d',`<div class="links"><a class="btn main" href="${esc(t.base+1)}" target="_blank" rel="noopener">${esc(t.title)} <small>เริ่มที่ 1</small></a></div><div class="labs">${chips}</div>`);
+}
+const list=(k,a,sub)=>row(k,a.length?`<div class="links">${a.map(lk).join('')}</div>`:'<div class="none">ยังไม่มี</div>',sub);
+const BY=Object.fromEntries(C.map(c=>[c.code,c]));
+const card=c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}${c.tc?list('tc',c.tc):''}${c.ex?list('ex',c.ex):''}${c.mc?list('mc',c.mc,1):''}</section>`;
+const has=g=>g.c.filter(([k])=>BY[k]),miss=g=>g.c.filter(([k])=>!BY[k]);
+const gname=(x,g)=>g.t||x.h;
+document.getElementById('nav').innerHTML=S.flatMap(x=>x.g.map(g=>{const h=has(g);return `<div class="navg"><span>${esc(gname(x,g))}</span>${h.length?h.map(([k])=>`<a href="#${BY[k].id}"><b>${k}</b> ${esc(BY[k].name)}</a>`).join(''):`<a href="#${g.id}">ยังไม่มีสื่อ ดูรายวิชา</a>`}</div>`})).join('')
+document.getElementById('main').innerHTML=S.map(x=>`<div class="sec" id="${x.id}"><h2>${esc(x.h)} <small>${esc(x.s)}</small></h2>${x.p?`<p>${esc(x.p)}</p>`:''}</div>`+x.g.map(g=>{const h=has(g),m=miss(g);
+ return (g.t?`<div class="grp" id="${g.id}"><h3>${esc(g.t)} <small>${esc(g.s)} · มีสื่อ ${h.length} จาก ${g.c.length} วิชา</small></h3></div>`:`<div class="grp" id="${g.id}"></div>`)
+ +h.map(([k])=>card(BY[k])).join('')
+ +(m.length?`<div class="soon"><p>${h.length?'วิชาในกลุ่มนี้ที่ยังไม่มีสื่อ':'ยังไม่มีสื่อ'}</p><ul>${m.map(([k,n])=>`<li><b>${k}</b>${esc(n)}</li>`).join('')}</ul></div>`:'');}).join('')).join('');
+}
+</script>
+<!--TO-TOP--><script>
+/* ปุ่มกลับขึ้นบนสุด มุมขวาล่าง · เปิดตรง = ปุ่มในหน้านี้ · อยู่ในแท็บคลังสื่อของหน้าตรวจงาน = วางปุ่มบนหน้าแม่ */
+(function(){
+  var css='position:fixed;right:16px;bottom:20px;z-index:2147483001;width:48px;height:48px;border-radius:50%;border:1px solid #d9cbb2;'+
+    'background:#e8692c;color:#fff;font:700 22px/1 sans-serif;box-shadow:0 3px 10px rgba(80,55,20,.3);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0';
+  var W=window, D=document, fr=null;
+  try{ if(window.frameElement && window.parent && window.parent.document){ W=window.parent; D=W.document; fr=window.frameElement; } }catch(e){ W=window; D=document; fr=null; }
+  var old=D.getElementById('libToTop'); if(old) old.remove();
+  var b=D.createElement('button');
+  b.id='libToTop'; b.type='button'; b.title='กลับขึ้นบนสุด'; b.setAttribute('aria-label','กลับขึ้นบนสุด');
+  b.style.cssText=css; b.textContent='↑';
+  b.onclick=function(){ W.scrollTo({top:0,behavior:'smooth'}); };
+  D.body.appendChild(b);
+  function upd(){
+    var vis = !fr || (fr.isConnected && fr.offsetParent!==null);
+    b.style.display = (vis && (W.pageYOffset||D.documentElement.scrollTop) > 400) ? 'flex' : 'none';
+  }
+  W.addEventListener('scroll',upd,{passive:true}); W.addEventListener('resize',upd);
+  if(fr){ try{ new MutationObserver(upd).observe(D.body,{attributes:true,subtree:true,attributeFilter:['class']}); }catch(e){} }
+  upd();
+})();
+</script><!--/TO-TOP-->
+<!--SIG-FOOTER--><footer style="text-align:center;padding:20px 12px 28px;color:#6d6a64;font:14px/1.5 Anuphan,'Noto Sans Thai',sans-serif;border-top:1px solid #d9cbb2;margin-top:24px">นายจักรพงษ์ ศิริชัยราวรรณ์ · แผนกวิชาโยธา วิทยาลัยเทคนิคสกลนคร</footer><!--/SIG-FOOTER--></body>
+</html>
