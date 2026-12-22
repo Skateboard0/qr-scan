@@ -391,7 +391,9 @@ const M = Object.assign({}, CFG.model);           // ค่าที่โมเ
 
 /* ---------- ฉาก 3 มิติพื้นฐาน ---------- */
 const cv = $('cv'), stage = $('stage');
-const R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+const R = (() => { try { return new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); } catch (e) {
+  stage.insertAdjacentHTML('beforeend', '<p class="note" style="position:absolute;inset:45% 8% auto;text-align:center">อุปกรณ์นี้แสดงภาพ 3 มิติไม่ได้ แต่ยังทำแบบฝึกหัดจากแผงข้าง ๆ ได้</p>');
+  return {setPixelRatio() {}, setClearColor() {}, setSize() {}, render() {}, shadowMap: {}}; } })();
 R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setClearColor(0, 0);
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .95;
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
