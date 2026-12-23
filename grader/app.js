@@ -32,8 +32,11 @@ async function imgDel(k) { try { const d = await idbOpen(); d.transaction('img',
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
 
 // ---------- ชุดเฉลยรายวิชา (ตัวเลือกเพิ่ม) ----------
-// ครูโหลดไฟล์เฉลยจากเครื่องตัวเอง เก็บในเบราว์เซอร์นี้เท่านั้น ห้ามใส่ตัวเฉลยไว้ในโค้ดหรือบนเว็บ เพราะเว็บนี้ใครก็เปิดดูได้
+// รายชื่อวิชามาจาก bank.js (ไม่มีเฉลย) ตัวเฉลยมาจากลิงก์สำหรับครูหรือไฟล์ของครู เก็บในเบราว์เซอร์นี้เท่านั้น
+// เว็บนี้ใครก็เปิดดูได้ ห้ามใส่เฉลยหรือลิงก์สำหรับครูไว้ในโค้ด
 const BKEY = 'grader.bank.v1';
+const siteList = (Array.isArray(window.GRADER_COURSES) ? window.GRADER_COURSES : []).map(x => ({ code: x[0], name: x[1], level: x[2] }));
+const listAll = () => BANK ? BANK.sets : siteList;
 let BANK = null;
 const toKey = t => { const a = [...String(t || '')].map(c => CH.indexOf(c)); return a.length && a.length <= 30 && a.every(x => x >= 0) ? Array.from({ length: 30 }, (_, i) => i < a.length ? a[i] : -1) : null; };
 function bankParse(d) {
@@ -47,6 +50,28 @@ function bankSave(b) {
   catch (e) { alert('บันทึกชุดเฉลยไม่ได้: พื้นที่ในเบราว์เซอร์เต็ม'); return false; }
 }
 const bankGet = code => BANK && BANK.sets.find(x => x.code === code) || null;
+const courseGet = code => listAll().find(x => x.code === code) || null;
+const unb64 = t => { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+// ลิงก์สำหรับครู (#k=…) มีเฉลยอยู่ในตัวลิงก์ ข้อละ 2 บิต เรียงตามรายชื่อใน bank.js · ส่วนหลัง # ไม่ถูกส่งไปเซิร์ฟเวอร์
+function linkParse(t) {
+  try {
+    const b = unb64(t), n = b[0], L = siteList.slice(0, n); if (!n || L.length !== n || b.length !== 5 + n * 15) return null;
+    let h = 2166136261; const mix = x => { h = Math.imul(h ^ x, 16777619) >>> 0; };
+    L.forEach(x => { for (const c of x.code) mix(c.charCodeAt(0)); }); for (let i = 5; i < b.length; i++) mix(b[i]);
+    if (h !== ((b[1] << 24 | b[2] << 16 | b[3] << 8 | b[4]) >>> 0)) return null;
+    let p = 0; const take = () => { let o = ''; for (let i = 0; i < 30; i++, p++) o += CH[b[5 + (p >> 2)] >> (6 - 2 * (p & 3)) & 3]; return o; };
+    return bankParse({ type: 'grader-keybank', sets: L.map(x => ({ ...x, mid: take(), fin: take() })) });
+  } catch (e) { return null; }
+}
+function bankUnlock() {
+  const m = location.hash.match(/^#k=([\w-]+)/); if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search); // ไม่ทิ้งเฉลยไว้ในช่องที่อยู่
+  const b = linkParse(m[1]);
+  if (!b) return alert('ลิงก์สำหรับครูไม่ถูกต้องหรือไม่ครบ ลองกดจากลิงก์เดิมอีกครั้ง');
+  if (!bankSave(b)) return;
+  render();
+  dialog(`<h2>พร้อมใช้แล้ว</h2><p>เครื่องนี้เลือกเฉลยได้ ${b.sets.length} วิชา กด “สร้างชุดสอบใหม่” แล้วเลือกวิชาได้เลย</p><p class="mute">ทำครั้งเดียวต่อเครื่อง อย่าส่งลิงก์นี้ให้นักศึกษา</p><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn main" data-close>ตกลง</button></div>`);
+}
 function bankFile(file, done) {
   if (!file) return;
   const fr = new FileReader();
@@ -59,15 +84,15 @@ function bankFile(file, done) {
   fr.readAsText(file);
 }
 function bankOptions(sel) {
-  const lv = [...new Set(BANK.sets.map(x => x.level))];
-  return `<option value="">เลือกวิชา</option>` + lv.map(l => `<optgroup label="${esc(l)}">${BANK.sets.filter(x => x.level === l).map(x => `<option value="${esc(x.code)}" ${x.code === sel ? 'selected' : ''}>${esc(x.code)} ${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+  const L = listAll(), lv = [...new Set(L.map(x => x.level))];
+  return `<option value="">เลือกวิชา</option>` + lv.map(l => `<optgroup label="${esc(l)}">${L.filter(x => x.level === l).map(x => `<option value="${esc(x.code)}" ${x.code === sel ? 'selected' : ''}>${esc(x.code)} ${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
 }
 const WHICH = [['mid', 'กลางภาค'], ['fin', 'ปลายภาค'], ['both', 'ทั้งสองชุด']];
 const whichSets = w => w === 'both' ? ['mid', 'fin'] : [w];
 function bankDialog() {
   dialog(`<h2>ชุดเฉลยรายวิชา</h2>
-   <p class="mute">${BANK ? `ในเครื่องนี้มี ${BANK.sets.length} วิชา` : 'เครื่องนี้ยังไม่มีชุดเฉลย'} · โหลดไฟล์ชุดเฉลยของครูครั้งเดียว แล้วเลือกวิชาได้ทุกครั้งที่สร้างชุดสอบ</p>
-   <p class="mute">ไฟล์เก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้อยู่บนเว็บ อย่าส่งไฟล์นี้ให้นักศึกษา</p>
+   <p class="mute">${BANK ? `เครื่องนี้พร้อมใช้ ${BANK.sets.length} วิชา เลือกวิชาได้ตอนสร้างชุดสอบ` : 'เครื่องนี้ยังไม่ได้ปลดล็อกเฉลย เปิดลิงก์สำหรับครูหนึ่งครั้ง หรือเลือกไฟล์ชุดเฉลยข้างล่าง'}</p>
+   <p class="mute">ปลดล็อกครั้งเดียวต่อเครื่อง อย่าส่งลิงก์หรือไฟล์เฉลยให้นักศึกษา</p>
    <label class="btn main big">${BANK ? 'โหลดไฟล์ใหม่แทน' : 'เลือกไฟล์ชุดเฉลย'}<input type="file" accept=".json,application/json" id="bkFile" hidden></label>
    <div class="row" style="justify-content:flex-end;margin-top:12px">${BANK ? '<button class="btn danger" id="bkDel">ลบออกจากเครื่องนี้</button>' : ''}<button class="btn" data-close>ปิด</button></div>`);
   $('#bkFile').onchange = e => bankFile(e.target.files[0], () => { closeDlg(); render(); });
@@ -140,7 +165,7 @@ function renderHome(app) {
    <a class="btn" href="${SHEET_PDF}" target="_blank" rel="noopener">กระดาษคำตอบ PDF</a>
    <button class="btn" id="bk">สำรองข้อมูล</button>
    <label class="btn">นำเข้าข้อมูลสำรอง<input type="file" accept=".json,application/json" id="imp" hidden></label>
-   <button class="btn" id="goBank">ชุดเฉลยรายวิชา (${BANK ? BANK.sets.length : 0})</button>
+   <button class="btn" id="goBank">ชุดเฉลยรายวิชา ${BANK ? `(${BANK.sets.length})` : '🔒'}</button>
    <button class="btn" id="goHelp">วิธีใช้</button>
    <a class="btn" style="grid-column:1/-1" href="../library/">กลับคลังสื่อ</a></div>
    <p class="mute" style="margin:10px 0 0">คะแนนและรูปที่สแกนเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ควรกด “สำรองข้อมูล” เก็บไฟล์ไว้หลังตรวจเสร็จ และใช้ไฟล์นี้ย้ายไปเครื่องอื่น</p></div>`;
@@ -155,7 +180,7 @@ function renderHome(app) {
 
 function newQuiz() {
   dialog(`<h2>ชุดสอบใหม่</h2>
-   ${BANK ? `<label class="f"><span>ใช้ชุดเฉลยรายวิชา (ไม่บังคับ)</span><select id="nqBank">${bankOptions('')}</select></label>
+   ${listAll().length ? `<label class="f"><span>เลือกวิชา (ไม่บังคับ)</span><select id="nqBank">${bankOptions('')}</select></label>
    <div id="nqWhich" hidden><div class="seg">${WHICH.map(([k, l], i) => `<button type="button" data-w="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
    <p class="mute" id="nqHint" style="margin:6px 0 0"></p></div>` : ''}
    <label class="f"><span>ชื่อชุดสอบ</span><input type="text" id="nqName" placeholder="เช่น สอบกลางภาค การทดสอบวัสดุ ปวส.2/1"></label>
@@ -163,15 +188,15 @@ function newQuiz() {
    <label class="f"><span>จำนวนข้อที่ใช้</span><input type="number" id="nqN" value="30" min="1" max="30"></label>
    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-close>ยกเลิก</button><button class="btn main" id="nqOk">สร้าง</button></div>`);
   let which = 'mid', auto = '';
-  if (BANK) {
+  if (listAll().length) {
     // เลือกวิชาแล้วเติมชื่อกับรหัสให้ ถ้าครูพิมพ์ชื่อเองไว้แล้วไม่ทับ
     const fill = () => {
-      const b = bankGet($('#nqBank').value); $('#nqWhich').hidden = !b;
+      const b = courseGet($('#nqBank').value); $('#nqWhich').hidden = !b;
       const nm = $('#nqName'), own = nm.value.trim() && nm.value !== auto;
       auto = b ? (which === 'both' ? '' : 'สอบ' + SETS[which] + ' ') + b.name : '';
       if (!own) nm.value = auto;
       if (b) $('#nqCourse').value = b.code;
-      $('#nqHint').textContent = which === 'both' ? 'ระบบเลือกเฉลยตามช่อง “ชุดข้อสอบ” ที่นักศึกษาระบาย ต้องระบายช่องนี้ทุกคน' : 'ใช้เฉลย' + SETS[which] + 'กับทุกแผ่น';
+      $('#nqHint').textContent = !BANK ? 'เครื่องนี้ยังไม่ได้ปลดล็อกเฉลย ชุดสอบนี้จะยังไม่มีเฉลย เปิดลิงก์สำหรับครูหนึ่งครั้งก่อน' : which === 'both' ? 'ระบบเลือกเฉลยตามช่อง “ชุดข้อสอบ” ที่นักศึกษาระบาย ต้องระบายช่องนี้ทุกคน' : 'ใช้เฉลย' + SETS[which] + 'กับทุกแผ่น';
       $('#nqWhich').querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x.dataset.w === which));
     };
     $('#nqBank').onchange = fill;
@@ -372,7 +397,7 @@ function renderHelp(app) {
   app.innerHTML = `<div class="card"><h2>ขั้นตอน</h2><ol class="how">
    <li>พิมพ์ <a href="${SHEET_PDF}" target="_blank" rel="noopener">กระดาษคำตอบ 30 ข้อ</a> (A4 ได้ 2 ชุด ตัดตามเส้นประ) ใช้ได้ทุกวิชา</li>
    <li>สร้างชุดสอบ ตั้งเฉลยโดยแตะ ก ข ค ง หรือพิมพ์ต่อกัน หรือระบายกระดาษเฉลยหนึ่งแผ่นแล้วกด “สแกนกระดาษเฉลย”</li>
-   <li>ถ้ามีไฟล์ชุดเฉลยรายวิชา กด “ชุดเฉลยรายวิชา” ในหน้าแรกแล้วเลือกไฟล์ครั้งเดียว ต่อไปเลือกวิชาตอนสร้างชุดสอบได้เลย ไม่ต้องตั้งเฉลยเอง</li>
+   <li>ข้อสอบในคลังสื่อ เลือกวิชาตอนสร้างชุดสอบแล้วเฉลยเติมให้ครบ เครื่องใหม่ต้องเปิดลิงก์สำหรับครูก่อนหนึ่งครั้ง</li>
    <li>ถ้ามีข้อสอบสองชุด (กลางภาค/ปลายภาค) ใส่เฉลยทั้งสองชุด ระบบเลือกตามช่องที่นักศึกษาระบาย</li>
    <li>แท็บ “สแกน” เปิดกล้อง วางกระดาษทีละแผ่นให้เห็นสี่เหลี่ยมดำ 4 มุม ระบบบันทึกเองเมื่ออ่านได้ตรงกันสองครั้ง</li>
    <li>แท็บ “คะแนน” ดูผล แตะรายคนเพื่อดูรูปและแก้ถ้าอ่านผิด (เช่น นักศึกษาระบายรหัสไม่ครบ)</li>
@@ -571,6 +596,7 @@ const Scanner = (() => {
   return { open, close };
 })();
 
-load(); bankLoad(); render();
+load(); bankLoad(); render(); bankUnlock();
+window.addEventListener('hashchange', bankUnlock);
 window.addEventListener('storage', e => { if (e.key === KEY || e.key === BKEY) { load(); bankLoad(); render(); } });
 })();
