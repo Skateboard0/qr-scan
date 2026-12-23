@@ -62,7 +62,7 @@ const bankGet = code => BANK && BANK.sets.find(x => x.code === code) || null;
 const courseGet = code => listAll().find(x => x.code === code) || null;
 // เปิดจากปุ่มในการ์ดรายวิชาของหน้าคลังสื่อ (?c=รหัสวิชา) = หน้าตรวจของวิชานั้นวิชาเดียว · ไม่มี ?c หรือรหัสไม่รู้จัก = หน้ารวมทุกวิชาเหมือนเดิม
 const COURSE = siteList.find(x => x.code === new URLSearchParams(location.search).get('c')) || null;
-const homeURL = COURSE ? '../library/' + (COURSE.level === 'ปวช.' ? 'pvc/#cv' : '#c') + COURSE.code.slice(-4) : '../library/';
+const homeURL = COURSE && '../library/' + (COURSE.level === 'ปวช.' ? 'pvc/#cv' : '#c') + COURSE.code.slice(-4);
 if (COURSE) document.documentElement.dataset.level = COURSE.level === 'ปวช.' ? 'pvc' : 'pvs';
 const unb64 = t => { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 // เฉลยแบบย่อ ข้อละ 2 บิต เรียงตามรายชื่อใน bank.js ใช้ทั้งใน bank.js และลิงก์สำหรับครูรุ่นก่อน (#k=…)
@@ -194,7 +194,8 @@ function renderHome(app) {
    <label class="btn">นำเข้าข้อมูลสำรอง<input type="file" accept=".json,application/json" id="imp" hidden></label>
    <button class="btn" id="goBank">ชุดเฉลยรายวิชา ${BANK ? `(${BANK.sets.length})` : '🔒'}</button>
    <button class="btn" id="goHelp">วิธีใช้</button>
-   <a class="btn" style="grid-column:1/-1" href="${homeURL}">กลับคลังสื่อ</a></div>
+   <a class="btn" href="../library/">คลังสื่อ ปวส.</a>
+   <a class="btn" href="../library/pvc/">คลังสื่อ ปวช.</a></div>
    <p class="mute" style="margin:10px 0 0">คะแนนและรูปที่สแกนเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ควรกด “สำรองข้อมูล” เก็บไฟล์ไว้หลังตรวจเสร็จ และใช้ไฟล์นี้ย้ายไปเครื่องอื่น</p></div>`;
   app.querySelectorAll('[data-q]').forEach(a => a.onclick = () => go({ v: 'quiz', id: a.dataset.q, tab: 'scan' }));
   app.querySelectorAll('[data-new]').forEach(b => b.onclick = () => newQuiz(b.dataset.new));
