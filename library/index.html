@@ -30,6 +30,7 @@ h1,h2,h3{font-family:"Chakra Petch",Anuphan,sans-serif;font-weight:700;line-heig
 .hero p{color:var(--mute);max-width:34em;margin:12px 0 22px}
 .hero svg{width:100%;height:auto;display:block}
 .nav{padding:18px 0 6px}
+.navg i{font-style:normal;white-space:nowrap}
 .navg a{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
 .navg a:hover,.navg a:focus-visible{border-color:var(--acc);outline:none}
 .navg b{font:700 13px "JetBrains Mono",monospace;color:var(--acc)}
@@ -542,7 +543,7 @@ const XB=Object.fromEntries(X.map(e=>[e.code,e]));
 const card=c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}${c.tc?list('tc',c.tc):''}${XB[c.code]?list('ex',[...(XB[c.code].mid||[]),...(XB[c.code].fin||[])]):''}${XB[c.code]&&XB[c.code].mc?list('mc',XB[c.code].mc,1):''}${gr(c)}</section>`;
 const has=g=>g.c.filter(([k])=>BY[k]),miss=g=>g.c.filter(([k])=>!BY[k]);
 const gname=(x,g)=>g.t||x.h;
-document.getElementById('nav').innerHTML=S.flatMap(x=>x.g.map(g=>{const h=has(g);return `<div class="navg"><span>${esc(gname(x,g))}</span>${h.length?h.map(([k])=>`<a href="#${BY[k].id}"><b>${k}</b> ${esc(BY[k].name)}</a>`).join(''):`<a href="#${g.id}">ยังไม่มีสื่อ ดูรายวิชา</a>`}</div>`})).join('')
+document.getElementById('nav').innerHTML=S.flatMap(x=>x.g.map(g=>{const h=has(g);return `<div class="navg"><span>${esc(gname(x,g))} <i>(${h.length} วิชา)</i></span>${h.length?h.map(([k])=>`<a href="#${BY[k].id}"><b>${k}</b> ${esc(BY[k].name)}</a>`).join(''):`<a href="#${g.id}">ยังไม่มีสื่อ ดูรายวิชา</a>`}</div>`})).join('')
 document.getElementById('main').innerHTML=S.map(x=>`<div class="sec" id="${x.id}"><h2>${esc(x.h)} <small>${esc(x.s)}</small></h2>${x.p?`<p>${esc(x.p)}</p>`:''}</div>`+x.g.map(g=>{const h=has(g),m=miss(g);
  return (g.t?`<div class="grp" id="${g.id}"><h3>${esc(g.t)} <small>${esc(g.s)} · มีสื่อ ${h.length} จาก ${g.c.length} วิชา</small></h3></div>`:`<div class="grp" id="${g.id}"></div>`)
  +h.map(([k])=>card(BY[k])).join('')
