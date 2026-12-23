@@ -11,6 +11,9 @@
 <style>
 /* หน้าเครื่องมือครู: ครีม กระดาษ ส้มแล็บ เหมือนหน้าคลังสื่อ ใช้บนมือถือเป็นหลัก */
 :root{color-scheme:light;--bg:#f6efe3;--paper:#fffaf2;--ink:#23272b;--mute:#6d6a64;--line:#d9cbb2;--chip:#f8efe1;--acc:#e8692c;--acc2:#fde6d8;--ok:#1f8a4c;--okbg:#e3f4e9;--bad:#c23a2b;--badbg:#fbe4e1;--warn:#a26200;--warnbg:#fdf1d8}
+/* หน้าตรวจของวิชา ปวช. ใช้โทนฟ้าเดียวกับหน้าคลังสื่อ ปวช. */
+:root[data-level=pvc]{--bg:#e9f2fb;--paper:#fbfdff;--ink:#1b2b3d;--mute:#55657a;--line:#b9d1e8;--chip:#eef5fc;--acc:#1c6dc1;--acc2:#d8e8f9}
+:root[data-level=pvc] .bar{background:rgba(233,242,251,.96)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans Thai",sans-serif}
 a{color:inherit}
@@ -123,7 +126,7 @@ canvas.sheet{width:100%;height:auto;border-radius:10px;border:1px solid var(--li
 </div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <script src="omr.js"></script>
-<script src="bank.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="bank.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

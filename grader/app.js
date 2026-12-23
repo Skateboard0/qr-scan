@@ -10,15 +10,21 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 // ---------- เก็บข้อมูล ----------
 const KEY = 'grader.v1';
-let DB;
+let DB, LAST = null;
 function load() {
-  try { DB = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { DB = null; }
+  try { LAST = localStorage.getItem(KEY); DB = JSON.parse(LAST) || null; } catch (e) { DB = null; }
   if (!DB || !Array.isArray(DB.quizzes)) DB = { quizzes: [], roster: {} };
   DB.roster = DB.roster || {};
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(DB)); }
+  try { const t = JSON.stringify(DB); localStorage.setItem(KEY, t); LAST = t; }
   catch (e) { alert('บันทึกไม่ได้: พื้นที่ในเบราว์เซอร์เต็ม ลองสำรองข้อมูลแล้วลบชุดสอบเก่า'); }
+}
+// เปิดหลายวิชาไว้คนละแท็บ ทุกแท็บใช้ข้อมูลชุดเดียวกัน: อีกแท็บบันทึกแล้วแท็บนี้ต้องอ่านใหม่ก่อน จะได้ไม่เขียนทับ
+function sync() {
+  let t = LAST; try { t = localStorage.getItem(KEY); } catch (e) { }
+  if (t === LAST) return;
+  closeDlg(); load(); render();
 }
 let idb = null;
 function idbOpen() {
@@ -54,6 +60,10 @@ function bankSave(b) {
 }
 const bankGet = code => BANK && BANK.sets.find(x => x.code === code) || null;
 const courseGet = code => listAll().find(x => x.code === code) || null;
+// เปิดจากปุ่มในการ์ดรายวิชาของหน้าคลังสื่อ (?c=รหัสวิชา) = หน้าตรวจของวิชานั้นวิชาเดียว · ไม่มี ?c หรือรหัสไม่รู้จัก = หน้ารวมทุกวิชาเหมือนเดิม
+const COURSE = siteList.find(x => x.code === new URLSearchParams(location.search).get('c')) || null;
+const homeURL = COURSE ? '../library/' + (COURSE.level === 'ปวช.' ? 'pvc/#cv' : '#c') + COURSE.code.slice(-4) : '../library/';
+if (COURSE) document.documentElement.dataset.level = COURSE.level === 'ปวช.' ? 'pvc' : 'pvs';
 const unb64 = t => { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 // เฉลยแบบย่อ ข้อละ 2 บิต เรียงตามรายชื่อใน bank.js ใช้ทั้งใน bank.js และลิงก์สำหรับครูรุ่นก่อน (#k=…)
 function linkParse(t) {
@@ -153,14 +163,27 @@ function render() {
 }
 
 function renderHome(app) {
-  setTitle('ตรวจกระดาษคำตอบ', false);
-  const list = DB.quizzes.slice().sort((a, b) => b.created - a.created).map(qz => {
+  setTitle(COURSE ? 'ตรวจข้อสอบ ' + COURSE.name : 'ตรวจกระดาษคำตอบ', false);
+  const mine = COURSE ? DB.quizzes.filter(q => q.course === COURSE.code) : DB.quizzes, others = DB.quizzes.length - mine.length;
+  const list = mine.slice().sort((a, b) => b.created - a.created).map(qz => {
     const n = qz.records.length, sc = qz.records.map(r => grade(qz, r).score).filter(x => x != null);
     const avg = sc.length ? (sc.reduce((a, b) => a + b, 0) / sc.length).toFixed(1) : '–';
     const keys = ['mid', 'fin'].filter(s => qz.keys[s] && qz.keys[s].some(x => x >= 0)).map(s => SETS[s]).join(' · ') || 'ยังไม่ตั้งเฉลย';
     return `<a class="card quiz" data-q="${qz.id}"><div class="t">${esc(qz.name)}</div><div class="mute">${qz.course ? `<span class="code">${esc(qz.course)}</span> · ` : ''}${esc(keys)} · ${qz.numQ} ข้อ</div><div class="mute">ตรวจแล้ว ${n} แผ่น · เฉลี่ย ${avg}</div></a>`;
   }).join('');
-  app.innerHTML = `
+  app.innerHTML = COURSE ? `
+  <div class="card"><div class="mute"><span class="code">${esc(COURSE.code)}</span> · ${esc(COURSE.level)}</div><h2 style="font-size:23px">${esc(COURSE.name)}</h2>
+   <p class="mute" style="margin:0 0 10px">เลือกชุดที่สอบ สร้างแยกหนึ่งชุดต่อห้อง ${BANK && bankGet(COURSE.code) ? 'เฉลยของวิชานี้เติมให้แล้ว' : ''}</p>
+   <div class="grid2"><button class="btn main big" data-new="mid">+ ตรวจกลางภาค</button><button class="btn main big" data-new="fin">+ ตรวจปลายภาค</button></div></div>
+  ${list || '<p class="mute" style="text-align:center">วิชานี้ยังไม่มีชุดสอบ</p>'}
+  <div class="card"><h2>เครื่องมือ</h2><div class="grid2">
+   <button class="btn" id="goRoster">รายชื่อนักศึกษา (${Object.keys(DB.roster).length})</button>
+   <a class="btn" href="${SHEET_PDF}" target="_blank" rel="noopener">กระดาษคำตอบ PDF</a>
+   <button class="btn" id="bk">สำรองข้อมูลทุกวิชา</button>
+   <button class="btn" id="goHelp">วิธีใช้</button>
+   <a class="btn" href="./">ชุดสอบทุกวิชา${others ? ` (อีก ${others})` : ''}</a>
+   <a class="btn" href="${homeURL}">กลับคลังสื่อ ${esc(COURSE.level)}</a></div>
+   <p class="mute" style="margin:10px 0 0">คะแนนและรูปที่สแกนเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ควรกด “สำรองข้อมูลทุกวิชา” เก็บไฟล์ไว้หลังตรวจเสร็จ</p></div>` : `
   <div class="card"><h2>ชุดสอบ</h2><p class="mute" style="margin:0 0 10px">สร้างชุดสอบหนึ่งชุดต่อการสอบหนึ่งครั้ง ตั้งเฉลย แล้วสแกนกระดาษคำตอบด้วยกล้องมือถือ</p>
    <button class="btn main big" id="newQ">+ สร้างชุดสอบใหม่</button></div>
   ${list || '<p class="mute" style="text-align:center">ยังไม่มีชุดสอบ</p>'}
@@ -171,27 +194,30 @@ function renderHome(app) {
    <label class="btn">นำเข้าข้อมูลสำรอง<input type="file" accept=".json,application/json" id="imp" hidden></label>
    <button class="btn" id="goBank">ชุดเฉลยรายวิชา ${BANK ? `(${BANK.sets.length})` : '🔒'}</button>
    <button class="btn" id="goHelp">วิธีใช้</button>
-   <a class="btn" style="grid-column:1/-1" href="../library/">กลับคลังสื่อ</a></div>
+   <a class="btn" style="grid-column:1/-1" href="${homeURL}">กลับคลังสื่อ</a></div>
    <p class="mute" style="margin:10px 0 0">คะแนนและรูปที่สแกนเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ควรกด “สำรองข้อมูล” เก็บไฟล์ไว้หลังตรวจเสร็จ และใช้ไฟล์นี้ย้ายไปเครื่องอื่น</p></div>`;
   app.querySelectorAll('[data-q]').forEach(a => a.onclick = () => go({ v: 'quiz', id: a.dataset.q, tab: 'scan' }));
-  $('#newQ').onclick = newQuiz;
+  app.querySelectorAll('[data-new]').forEach(b => b.onclick = () => newQuiz(b.dataset.new));
+  if ($('#newQ')) $('#newQ').onclick = () => newQuiz();
   $('#goRoster').onclick = () => go({ v: 'roster' });
-  $('#goBank').onclick = bankDialog;
+  if ($('#goBank')) $('#goBank').onclick = bankDialog;
   $('#goHelp').onclick = () => go({ v: 'help' });
   $('#bk').onclick = backup;
-  $('#imp').onchange = e => restore(e.target.files[0]);
+  if ($('#imp')) $('#imp').onchange = e => restore(e.target.files[0]);
 }
 
-function newQuiz() {
+function newQuiz(set) {
+  const hide = COURSE ? ' style="display:none"' : ''; // หน้าของวิชาเดียว: วิชาและรหัสกำหนดไว้แล้ว
   dialog(`<h2>ชุดสอบใหม่</h2>
-   ${listAll().length ? `<label class="f"><span>เลือกวิชา (ไม่บังคับ)</span><select id="nqBank">${bankOptions('')}</select></label>
+   ${COURSE ? `<p style="margin:0 0 8px"><span class="code">${esc(COURSE.code)}</span> ${esc(COURSE.name)}</p>` : ''}
+   ${listAll().length ? `<label class="f"${hide}><span>เลือกวิชา (ไม่บังคับ)</span><select id="nqBank">${bankOptions(COURSE ? COURSE.code : '')}</select></label>
    <div id="nqWhich" hidden><div class="seg">${WHICH.map(([k, l], i) => `<button type="button" data-w="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
    <p class="mute" id="nqHint" style="margin:6px 0 0"></p></div>` : ''}
    <label class="f"><span>ชื่อชุดสอบ</span><input type="text" id="nqName" placeholder="เช่น สอบกลางภาค การทดสอบวัสดุ ปวส.2/1"></label>
-   <label class="f"><span>รหัสวิชา (ไม่บังคับ)</span><input type="text" id="nqCourse" placeholder="เช่น 30121-2002"></label>
+   <label class="f"${hide}><span>รหัสวิชา (ไม่บังคับ)</span><input type="text" id="nqCourse" placeholder="เช่น 30121-2002"></label>
    <label class="f"><span>จำนวนข้อที่ใช้</span><input type="number" id="nqN" value="30" min="1" max="30"></label>
    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-close>ยกเลิก</button><button class="btn main" id="nqOk">สร้าง</button></div>`);
-  let which = 'mid', auto = '';
+  let which = set || 'mid', auto = '';
   if (listAll().length) {
     // เลือกวิชาแล้วเติมชื่อกับรหัสให้ ถ้าครูพิมพ์ชื่อเองไว้แล้วไม่ทับ
     const fill = () => {
@@ -205,14 +231,15 @@ function newQuiz() {
     };
     $('#nqBank').onchange = fill;
     $('#nqWhich').querySelectorAll('[data-w]').forEach(x => x.onclick = () => { which = x.dataset.w; fill(); });
+    if (COURSE) fill();
   } else $('#nqName').focus();
   $('#nqOk').onclick = () => {
-    const name = $('#nqName').value.trim() || 'ชุดสอบ ' + new Date().toLocaleDateString('th-TH');
+    const name = $('#nqName').value.trim() || (COURSE ? COURSE.name + ' ' : 'ชุดสอบ ') + new Date().toLocaleDateString('th-TH');
     const n = Math.max(1, Math.min(30, parseInt($('#nqN').value) || 30));
-    const qz = { id: uid(), name, course: $('#nqCourse').value.trim(), numQ: n, created: Date.now(), keys: { mid: Array(30).fill(-1), fin: null }, records: [] };
+    const qz = { id: uid(), name, course: COURSE ? COURSE.code : $('#nqCourse').value.trim(), numQ: n, created: Date.now(), keys: { mid: Array(30).fill(-1), fin: null }, records: [] };
     const b = BANK && bankGet($('#nqBank').value);
     if (b) { qz.keys = { mid: null, fin: null }; whichSets(which).forEach(s => { qz.keys[s] = toKey(b[s]); }); }
-    DB.quizzes.push(qz); save(); closeDlg(); go({ v: 'quiz', id: qz.id, tab: 'key' });
+    DB.quizzes.push(qz); save(); closeDlg(); go({ v: 'quiz', id: qz.id, tab: COURSE && b ? 'scan' : 'key' });
   };
 }
 
@@ -400,6 +427,7 @@ function renderHelp(app) {
   setTitle('วิธีใช้', true);
   app.innerHTML = `<div class="card"><h2>ขั้นตอน</h2><ol class="how">
    <li>พิมพ์ <a href="${SHEET_PDF}" target="_blank" rel="noopener">กระดาษคำตอบ 30 ข้อ</a> (A4 ได้ 2 ชุด ตัดตามเส้นประ) ใช้ได้ทุกวิชา</li>
+   <li>เปิดหน้าตรวจของแต่ละวิชาได้จากปุ่ม “ตรวจกระดาษคำตอบวิชานี้” ในหน้าคลังสื่อ ปวส. และ ปวช. หน้านั้นแสดงเฉพาะชุดสอบของวิชานั้น</li>
    <li>สร้างชุดสอบ ตั้งเฉลยโดยแตะ ก ข ค ง หรือพิมพ์ต่อกัน หรือระบายกระดาษเฉลยหนึ่งแผ่นแล้วกด “สแกนกระดาษเฉลย”</li>
    <li>ข้อสอบในคลังสื่อ เลือกวิชาตอนสร้างชุดสอบแล้วเฉลยเติมให้ครบ ไม่ต้องตั้งเฉลยเอง</li>
    <li>ถ้ามีข้อสอบสองชุด (กลางภาค/ปลายภาค) ใส่เฉลยทั้งสองชุด ระบบเลือกตามช่องที่นักศึกษาระบาย</li>
@@ -476,6 +504,7 @@ function recordFromRead(rd) {
   return { u: uid(), sid: rd.id.replace(/[_?]/g, ''), rawId: rd.id, idOk: rd.idOk, set: rd.set === 'mid' || rd.set === 'fin' ? rd.set : null, ans: rd.answers.slice(), multi, t: Date.now() };
 }
 function storeRecord(qz, rec, warpImg) {
+  qz = Q(qz.id) || qz; // อีกแท็บบันทึกระหว่างสแกน ชุดสอบถูกอ่านใหม่แล้ว
   const dup = rec.sid ? qz.records.find(x => x.sid === rec.sid) : null;
   if (dup) { qz.records = qz.records.filter(x => x !== dup); imgDel(dup.u); }
   qz.records.push(rec); save();
@@ -602,5 +631,7 @@ const Scanner = (() => {
 
 load(); bankLoad(); render(); bankUnlock();
 window.addEventListener('hashchange', bankUnlock);
-window.addEventListener('storage', e => { if (e.key === KEY || e.key === BKEY) { load(); bankLoad(); render(); } });
+window.addEventListener('storage', e => { if (e.key === KEY) sync(); else if (e.key === BKEY) { bankLoad(); render(); } });
+window.addEventListener('pageshow', sync);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 })();

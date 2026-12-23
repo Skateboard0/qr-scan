@@ -57,6 +57,10 @@ main{padding:clamp(20px,3vw,36px) max(5vw,16px) 56px}
 .labs a{text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 10px;font-size:14px;display:flex;gap:8px;align-items:center;min-height:40px}
 .labs a:hover,.labs a:focus-visible{border-color:var(--acc);outline:none}
 .labs b{font:700 15px "JetBrains Mono",monospace;color:var(--acc);min-width:1.6em}
+.lv{display:inline-flex;gap:4px;padding:4px;margin:0 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.lv a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:92px;padding:0 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:17px;color:var(--mute)}
+.lv a:hover{background:var(--chip);color:var(--ink)}.lv a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.lv a.on{background:var(--acc);color:#fff}
 .none{color:var(--mute);font-size:15px;padding-top:9px}
 .sec{max-width:1180px;margin:8px auto 18px;scroll-margin-top:16px}
 .sec>h2{font-size:clamp(24px,3vw,32px);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
@@ -81,6 +85,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
 <header class="top"><div class="wrap">
  <div class="hero">
   <div>
+   <nav class="lv" aria-label="สลับระดับ"><a class="on" aria-current="page" href="./">ปวส.</a><a href="pvc/">ปวช.</a></nav>
    <h1>คลังสื่อการสอน<br><em>แผนกวิชาโยธา</em></h1>
    <p>รวมลิงก์สื่อ 3 มิติ คู่มือ ใบงาน และสไลด์ของทุกรายวิชา ระดับ ปวส. · วิทยาลัยเทคนิคสกลนคร · ครูจักรพงษ์ ศิริชัยราวรรณ์</p>
    <p style="margin:-10px 0 22px"><a class="btn main" href="../grader/">โปรแกรมตรวจกระดาษคำตอบ <small>สแกนด้วยกล้องมือถือ</small></a></p>
@@ -112,7 +117,9 @@ const IC={
  mid:'<svg viewBox="0 0 28 28"><rect x="5" y="3" width="18" height="23" rx="2" fill="#fff" stroke="#23272b" stroke-width="1.5"/><g fill="#23272b"><rect x="8" y="8" width="3" height="3"/><rect x="8" y="14" width="3" height="3"/><rect x="8" y="20" width="3" height="3"/><rect x="13" y="9" width="7" height="1.5"/><rect x="13" y="15" width="7" height="1.5"/><rect x="13" y="21" width="6" height="1.5"/></g></svg>',
  sl:'<svg viewBox="0 0 28 28"><rect x="2" y="5" width="24" height="16" rx="2" fill="#23272b"/><rect x="5" y="8" width="9" height="10" fill="#e8692c"/><rect x="16" y="9" width="7" height="2" fill="#fff"/><rect x="16" y="13" width="6" height="2" fill="#fff"/><rect x="13" y="21" width="2" height="4" fill="#23272b"/></svg>'};
 IC.ex=IC.mid;IC.mc=IC.mid;
-const K={'3d':'สื่อ 3 มิติ',man:'คู่มือ',ws:'ใบงาน',sl:'สไลด์',tc:'แผนการสอน (ครู)',ex:'ข้อสอบ (ครู)',mc:'ข้อสอบปรนัย (ครู)'};
+IC.gr='<svg viewBox="0 0 28 28"><rect x="5" y="3" width="18" height="23" rx="2" fill="#fff" stroke="#23272b" stroke-width="1.5"/><circle cx="10" cy="9" r="2" fill="#23272b"/><circle cx="16" cy="9" r="2" fill="none" stroke="#23272b" stroke-width="1.3"/><path d="M9 18l4 4 7-8" stroke="#e8692c" stroke-width="2.6" fill="none"/></svg>';
+const K={'3d':'สื่อ 3 มิติ',man:'คู่มือ',ws:'ใบงาน',sl:'สไลด์',tc:'แผนการสอน (ครู)',ex:'ข้อสอบ (ครู)',mc:'ข้อสอบปรนัย (ครู)',gr:'ตรวจข้อสอบ (ครู)'};
+const GR='../grader/?c=';
 const C=[
 {id:'c2002',code:'30121-2002',name:'การทดสอบวัสดุงานโยธา',who:'ปวส.2 กลุ่ม 1, 3, 4 · 14 การทดลอง',
  '3d':{title:'ห้องปฏิบัติการเสมือน 3 มิติ',base:G('2002'),
@@ -529,9 +536,10 @@ function three(c){
  return row('3d',`<div class="links"><a class="btn main" href="${esc(t.base+1)}" target="_blank" rel="noopener">${esc(t.title)} <small>เริ่มที่ 1</small></a></div><div class="labs">${chips}</div>`);
 }
 const list=(k,a,sub)=>row(k,a.length?`<div class="links">${a.map(lk).join('')}</div>`:'<div class="none">ยังไม่มี</div>',sub);
+const gr=c=>row('gr',`<div class="links"><a class="btn" href="${GR+esc(c.code)}" target="_blank" rel="noopener">ตรวจกระดาษคำตอบวิชานี้</a></div>`);
 const BY=Object.fromEntries(C.map(c=>[c.code,c]));
 const XB=Object.fromEntries(X.map(e=>[e.code,e]));
-const card=c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}${c.tc?list('tc',c.tc):''}${XB[c.code]?list('ex',[...(XB[c.code].mid||[]),...(XB[c.code].fin||[])]):''}${XB[c.code]&&XB[c.code].mc?list('mc',XB[c.code].mc,1):''}</section>`;
+const card=c=>`<section class="course" id="${c.id}"><div class="ch"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="who">${esc(c.who)}</span></div>${three(c)}${list('man',c.man)}${list('ws',c.ws)}${list('sl',c.sl)}${c.tc?list('tc',c.tc):''}${XB[c.code]?list('ex',[...(XB[c.code].mid||[]),...(XB[c.code].fin||[])]):''}${XB[c.code]&&XB[c.code].mc?list('mc',XB[c.code].mc,1):''}${gr(c)}</section>`;
 const has=g=>g.c.filter(([k])=>BY[k]),miss=g=>g.c.filter(([k])=>!BY[k]);
 const gname=(x,g)=>g.t||x.h;
 document.getElementById('nav').innerHTML=S.flatMap(x=>x.g.map(g=>{const h=has(g);return `<div class="navg"><span>${esc(gname(x,g))}</span>${h.length?h.map(([k])=>`<a href="#${BY[k].id}"><b>${k}</b> ${esc(BY[k].name)}</a>`).join(''):`<a href="#${g.id}">ยังไม่มีสื่อ ดูรายวิชา</a>`}</div>`})).join('')
