@@ -380,7 +380,10 @@ const LABCFG={
   {const g=B.group();const c=cyl(.025,.035,.05,M.brass(),16,true);c.position.y=.025;g.add(c);const as=cyl(.024,.033,.045,M.asphalt(),16);as.position.y=.024;g.add(as);const pl=box(.12,.006,.12,M.brass());g.add(pl);
    a.reg('collar',g,[-1.6,0,1.25],'ปลอกทองเหลืองทรงกรวย','บรรจุกากแอสฟัลต์',{ly:.3})}
   {const g=B.group();a.disp('watch',B.stopwatch(g));a.reg('watch',g,[1.6,0,1.0],'นาฬิกาจับเวลา','',{ly:.6})}
-  {const g=B.group();B.thermo(g,.6);g.rotation.z=.2;a.reg('thermo',g,[.75,.05,.0],'เทอร์โมมิเตอร์','',{ly:.85})}
+  {const g=B.group();B.thermo(g,.75);g.rotation.z=-.2;a.reg('thermo',g,[.55,.24,.3],'เทอร์โมมิเตอร์','',{ly:.85})}
+  /* พื้นที่แตะล่องหน ให้กดเลือกชิ้นเล็กได้ง่ายบนมือถือ */
+  const hit=(k,x,y,z,rx,ry,rz)=>{const m=mat(0xffffff);m.transparent=true;m.opacity=0;m.depthWrite=false;const h=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),m);h.position.set(x,y,z);h.scale.set(rx,ry,rz);REG[k].add(h)};
+  hit('dish',0,0.05,0,0.27,0.15,0.27);hit('collar',0,0.05,0,0.26,0.17,0.26);hit('thermo',0,0.56,0,0.17,0.26,0.17);
  },
  acts:[
   {t:'เทกากลงปลอก ปาดผิว แช่น้ำเย็น 5 °C',cam:'cold',anim:async(K)=>{await K.move('collar',-2.6,.15,.2,800);await K.sleep(700)}},

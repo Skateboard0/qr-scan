@@ -387,6 +387,9 @@ const LABCFG={
    a.reg('cond',g,[-.75,.82,.2],'เครื่องควบแน่น','ระบายความร้อนด้วยน้ำ',{ly:.6})}
   {const g=B.group();const lvl=B.cylinder(g,.07,.55,0.001,0xd4a017);g.userData.lvl=lvl;track(lvl);a.disp('cyl',mkReadout(g,[0,.8,0],'0.0 มล.',.55));a.reg('cyl',g,[.15,0,.2],'กระบอกตวง 100 มล.','อ่านละเอียด 0.5 มล.',{ly:1.05})}
   {const g=B.group();const c=cyl(.1,.1,.14,M.metal(),20,true);c.position.y=.07;g.add(c);const bt=cyl(.1,.1,.01,M.metal());g.add(bt);a.reg('can',g,[1.4,0,1.0],'กระป๋องรับกาก','240 มล. · ใช้ทดสอบต่อ',{ly:.45})}
+  /* พื้นที่แตะล่องหน ให้กดเลือกชิ้นเล็กได้ง่ายบนมือถือ */
+  const hit=(k,x,y,z,rx,ry,rz)=>{const m=mat(0xffffff);m.transparent=true;m.opacity=0;m.depthWrite=false;const h=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),m);h.position.set(x,y,z);h.scale.set(rx,ry,rz);REG[k].add(h)};
+  hit('can',0,0.08,0,0.28,0.2,0.28);
  },
  acts:[
   {t:'ประกอบชุดกลั่น จุดไฟ',cam:'flask',anim:async(K)=>{K.o('burner').userData.fl.visible=true;await K.count('thermo',30,160,0,' °C',1500)},

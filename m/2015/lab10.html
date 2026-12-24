@@ -386,6 +386,9 @@ const LABCFG={
   {const g=B.group();for(let i=0;i<3;i++){const m=B.group();const e1=box(.12,.04,.1,M.brass());e1.position.x=-.12;m.add(e1);const e2=e1.clone();e2.position.x=.12;m.add(e2);const nk=box(.14,.035,.04,M.asphalt());m.add(nk);m.position.set(0,.03,-.2+i*.2);g.add(m)}
    const pl=box(.45,.01,.7,M.brass());pl.position.y=.005;g.add(pl);a.reg('mold',g,[-1.6,0,1.25],'แบบทองเหลือง','คอ 1 × 1 ซม. · 3 ชิ้น',{ly:.5})}
   {const g=B.group();B.thermo(g,.6);g.rotation.z=.15;a.reg('thermo',g,[2.6,.05,.5],'เทอร์โมมิเตอร์','25 ± 0.5 °C',{ly:.85})}
+  /* พื้นที่แตะล่องหน ให้กดเลือกชิ้นเล็กได้ง่ายบนมือถือ */
+  const hit=(k,x,y,z,rx,ry,rz)=>{const m=mat(0xffffff);m.transparent=true;m.opacity=0;m.depthWrite=false;const h=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),m);h.position.set(x,y,z);h.scale.set(rx,ry,rz);REG[k].add(h)};
+  hit('knife',-0.05,0.05,0,0.27,0.15,0.2);hit('thermo',0,0.35,0,0.16,0.32,0.16);hit('sieve',0,0.1,0,0.24,0.2,0.24);
  },
  acts:[
   {t:'เทแอสฟัลต์ผ่านตะแกรงเบอร์ 50 ลงแบบ ปาด แช่อ่าง',cam:'mold',anim:async(K)=>{await K.move('sieve',-1.6,.4,1.25,700);await K.sleep(500);await K.move('sieve',-3.2,0,1.2,500);await K.move('knife',-1.6,.08,1.25,500);await K.moveBy('knife',0,0,-.3,400);await K.move('knife',-2.6,0,1.3,400)},

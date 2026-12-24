@@ -377,9 +377,9 @@ const LABCFG={
  scene(a){const {B,M,box,cyl,mat,track}=a;
   {const g=B.group();B.hotplate(g);const pot=cyl(.16,.14,.2,M.metal(),24,true);pot.position.y=.26;g.add(pot);const as=cyl(.15,.13,.14,M.asphalt(),24);as.position.y=.23;g.add(as);a.reg('hot',g,[-3.6,0,.6],'เตาอุ่นแอสฟัลต์','ไม่เกิน SP + 110 °C',{ly:.75})}
   {const g=B.group();B.bath(g,1.1,.5,.7);a.disp('bath',mkReadout(g,[0,.75,0],'25.0 °C',.6));a.reg('bath',g,[-2.0,0,.2],'อ่างน้ำควบคุม','25 ± 0.1 °C',{ly:1.0})}
-  {const g=B.group();B.thermo(g,.6);g.rotation.z=.2;a.reg('thermo',g,[-1.45,.05,.0],'เทอร์โมมิเตอร์','อ่าน 0.1 °C',{ly:.85})}
+  {const g=B.group();B.thermo(g,.75);g.rotation.z=-.2;{const hm=mat(0xffffff);hm.transparent=true;hm.opacity=0;hm.depthWrite=false;const hs=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),hm);hs.position.y=0.56;hs.scale.set(.17,.26,.17);g.add(hs)}a.reg('thermo',g,[-1.68,.24,.3],'เทอร์โมมิเตอร์','อ่าน 0.1 °C',{ly:.85})}
   {const g=B.group();const c=cyl(.1,.1,.08,M.metal(),24,true);c.position.y=.04;g.add(c);const bt=cyl(.1,.1,.01,M.metal());g.add(bt);const as=cyl(.095,.095,.06,M.asphalt(),24);as.position.y=.035;g.add(as);
-   a.reg('cup',g,[-2.0,.1,.2],'ภาชนะตัวอย่าง','Ø 55 มม. ลึก 35 มม.',{ly:.5})}
+   {const hm=mat(0xffffff);hm.transparent=true;hm.opacity=0;hm.depthWrite=false;const hs=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),hm);hs.position.y=0.05;hs.scale.set(.3,.2,.3);g.add(hs)}a.reg('cup',g,[-2.15,.02,1.2],'ภาชนะตัวอย่าง','Ø 55 มม. ลึก 35 มม.',{ly:.5})}
   {const g=B.group();const base=box(.7,.08,.6,mat(0x333333));base.position.y=.04;g.add(base);const col=cyl(.03,.03,1.2,M.metal(),12);col.position.set(-.2,.64,-.15);g.add(col);
    const arm=box(.4,.08,.12,mat(0x555555,{metalness:.5}));arm.position.set(0,1.0,-.1);g.add(arm);const dial=cyl(.16,.16,.04,mat(0xf4f4f0),30);dial.rotation.x=Math.PI/2;dial.position.set(0,1.18,-.04);g.add(dial);
    const ndl=track(B.group());const rod=cyl(.008,.008,.42,M.metal(),8);rod.position.y=.21;ndl.add(rod);const tip=cyl(.002,.006,.05,mat(0x222222),8);tip.position.y=-.02;ndl.add(tip);ndl.position.set(0,.5,0);g.add(ndl);g.userData.ndl=ndl;

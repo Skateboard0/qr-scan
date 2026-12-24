@@ -388,6 +388,9 @@ const LABCFG={
   {const g=B.group();B.hotplate(g);a.reg('hot',g,[1.2,0,.9],'เตาไฟฟ้าพร้อมแท่งคน','5 °C/นาที',{ly:.5})}
   {const g=B.group();[-1,1].forEach(s=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(.05,.01,8,20),M.brass());ring.rotation.x=Math.PI/2;ring.position.set(s*.1,.02,0);g.add(ring);const b=new THREE.Mesh(new THREE.SphereGeometry(.028,14,10),mat(0x9aa2a7,{metalness:.9}));b.position.set(s*.1,.06,.12);g.add(b)});
    a.reg('rings',g,[-2.3,0,.9],'วงแหวนทองเหลือง + ลูกบอล','ลูกบอล 3.5 ก.',{ly:.45})}
+  /* พื้นที่แตะล่องหน ให้กดเลือกชิ้นเล็กได้ง่ายบนมือถือ */
+  const hit=(k,x,y,z,rx,ry,rz)=>{const m=mat(0xffffff);m.transparent=true;m.opacity=0;m.depthWrite=false;const h=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),m);h.position.set(x,y,z);h.scale.set(rx,ry,rz);REG[k].add(h)};
+  hit('rings',0,0.07,0.05,0.28,0.18,0.22);hit('thermo',0,0.55,0,0.14,0.32,0.14);
  },
  acts:[
   {t:'เทแอสฟัลต์ลงวงแหวน ปล่อยเย็น ปาดผิว',cam:'rings',anim:async(K)=>{await K.move('rings',-3.4,.02,.9,700);await K.sleep(500);await K.move('rings',-2.3,0,.9,600)}},

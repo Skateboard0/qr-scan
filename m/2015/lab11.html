@@ -385,6 +385,9 @@ const LABCFG={
   {const g=B.group();B.thermo(g,.8);a.disp('thermo',mkReadout(g,[.25,.95,0],'30 °C',.6));a.reg('thermo',g,[.12,.34,.12],'เทอร์โมมิเตอร์','ASTM 11C ถึง 400 °C',{ly:1.15})}
   {const g=B.group();const s=box(.9,.7,.02,mat(0x6b6b6b,{side:THREE.DoubleSide}));s.position.set(0,.35,-.4);g.add(s);[-1,1].forEach(k=>{const w=box(.02,.7,.8,mat(0x6b6b6b));w.position.set(k*.45,.35,0);g.add(w)});a.reg('shield',g,[0,0,.2],'ที่บังลม','กันลมรบกวนเปลวไฟ',{ly:1.05})}
   {const g=B.group();const l=cyl(.14,.14,.02,M.metal(),24);l.position.y=.01;g.add(l);const k=cyl(.02,.02,.04,mat(0x333333));k.position.y=.03;g.add(k);a.reg('lid',g,[1.3,0,.9],'ฝาปิดดับไฟ','ปิดถ้วยหลังได้จุดติดไฟ',{ly:.35})}
+  /* พื้นที่แตะล่องหน ให้กดเลือกชิ้นเล็กได้ง่ายบนมือถือ */
+  const hit=(k,x,y,z,rx,ry,rz)=>{const m=mat(0xffffff);m.transparent=true;m.opacity=0;m.depthWrite=false;const h=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),m);h.position.set(x,y,z);h.scale.set(rx,ry,rz);REG[k].add(h)};
+  hit('flame',-0.3,0.03,0,0.22,0.12,0.12);hit('lid',0,0.05,0,0.3,0.17,0.3);hit('cup',0,0.06,0,0.2,0.12,0.2);
  },
  acts:[
   {t:'ครั้งที่ 1 · ให้ความร้อนจนเกิดวาบ',cam:'cup',
