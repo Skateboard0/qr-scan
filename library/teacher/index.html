@@ -26,7 +26,7 @@ h1{font-size:clamp(30px,4.4vw,46px)}h1 em{font-style:normal;color:var(--acc)}
 .lv a:hover{background:var(--chip);color:var(--ink)}.lv a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .lv a.on{background:var(--acc);color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:9px 14px;min-height:44px;font-size:15px;line-height:1.3;cursor:pointer}
-.btn:hover,.btn:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:1px}
+.btn:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:1px}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 .btn:disabled{opacity:.6}
 .gate{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;max-width:520px;box-shadow:0 10px 30px -12px var(--shadow)}
@@ -40,9 +40,17 @@ h1{font-size:clamp(30px,4.4vw,46px)}h1 em{font-style:normal;color:var(--acc)}
 .seg button{border:0;background:none;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;color:var(--mute);cursor:pointer}
 .seg button.on{background:var(--ink);color:#fff}
 .tools input{flex:1 1 200px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 12px;min-height:48px}
-.grp{font-size:clamp(19px,2.2vw,23px);padding-left:12px;border-left:4px solid var(--acc);margin:22px 0 12px}
+.grp{font-size:clamp(17px,2vw,21px);padding-left:10px;border-left:4px solid var(--acc);margin:14px 0 8px}
+/* เปิดล็อกแล้ว: หัวเรื่องย่อลง ให้ปุ่มเลือกวิชาอยู่บนสุดของจอ */
+.open h1{font-size:22px}.open #body{margin-top:2px}.open .lv{margin-bottom:10px}.open .wrap{padding-top:clamp(14px,2vw,32px)}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.pick{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;min-height:54px;cursor:pointer;line-height:1.3;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.pick .code{font-size:13px}
+.pick:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:1px}
+@media(hover:hover){.btn:hover,.pick:hover{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:1px}}
+#back{font-weight:600;font-size:16px;min-height:48px}
 .grp small{font:500 14px Anuphan,sans-serif;color:var(--mute)}
-.course{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 0 14px;overflow:hidden;box-shadow:0 10px 30px -14px var(--shadow);scroll-margin-top:90px}
+.course{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 0 14px;overflow:hidden;box-shadow:0 10px 30px -14px var(--shadow);margin-top:8px}
 .ch{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 20px 10px}
 .code{font:700 15px "JetBrains Mono",monospace;color:var(--acc)}.ch h3{font-size:21px}
 .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 20px;border-top:1px solid var(--line);align-items:center}
@@ -52,18 +60,18 @@ h1{font-size:clamp(30px,4.4vw,46px)}h1 em{font-style:normal;color:var(--acc)}
 .none{color:var(--mute);padding:20px 0}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
 [hidden]{display:none!important}
-@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px;padding:10px 16px}.ch{padding:14px 16px 10px}.row .links{display:grid;grid-template-columns:1fr 1fr}.lv a{padding:0 14px}}
+@media(max-width:700px){.picks{grid-template-columns:1fr 1fr;gap:6px}.pick{padding:5px 10px;font-size:14px;line-height:1.25}.tools input{order:3;flex-basis:100%}#out{margin-left:auto;padding:9px 12px}#back{flex:1}.row{grid-template-columns:1fr;gap:6px;padding:10px 16px}.ch{padding:14px 16px 10px}.row .links{display:grid;grid-template-columns:1fr 1fr}.lv a{padding:0 14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <nav class="lv" aria-label="สลับหน้า"><a href="../">ปวส.</a><a href="../pvc/">ปวช.</a><a class="on" aria-current="page" href="./">ครู <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg></a></nav>
- <h1>ข้อสอบและเฉลย<br><em>สำหรับครู แผนกวิชาโยธา</em></h1>
+ <h1 id="h">ข้อสอบและเฉลย<br><em>สำหรับครู แผนกวิชาโยธา</em></h1>
  <p class="lead" id="lead">ข้อสอบ เฉลย และข้อสอบปรนัยของทุกรายวิชา ระดับ ปวส. และ ปวช. เปิดได้เฉพาะครูที่มีรหัส</p>
  <div class="gate" id="gate" hidden></div>
  <noscript>หน้านี้ต้องเปิด JavaScript</noscript>
  <div id="body" hidden>
-  <div class="tools"><div class="seg" role="group" aria-label="เลือกระดับ" id="seg"></div><input type="search" id="q" placeholder="ค้นหาชื่อวิชาหรือรหัสวิชา" aria-label="ค้นหาวิชา"><button class="btn" id="out" type="button">ล็อกหน้านี้</button></div>
+  <div class="tools"><button class="btn main" id="back" type="button" hidden>‹ เลือกวิชาอื่น</button><div class="seg" role="group" aria-label="เลือกระดับ" id="seg"></div><input type="search" id="q" placeholder="ค้นหาชื่อวิชาหรือรหัสวิชา" aria-label="ค้นหาวิชา"><button class="btn" id="out" type="button">ล็อกหน้านี้</button></div>
   <main id="main"></main>
  </div>
 </div>
@@ -75,21 +83,31 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
 'use strict';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SHEET='1dNhB_X2lZUU7FSifaS1piGLrLx-vc6To',V=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view',LV=['ปวส.','ปวช.'];
-let C=null,lv=LV[0];
+let C=null,lv=LV[0],cur=null,listY=0; const H0=$('h').innerHTML,root=document.documentElement;
 const a=(id,t,m)=>`<a class="btn${m?' main':''}" href="${V(id)}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 const T=['ข้อสอบกลางภาค','เฉลยกลางภาค','ข้อสอบปลายภาค','เฉลยปลายภาค'];
 const links=f=>`<div class="links">${T.map((t,i)=>a(f[i],t,i%2===0)).join('')}</div>`;
 // เปิดหน้าตรวจด้วย rel=opener เพื่อให้แท็บใหม่ได้สิทธิ์ที่เปิดล็อกไว้แล้วในแท็บนี้ ไม่ต้องใส่รหัสซ้ำ
-const card=c=>`<section class="course" id="t${esc(c[0])}"><div class="ch"><span class="code">${esc(c[0])}</span><h3>${esc(c[1])}</h3></div><div class="row"><b>ข้อสอบ</b>${links(c[4].slice(0,4))}</div><div class="row"><b>ปรนัย 30 ข้อ</b>${links(c[4].slice(4))}</div><div class="row"><b>ตรวจข้อสอบ</b><div class="links"><a class="btn" href="../../grader/?c=${esc(c[0])}" target="_blank" rel="opener">ตรวจกระดาษคำตอบ</a>${a(SHEET,'กระดาษคำตอบ')}</div></div></section>`;
+const card=c=>`<section class="course"><div class="ch"><span class="code">${esc(c[0])}</span><h3>${esc(c[1])}</h3></div><div class="row"><b>ข้อสอบ</b>${links(c[4].slice(0,4))}</div><div class="row"><b>ปรนัย 30 ข้อ</b>${links(c[4].slice(4))}</div><div class="row"><b>ตรวจข้อสอบ</b><div class="links"><a class="btn" href="../../grader/?c=${esc(c[0])}" target="_blank" rel="opener">ตรวจกระดาษคำตอบ</a>${a(SHEET,'กระดาษคำตอบ')}</div></div></section>`;
+const pick=c=>`<button type="button" class="pick" data-c="${esc(c[0])}"><span class="code">${esc(c[0])}</span>${esc(c[1])}</button>`;
+// สองหน้าในหน้าเดียว: รายการปุ่มเลือกวิชา ↔ วิชาที่เลือก (ที่อยู่ลงท้าย #รหัสวิชา ปุ่มย้อนกลับของเครื่องจึงใช้ได้)
 function draw(){
- document.documentElement.dataset.level=lv===LV[1]?'pvc':'pvs';
+ const id=location.hash.slice(1); cur=C.find(c=>c[0]===id)||null; if(cur)lv=cur[2];
+ root.dataset.level=lv===LV[1]?'pvc':'pvs';
+ $('back').hidden=!cur; $('seg').hidden=$('q').hidden=!!cur;
+ $('h').textContent=cur?'ข้อสอบและเฉลย':'เลือกรายวิชา';
+ if(cur){$('main').innerHTML=card(cur);return;}
  $('seg').innerHTML=LV.map(l=>`<button type="button" class="${l===lv?'on':''}" aria-pressed="${l===lv}">${l} (${C.filter(c=>c[2]===l).length})</button>`).join('');
- [...$('seg').children].forEach((b,i)=>b.onclick=()=>{lv=LV[i];draw();scrollTo(0,Math.min(scrollY,$('body').offsetTop));});
+ [...$('seg').children].forEach((b,i)=>b.onclick=()=>{lv=LV[i];$('q').value='';draw();scrollTo(0,0);});
  const q=$('q').value.trim().toLowerCase(),L=C.filter(c=>q?(c[0]+' '+c[1]).toLowerCase().includes(q):c[2]===lv),G=[...new Set(L.map(c=>c[2]+'|'+c[3]))];
- $('main').innerHTML=G.map(g=>{const x=L.filter(c=>c[2]+'|'+c[3]===g);return `<h2 class="grp">${esc((q?x[0][2]+' · ':'')+x[0][3])} <small>(${x.length} วิชา)</small></h2>`+x.map(card).join('');}).join('')||'<p class="none">ไม่พบวิชาที่ค้นหา</p>';
+ $('main').innerHTML=G.map(g=>{const x=L.filter(c=>c[2]+'|'+c[3]===g);return `<h2 class="grp">${esc((q?x[0][2]+' · ':'')+x[0][3])} <small>(${x.length} วิชา)</small></h2><div class="picks">${x.map(pick).join('')}</div>`;}).join('')||'<p class="none">ไม่พบวิชาที่ค้นหา</p>';
 }
-function show(d){C=d.courses;$('gate').hidden=true;$('gate').innerHTML='';$('body').hidden=false;$('lead').hidden=true;draw();}
-function gate(){C=null;$('main').innerHTML='';$('q').value='';$('body').hidden=true;$('lead').hidden=false;$('gate').hidden=false;TLock.form($('gate'),show);}
+$('main').onclick=e=>{const b=e.target.closest('.pick'); if(!b)return; listY=scrollY; history.pushState({t:1},'','#'+b.dataset.c); draw(); scrollTo(0,0); $('back').focus({preventScroll:true});};
+$('back').onclick=()=>{if(history.state&&history.state.t)history.back(); else{history.replaceState(null,'',location.pathname+location.search);draw();scrollTo(0,0);}};
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('popstate',()=>{if(!C)return; const was=cur; draw(); scrollTo(0,cur?0:listY); const b=!cur&&was&&$('main').querySelector(`[data-c="${was[0]}"]`); if(b)b.focus({preventScroll:true});});
+function show(d){C=d.courses;$('gate').hidden=true;$('gate').innerHTML='';$('body').hidden=false;$('lead').hidden=true;root.classList.add('open');draw();scrollTo(0,0);}
+function gate(){C=cur=null;$('main').innerHTML='';$('q').value='';$('body').hidden=true;$('lead').hidden=false;$('gate').hidden=false;root.classList.remove('open');$('h').innerHTML=H0;TLock.form($('gate'),show);}
 $('q').oninput=draw;
 $('out').onclick=async()=>{await TLock.forget();gate();};
 TLock.auto().then(d=>d?show(d):gate(),gate);
