@@ -1,4 +1,4 @@
-/* รายชื่อวิชาและเฉลยปรนัยแบบย่อ · เพิ่มวิชาให้ต่อท้ายเท่านั้น */
+/* รายชื่อวิชา เฉลยอยู่ในกล่องล็อกของหน้าครู (library/teacher/data.js) · เพิ่มวิชาให้ต่อท้ายเท่านั้น */
 window.GRADER_COURSES=[["20100-1008","พื้นฐานงานปูน","ปวช."],
 ["20100-1009","เขียนแบบเบื้องต้น","ปวช."],
 ["20100-1010","การสำรวจเบื้องต้น","ปวช."],
@@ -69,5 +69,3 @@ window.GRADER_COURSES=[["20100-1008","พื้นฐานงานปูน","
 ["30121-2026","โครงงานด้านโยธา","ปวส."],
 ["30121-2027","โครงงานด้านโยธา 1","ปวส."],
 ["30121-2028","โครงงานด้านโยธา 2","ปวส."]];
-window.GRADER_MADE='2026-12-23';
-window.GRADER_KEYS='RmfB9PJN0ncrHiDhYQeWzegR7JsQeWzegR7JvKGzrRPWG0TKGzrRPWG0TEuhOGPvWEXEuhOGPvWEWfOyB5-ZSEGfOyB5-ZSEHBGe2EhKPnfEk2RtcvoNKH0g5B271JIR4vInfLJRlZc4dNLorNBZc4dNLorNA6YEnl3wjtE6YEnl3wjtHUi0LgefuFHUi0LgefuFEu0dcHpyXiAu0dcHpyXiAH3vslJHSiEH3vslJHSiEJDm2wn1FOsJDm2wn1FOtfJYOIF0vbhfJYOIF0vbhLxNcWLuyWBLxNcWLuyWC2kufFCx9SC2kufFCx9SB8RHKFLNri18RHKFLNri2yXWGydwTjiyXWGydwTjjUMQuaW7EY_UMQuaW7EY8nDt0jUskZsnDt0jUskZuJNMRGmnO9OJNMRGmnO9OJQ1JN74tCeJQ1JN74tCfhYYlPU-LHjhYYlPU-LHi1waMNYwXbq1waMNYwXbqDHzJZJ27ZCDHzJZJ27ZCQ0i8bH1CaeQ0i8bH1Caelxm8PHxQpilxm8PHxQphHhcuOEU5uxHhcuOEU5uwlH6Ihd9LMklH6Ihd9LMkpBcLb3kUrwpBcLb3kUrxDSS5b4RM9pDSS5b4RM9o7szRxkeUpg7szRxkeUphZx0INejOuRZx0INejOuR5gw3JlL24R5gw3JlL24RH2ITl54L4QLEOh-TNaZ0fcreYG-YEEeI10htg7RsHSG1PDtrlLJ3dMnYoZgwwdl7OZy4lAonT5NrHQ1LfiLFwhh9hmMuF0h53FrDtHhQTx5bgrlwm0tDRLJ7UbGY2svIcTLbcU41DpCml8NZtDgodyL4U0Q-h4l3YuEvUJMLdmGvUzweCWS2mbZyYzB3MGH0g5B271JLhfpRNLE4aODlhRevLcSM-U6QaysRx1Qd-hs8kymEr0EeBadx46PE-WBpZ9MiBbxmw75GxSxjXIU4eGbNiLRrz0ExZsFDzWlLrHuSBEXtY3kzouGCPMnYmdxd-tdByKTTQp62QrUHcPiGgmZzk58HFygmZzk58HFyb1DeEKRNsub1DeEKRNss4eHeQcbOSk4eHeQcbOSm204kNGTDZu204kNGTDZuHTNrI2UbwaHTNrI2UbwYrmN0M2InXQrmN0M2InXRIiRrJ3En09IiRrJ3En08HTrUaX7DkgHTrUaX7DkitBQnTJabzOtBQnTJabzOUOW6dwj7EGUOW6dwj7EFrNk2vQYgdNrNk2vQYgdM2vMZJMhaU82vMZJMhaU-OxTY6RfIxaOxTY6RfIxa8IHTnT5aYS8IHTnT5aYQF9gujnJcbEF9gujnJcbHBFNjFvkK57BFNjFvkK55EGDi0rdb5NEGDi0rdb5M7HisdZs1gQ7HisdZs1gRly8GbNbgTJly8GbNbgTJMmIcNlKbzc';
