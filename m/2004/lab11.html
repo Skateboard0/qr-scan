@@ -592,7 +592,7 @@ function restoreAll(){TRACK.forEach(o=>{const t=o.userData.t0;o.position.copy(t.
 function mkLCD(parent,w,hh,pos,rotX,d0,colors){const c=document.createElement('canvas');c.width=320;c.height=96;const t=new THREE.CanvasTexture(c);const g=c.getContext('2d');
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,hh),new THREE.MeshBasicMaterial({map:t}));m.position.set(...pos);if(rotX)m.rotation.x=rotX;parent.add(m);
   const col=colors||['#132a17','#7dff9a'];const set=txt=>{g.fillStyle=col[0];g.fillRect(0,0,320,96);g.fillStyle=col[1];g.font='700 54px "JetBrains Mono",ui-monospace,monospace';g.textAlign='right';g.textBaseline='middle';g.fillText(txt,304,50);t.needsUpdate=true};
-  set(d0);return{set,d0}}
+  set(d0);return{set,d0,sprite:m}}
 /* readout sprite (floating number) */
 function mkReadout(parent,pos,d0,scale){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');const t=new THREE.CanvasTexture(c);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));const sc=scale||.7;s.scale.set(sc,sc/4,1);s.position.set(...pos);s.renderOrder=11;parent.add(s);
@@ -727,7 +727,9 @@ function initScene(){
   let down=null;cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
   cv.addEventListener('pointerup',e=>{if(!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;if(dx*dx+dy*dy>64)return;
     const r=cv.getBoundingClientRect();const v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v,camera);
-    const hits=ray.intersectObjects(scene.children,true);for(const hh of hits){let o=hh.object;while(o&&!o.userData.pick)o=o.parent;if(o&&o.userData.pick){pickHandler&&pickHandler(o.userData.pick,o);return}}});
+    const at=(x,y)=>{v.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(v,camera);for(const hh of ray.intersectObjects(scene.children,true)){let o=hh.object;while(o&&!o.userData.pick)o=o.parent;if(o&&o.userData.pick)return o}return null};
+    let o=at(e.clientX,e.clientY);for(let q=6;!o&&q<=18;q+=4)for(let i=0;!o&&i<12;i++)o=at(e.clientX+q*Math.cos(i*Math.PI/6),e.clientY+q*Math.sin(i*Math.PI/6));
+    if(o&&pickHandler)pickHandler(o.userData.pick,o)});
   new ResizeObserver(resize).observe(cv.parentElement);resize();renderer.setAnimationLoop(loop);$('#loading').remove();V2.sceneReady();
 }
 function rbox(w,h,d,r){const s=new THREE.Shape();const x=-w/2,z=-d/2;s.moveTo(x+r,z);s.lineTo(x+w-r,z);s.quadraticCurveTo(x+w,z,x+w,z+r);s.lineTo(x+w,z+d-r);s.quadraticCurveTo(x+w,z+d,x+w-r,z+d);s.lineTo(x+r,z+d);s.quadraticCurveTo(x,z+d,x,z+d-r);s.lineTo(x,z+r);s.quadraticCurveTo(x,z,x+r,z);
@@ -755,6 +757,10 @@ function cam(k){camNear=k;if(!renderer)return Promise.resolve();
   const span=(camera.top-camera.bottom);const zoom=Math.max(1.05,Math.min(5.5,span/(2.3*zf)));
   return camAt(new THREE.Vector3(p.x,p.y+.5*zf,p.z),zoom,900)}
 
+/* จอ/ตัวเลขของเครื่องที่ต้องอ่าน: ถ้าอยู่นอกภาพหรือโดนแถบปุ่มบัง ให้เลื่อนกล้องไปหา */
+function seeDisp(k){const s=DISPS[k]&&DISPS[k].sprite;if(!renderer||!s)return;const p=new THREE.Vector3();scene.updateMatrixWorld();s.getWorldPosition(p);const q=p.clone().project(camera);const px=(s.isSprite?s.scale.x:(s.geometry.parameters.width||.5))*camera.zoom*cv.clientWidth/(camera.right-camera.left),z=px<56?Math.min(7,camera.zoom*66/px):camera.zoom;
+  if(z===camera.zoom&&Math.abs(q.x)<.5&&q.y<.72&&q.y>-.5)return;
+  return camAt(p.clone().add(new THREE.Vector3(0,-.25*camera.zoom/z,0)),z,700)}
 function pulse(o){clearPulse();if(o)pulses.push(o)}function clearPulse(){pulses.forEach(p=>p.scale.set(1,1,1));pulses.length=0}
 /* animation kit for configs */
 const K={
@@ -882,16 +888,16 @@ function stage3(){
       else{miss('record',3);toast(sg.failMsg[i]||'ยังไม่ใช่จังหวะที่ถูกต้อง','bad');if(sg.terminal&&sg.terminal.includes(i)){redo.hidden=false;step.disabled=true;ok.disabled=true}}};
   })}
   function readOne(r,w){return new Promise(res=>{const val=r.v(D);const on=r.on;const show=v=>{if(on)K.disp(on,fmt(v,r.dp)+(r.unitShow||''))};
-    const pre=r.pre;let preDone=!pre;if(pre)show(pre.trap(D));else show(val);
+    if(on)seeDisp(on);const pre=r.pre;let preDone=!pre;if(pre)show(pre.trap(D));else show(val);
     const inp=h('input',{inputmode:'decimal',placeholder:r.ph||'0'});const b=h('button',{class:'btn teal'},'บันทึก');
     const box=h('div',{class:'field'},h('label',{},r.l+(on?' (อ่านจากจอ/หน้าปัด)':'')),h('div',{class:'row'},inp,h('span',{},r.u||''),b));
     if(pre){const pb=h('button',{class:'btn'},pre.btn);w.append(h('p',{class:'note'},pre.note||''),h('div',{class:'row',style:'margin:4px 0'},pb));
-      pb.onclick=async()=>{pb.disabled=true;BUSY++;try{if(pre.anim)await pre.anim(K,D)}finally{BUSY--}preDone=true;show(val);toast(pre.done||'พร้อมอ่านค่าแล้ว','ok')}}
+      pb.onclick=async()=>{pb.disabled=true;BUSY++;try{if(pre.anim)await pre.anim(K,D)}finally{BUSY--}preDone=true;show(val);if(on)seeDisp(on);toast(pre.done||'พร้อมอ่านค่าแล้ว','ok')}}
     const go=()=>{const v=num(inp.value);if(isNaN(v))return;const tol=r.tol!=null?r.tol:Math.pow(10,-r.dp)/2;
       if(pre&&!preDone&&Math.abs(v-pre.trap(D))<=tol){inp.className='bad';miss('record',3);toast(pre.msg,'bad');return}
       if(Math.abs(v-val)<=tol){inp.className='ok';inp.disabled=b.disabled=true;S.rec[r.k]=val;toast('บันทึก '+r.k+' ✓','ok');res()}else{inp.className='bad';miss('record',1);toast('ค่าไม่ตรงกับที่แสดง ลองอ่านใหม่','bad')}};
     b.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});w.append(box);
-    if(r.anim)(async()=>{BUSY++;try{await r.anim(K,D)}finally{BUSY--}})();
+    if(r.anim)(async()=>{BUSY++;try{await r.anim(K,D)}finally{BUSY--}if(on)seeDisp(on)})();
   })}
 }
 
