@@ -386,7 +386,8 @@ const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(36, 1, .1, 120);
 const ctr = new THREE.OrbitControls(cam, cv); ctr.enableDamping = true; ctr.enablePan = false;
 const V = CFG.view; ctr.minDistance = V.min; ctr.maxDistance = V.max; ctr.maxPolarAngle = Math.PI * .5;
-const goHome = () => { cam.position.set(...V.pos); ctr.target.set(...V.target); };
+const fitK = () => { const a = (stage.clientWidth || 1) / (stage.clientHeight || 1); return Math.min(2, Math.max(1, Math.pow(1.45 / a, .85))); };
+const goHome = () => { const k = fitK(); ctr.maxDistance = V.max * k; ctr.target.set(...V.target); cam.position.set(...V.pos).sub(ctr.target).multiplyScalar(k).add(ctr.target); };
 goHome();
 scene.add(new THREE.HemisphereLight(0xfff4e6, 0x8a7556, .55));
 const dl = new THREE.DirectionalLight(0xfff1df, 1.25); dl.position.set(-5, 11, 7); dl.castShadow = true;
@@ -450,7 +451,7 @@ let spin = 0, zoom = 0;
   MODEL.frame(still);
   if (spin) { const a = spin * .04, x = cam.position.x - ctr.target.x, z = cam.position.z - ctr.target.z;
     cam.position.x = ctr.target.x + x * Math.cos(a) - z * Math.sin(a); cam.position.z = ctr.target.z + x * Math.sin(a) + z * Math.cos(a); }
-  if (zoom) { const off = cam.position.clone().sub(ctr.target), d = THREE.MathUtils.clamp(off.length() * (1 + zoom * .025), V.min, V.max); cam.position.copy(ctr.target).add(off.setLength(d)); }
+  if (zoom) { const off = cam.position.clone().sub(ctr.target), d = THREE.MathUtils.clamp(off.length() * (1 + zoom * .025), V.min, ctr.maxDistance); cam.position.copy(ctr.target).add(off.setLength(d)); }
   ctr.update(); R.render(scene, cam); callouts(); requestAnimationFrame(loop);
 })();
 function hold(id, fn) { const b = $(id); const on = e => { e.preventDefault(); fn(1); }, off = () => fn(0);

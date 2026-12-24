@@ -527,7 +527,9 @@ function initScene(){
   let down=null;cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
   cv.addEventListener('pointerup',e=>{if(!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;if(dx*dx+dy*dy>64)return;
     const r=cv.getBoundingClientRect();const v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v,camera);
-    const hits=ray.intersectObjects(scene.children,true);for(const hh of hits){let o=hh.object;while(o&&!o.userData.pick)o=o.parent;if(o&&o.userData.pick){pickHandler&&pickHandler(o.userData.pick,o);return}}});
+    const at=(x,y)=>{v.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(v,camera);for(const hh of ray.intersectObjects(scene.children,true)){let o=hh.object;while(o&&!o.userData.pick)o=o.parent;if(o&&o.userData.pick)return o}return null};
+    let o=at(e.clientX,e.clientY);for(let q=6;!o&&q<=18;q+=4)for(let i=0;!o&&i<12;i++)o=at(e.clientX+q*Math.cos(i*Math.PI/6),e.clientY+q*Math.sin(i*Math.PI/6));
+    if(o&&pickHandler)pickHandler(o.userData.pick,o)});
   new ResizeObserver(resize).observe(cv.parentElement);resize();renderer.setAnimationLoop(loop);$('#loading').remove();v2Polish();V2.sceneReady();
 }
 function setClock(t){const g=P.clock.material.map.image.getContext('2d');const c=P.clock.material.map.image;g.clearRect(0,0,512,c.height);g.fillStyle='rgba(255,253,248,.95)';g.fillRect(0,0,512,c.height);g.strokeStyle='#1d6c74';g.lineWidth=6;g.strokeRect(3,3,506,c.height-6);g.fillStyle='#1f2a2e';g.font='600 56px Anuphan, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,256,57);P.clock.material.map.needsUpdate=true}
