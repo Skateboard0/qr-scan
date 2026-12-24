@@ -58,7 +58,10 @@ h1{font-size:clamp(30px,4.4vw,46px)}h1 em{font-style:normal;color:var(--acc)}
 .row b{font-weight:600;font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .none{color:var(--mute);padding:20px 0}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px calc(env(safe-area-inset-bottom) + 92px)}
+/* ปุ่มกลับขึ้นบนสุด มุมขวาล่าง ท้ายหน้าเว้นที่ไว้ไม่ให้ทับตัวหนังสือ */
+#top{position:fixed;z-index:4;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 20px);width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--acc);color:#fff;box-shadow:0 3px 10px var(--shadow);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation}
+#top:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 @media(max-width:700px){.picks{grid-template-columns:1fr 1fr;gap:6px}.pick{padding:5px 10px;font-size:14px;line-height:1.25}.tools input{order:3;flex-basis:100%}#out{margin-left:auto;padding:9px 12px}#back{flex:1}.row{grid-template-columns:1fr;gap:6px;padding:10px 16px}.ch{padding:14px 16px 10px}.row .links{display:grid;grid-template-columns:1fr 1fr}.lv a{padding:0 14px}}
 </style>
@@ -76,6 +79,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
  </div>
 </div>
 <footer>นายจักรพงษ์ ศิริชัยราวรรณ์ · แผนกวิชาโยธา วิทยาลัยเทคนิคสกลนคร</footer>
+<button id="top" type="button" title="กลับขึ้นบนสุด" aria-label="กลับขึ้นบนสุด" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
 <script src="data.js?v=1"></script>
 <script src="lock.js?v=1"></script>
 <script>
@@ -108,6 +112,8 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('popstate',()=>{if(!C)return; const was=cur; draw(); scrollTo(0,cur?0:listY); const b=!cur&&was&&$('main').querySelector(`[data-c="${was[0]}"]`); if(b)b.focus({preventScroll:true});});
 function show(d){C=d.courses;$('gate').hidden=true;$('gate').innerHTML='';$('body').hidden=false;$('lead').hidden=true;root.classList.add('open');draw();scrollTo(0,0);}
 function gate(){C=cur=null;$('main').innerHTML='';$('q').value='';$('body').hidden=true;$('lead').hidden=false;$('gate').hidden=false;root.classList.remove('open');$('h').innerHTML=H0;TLock.form($('gate'),show);}
+const upd=()=>{$('top').hidden=scrollY<200;}; addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd);
+$('top').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('q').oninput=draw;
 $('out').onclick=async()=>{await TLock.forget();gate();};
 TLock.auto().then(d=>d?show(d):gate(),gate);
