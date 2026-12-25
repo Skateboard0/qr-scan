@@ -16,7 +16,7 @@ async function more(k, pub) {
   const M = window.TEACHER_MORE || {}, R = await Promise.all(Object.keys(M).sort().map(async c => {
     try {
       const d = JSON.parse(new TextDecoder().decode(await unseal(k, un(M[c].eph), un(M[c].iv), un(M[c].ct), 'teacher-more.v1', pub + '|' + c)));
-      return d.course[0] === c && d.course[4].length === 8 ? d : null;
+      return d.course[0] === c && (d.course[4].length === 8 || !d.course[4].length) ? d : null;
     } catch (e) { console.warn('เปิดกล่องวิชาไม่ได้', c); return null; }
   }));
   return R.filter(Boolean);
