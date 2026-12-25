@@ -248,7 +248,7 @@ td input.bad,.field input.bad{border-color:var(--bad);background:var(--bad-soft)
     <div class="ttl">
       <h1>ขนาดเม็ดดิน <em>โดยไฮโดรมิเตอร์</em></h1>
       <p class="tag">สังเกต · ทดลอง · บันทึก · คำนวณ</p>
-      <p class="sub">ห้องปฏิบัติการเสมือน 30121-2004 ปฐพีกลศาสตร์ · อ้างอิง ASTM D7928 · ASTM D422</p>
+      <p class="sub">ห้องปฏิบัติการเสมือน 30121-2004 ปฐพีกลศาสตร์ · อ้างอิง ASTM D7928 (แทน D422 ที่ถอนแล้ว)</p>
     </div>
     <div class="prog" aria-label="ความคืบหน้า">
       <div><span class="k">ด่าน</span><span class="v"><b id="pgStage">0</b>/5</span><span class="bar"><i id="pgBar"></i></span></div>
@@ -447,13 +447,13 @@ const SGU={
 const LABCFG={
  lab:6,seed:'s06hy',name:'Hydrometer 3D',
  title:'Hydrometer 3D · การทดลองที่ 6 ขนาดเม็ดดินโดยไฮโดรมิเตอร์',
- std:'อ้างอิง ASTM D7928 · ASTM D422',
+ std:'อ้างอิง ASTM D7928 (แทน D422 ที่ถอนแล้ว)',
  lead:'ภารกิจ: ปั่นผสมดินกับสารกระจายตัว ตกตะกอนในกระบอก 1,000 มล. อ่านไฮโดรมิเตอร์ที่ 2 15 60 และ 1,440 นาที แล้วอ่าน % ดินเหนียวจากกราฟ ทำครบ 5 ด่าน คะแนนเต็ม 100',
  zoom:{cyl:1.1,ctrl:1.1,balance:.8,thermo:.8,hydro:0.78,watch:0.78,mixer:0.78},
  gen(r){const CT={25:[1.30,.01286],26:[1.65,.01272],27:[2.00,.01258],28:[2.50,.01244],29:[3.05,.01231],30:[3.80,.01218]};const T=25+Math.floor(6*r());const [Ct,Kk]=CT[T];
   const Gi=Math.floor(3*r());const a=[1.01,1.00,.99][Gi],Gs=[2.60,2.65,2.70][Gi];const Ws=50,Cd=4+Math.floor(3*r()),F=R0(55+20*r());
   const fr=[.86+.08*r(),.62+.1*r(),.45+.08*r(),.2+.1*r()];const tt=[2,15,60,1440];
-  const R=fr.map(x=>R0(x*Ws/a+Cd-Ct));const Rc=R.map(x=>x-Cd+Ct),P=Rc.map(x=>x*a/Ws*F),Lh=R.map(x=>16.3-.164*x),Dd=Lh.map((l,i)=>Kk*Math.sqrt(l/tt[i]));
+  const R=fr.map(x=>R0(x*Ws/a+Cd-Ct));const Rc=R.map(x=>x-Cd+Ct),P=Rc.map(x=>x*a/Ws*F),Lh=R.map(x=>16.3-.164*(x+1)),Dd=Lh.map((l,i)=>Kk*Math.sqrt(l/tt[i]));
   const pts=Dd.map((d,i)=>[d,P[i]]);const clay=R1(SGU.yAtLog(pts,.002));return{T,Ct,Kk,a,Gs,Ws,Cd,F,R,Rc,P,Lh,Dd,tt,pts,clay,silt:F-clay}},
  equip:[['hydro','ไฮโดรมิเตอร์ 152H'],['cyl','กระบอกตกตะกอน 1,000 มล.'],['ctrl','กระบอกควบคุม (น้ำ + สารกระจายตัว)'],['mixer','เครื่องปั่นผสม (Dispersion Cup)'],['thermo','เทอร์โมมิเตอร์'],['watch','นาฬิกาจับเวลา'],['balance','เครื่องชั่ง 0.01 ก.']],
  steps:['แช่ดิน 50 ก. ในสารละลายโซเดียมเฮกซะเมตาฟอสเฟต ≥ 16 ชม.','ปั่นผสมด้วยเครื่องปั่น 1 นาที','เทลงกระบอก เติมน้ำกลั่นถึง 1,000 มล.','คว่ำกระบอกเขย่า 1 นาที ตั้งกระบอกแล้วเริ่มจับเวลา','อ่านไฮโดรมิเตอร์ที่เวลา 2 15 60 1,440 นาที ที่ขอบบนของน้ำ','ระหว่างรอ ยกไฮโดรมิเตอร์ใส่กระบอกควบคุมและวัดอุณหภูมิ'],
@@ -489,8 +489,8 @@ const LABCFG={
   {t:'อ่าน % ดินเหนียว (D < 0.002 มม.) จากกราฟ',cam:'cyl',anim:async K=>{SGP(9)},
    reads:[{k:'clay',l:'⑫ % ดินเหนียว (อ่านจากกราฟ)',u:'%',dp:1,tol:.15,v:D=>D.clay}]}
  ]})(),
- calcInfo:D=>`① ${D.Ws} ก. · ② a ${D.a.toFixed(2)} · ③ Cd ${D.Cd} · ④ Ct +${D.Ct.toFixed(2)} · ⑤ K ${D.Kk} · ⑥ F ${D.F} % · ⑦ R = ${D.R.join(', ')} (t = 2, 15, 60, 1,440 นาที)<br>⑧ Rc = ⑦ − ③ + ④ · ⑨ P = ⑧ × ② ÷ ① × ⑥ · ⑩ L = 16.3 − 0.164 × ⑦ · ⑪ D = ⑤ × √(⑩ ÷ t) · ⑫ % ดินเหนียว ${D.clay.toFixed(1)}`,
- calc:[{k:'Rc0',l:'⑧ Rc ที่ t = 2 นาที',dp:2,tol:.011,v:D=>D.Rc[0],hint:'⑦ − ③ + ④'},{k:'P0',l:'⑨ P ที่ t = 2 นาที (%)',dp:1,tol:.15,v:D=>D.P[0],hint:'⑧ × ② ÷ ① × ⑥'},{k:'L0',l:'⑩ L ที่ t = 2 นาที (ซม.)',dp:2,tol:.011,v:D=>D.Lh[0],hint:'16.3 − 0.164 × ⑦'},{k:'D0',l:'⑪ D ที่ t = 2 นาที (มม.)',dp:4,tol:.00015,v:D=>D.Dd[0],hint:'⑤ × √(⑩ ÷ t)'},
+ calcInfo:D=>`① ${D.Ws} ก. · ② a ${D.a.toFixed(2)} · ③ Cd ${D.Cd} · ④ Ct +${D.Ct.toFixed(2)} · ⑤ K ${D.Kk} · ⑥ F ${D.F} % · ⑦ R = ${D.R.join(', ')} (t = 2, 15, 60, 1,440 นาที)<br>⑧ Rc = ⑦ − ③ + ④ · ⑨ P = ⑧ × ② ÷ ① × ⑥ · ⑩ L = 16.3 − 0.164 × (⑦ + 1) (Cm ท้องโค้ง = +1) · ⑪ D = ⑤ × √(⑩ ÷ t) · ⑫ % ดินเหนียว ${D.clay.toFixed(1)}`,
+ calc:[{k:'Rc0',l:'⑧ Rc ที่ t = 2 นาที',dp:2,tol:.011,v:D=>D.Rc[0],hint:'⑦ − ③ + ④'},{k:'P0',l:'⑨ P ที่ t = 2 นาที (%)',dp:1,tol:.15,v:D=>D.P[0],hint:'⑧ × ② ÷ ① × ⑥'},{k:'L0',l:'⑩ L ที่ t = 2 นาที (ซม.)',dp:2,tol:.011,v:D=>D.Lh[0],hint:'16.3 − 0.164 × (⑦ + 1) · Cm = +1'},{k:'D0',l:'⑪ D ที่ t = 2 นาที (มม.)',dp:4,tol:.00015,v:D=>D.Dd[0],hint:'⑤ × √(⑩ ÷ t)'},
   {k:'P2',l:'⑨ P ที่ t = 60 นาที (%)',dp:1,tol:.15,v:D=>D.P[2]},{k:'D2',l:'⑪ D ที่ t = 60 นาที (มม.)',dp:4,tol:.00015,v:D=>D.Dd[2]},
   {k:'P3',l:'⑨ P ที่ t = 1,440 นาที (%)',dp:1,tol:.15,v:D=>D.P[3]},{k:'D3',l:'⑪ D ที่ t = 1,440 นาที (มม.)',dp:4,tol:.00015,v:D=>D.Dd[3]},
   {k:'silt',l:'⑬ % ดินตะกอน (0.002–0.075 มม.)',dp:1,tol:.15,v:D=>D.F-D.clay,hint:'⑥ − ⑫'}],
@@ -556,7 +556,7 @@ const SGRAPH=o=>({title:o.title,disp:'__sg',plot:o.plot,xlab:o.xlab,ylab:o.ylab,
 function SGN(a,b,n=6){const raw=(b-a)/n;const p=Math.pow(10,Math.floor(Math.log10(raw)));const st=[1,2,2.5,5,10].map(m=>m*p).find(s=>s>=raw);const lo=Math.floor(a/st)*st,hi=Math.ceil(b/st)*st;const t=[];for(let v=lo;v<=hi+st*1e-6;v+=st)t.push(+v.toFixed(6));return{r:[lo,hi],t}}
 
 /* ---- ส่วนเสริม v2 การทดลองที่ 6 (30121-2004) ---- */
-LABCFG.v2={"h1a": "ขนาดเม็ดดิน", "h1b": "โดยไฮโดรมิเตอร์", "badge": "152H · การทดลองที่ 6", "dim": "ASTM D7928", "facts": ["ดิน 50 ก. แช่สารกระจายตัว ≥ 16 ชม.", "อ่านที่ t = 2 · 15 · 60 · 1,440 นาที", "อ่านที่ขอบบนผิวโค้งน้ำ แก้ด้วย Cd และ Ct", "P = Rc × a ÷ Ws × F (% ของดินทั้งหมด)", "D = K × √(L ÷ t) · ดินเหนียว D < 0.002 มม."]};
+LABCFG.v2={"h1a": "ขนาดเม็ดดิน", "h1b": "โดยไฮโดรมิเตอร์", "badge": "152H · การทดลองที่ 6", "dim": "ASTM D7928", "facts": ["ดิน 50 ก. แช่สารกระจายตัว ≥ 16 ชม.", "อ่านที่ t = 2 · 15 · 60 · 1,440 นาที", "อ่านที่ขอบบนผิวโค้งน้ำ แก้ด้วย Cd และ Ct · L ใช้ R + 1 (Cm)", "P = Rc × a ÷ Ws × F (% ของดินทั้งหมด)", "D = K × √(L ÷ t) · ดินเหนียว D < 0.002 มม."]};
 LABCFG.graph=SGRAPH({title:'การกระจายขนาด (ไฮโดรมิเตอร์)',xlab:'ขนาดเม็ดดิน D (มม.) · สเกล log',ylab:'% ผ่าน (P)',logx:true,x:()=>[.001,.075],y:D=>SGN(0,D.F).r,xt:()=>[.001,.002,.005,.01,.02,.075],yt:D=>SGN(0,D.F).t,
  plot(D,n){const k=Math.min(4,Math.floor(n));const p=D.pts.slice(0,k);const s=[{p,dots:true}];const g=n>=9?[{x:.002,y:D.clay,t:'ดินเหนียว '+D.clay.toFixed(1)+' %'}]:[];
   const t=n>=9?[{x:.0021,y:SGN(0,D.F).r[1]*.93,t:'D = 0.002 มม.',c:'#1f8a9a'}]:[];return{s,g,t}}});

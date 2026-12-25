@@ -497,7 +497,7 @@ function hud() {
   $('hScore').textContent = score(); $('hMiss').textContent = S.miss; $('hWho').textContent = S.who ? S.who.name : '–';
 }
 setInterval(() => { if (!S.t0) return; const t = Math.floor(((S.tEnd || Date.now()) - S.t0) / 1000); $('hTime').textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }, 1000);
-const num = v => parseFloat(String(v).replace(/,/g, ''));
+const num = v => { const t = String(v).trim().replace(/\s/g, '').replace(/[−–]/g, '-'); if (/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) return parseFloat(t.replace(/,/g, '')); if (/^[-+]?\d+,\d{1,2}$|^[-+]?\d+,\d{4,}$/.test(t)) return parseFloat(t.replace(',', '.')); return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN; };
 const near = (x, v, tol) => isFinite(x) && Math.abs(x - v) <= (tol != null ? tol : Math.max(.011, Math.abs(v) * .005));
 
 /* ---------- แผงขวา ---------- */
