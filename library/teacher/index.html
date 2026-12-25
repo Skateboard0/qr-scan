@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
-/* หน้าครู: โครงเดียวกับหน้าคลังสื่อ · ก่อนเปิดล็อกเป็นโทนกลาง เปิดแล้วใช้สีของระดับที่เลือก (ส้ม ปวส. ฟ้า ปวช.) */
+/* หน้าครู: โครงเดียวกับหน้าคลังสื่อ · ก่อนเปิดล็อกเป็นโทนกลาง เปิดแล้วใช้สีของระดับที่เลือก (ส้ม ปวส. ฟ้า ปวช. เขียว ป.ตรี) */
 :root{color-scheme:light;--bg:#f6efe3;--dot:rgba(120,90,50,.13);--paper:#fffaf2;--ink:#23272b;--mute:#6d6a64;--line:#d9cbb2;--chip:#f8efe1;--acc:#e8692c;--sub:#fbf8f2;--bad:#c23a2b;--shadow:rgba(80,55,20,.18)}
 :root[data-level=pvc]{--bg:#e9f2fb;--dot:rgba(40,100,170,.13);--paper:#fbfdff;--ink:#1b2b3d;--mute:#55657a;--line:#b9d1e8;--chip:#eef5fc;--acc:#1c6dc1;--sub:#f3f8fd;--shadow:rgba(20,60,110,.18)}
+:root[data-level=btech]{--bg:#e6f3f0;--dot:rgba(20,110,95,.14);--paper:#fbfefd;--ink:#17302c;--mute:#4d6661;--line:#b2d6ce;--chip:#ecf7f4;--acc:#0f766a;--sub:#f1f9f7;--shadow:rgba(10,70,60,.18)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
@@ -22,7 +23,7 @@ h1{line-height:1.3}#body{margin-top:12px}
 h1{font-size:clamp(30px,4.4vw,46px)}h1 em{font-style:normal;color:var(--acc)}
 .lead{color:var(--mute);max-width:38em;margin:12px 0 20px}
 .lv{display:inline-flex;gap:4px;padding:4px;margin:0 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;max-width:100%}
-.lv a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:92px;padding:0 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:17px;color:var(--mute)}
+.lv a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:0;padding:0 clamp(10px,3.2vw,20px);white-space:nowrap;border-radius:10px;text-decoration:none;font-weight:600;font-size:17px;color:var(--mute)}
 .lv a:hover{background:var(--chip);color:var(--ink)}.lv a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .lv a.on{background:var(--acc);color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:9px 14px;min-height:44px;font-size:15px;line-height:1.3;cursor:pointer}
@@ -63,14 +64,15 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px calc(en
 #top{position:fixed;z-index:4;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 20px);width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--acc);color:#fff;box-shadow:0 3px 10px var(--shadow);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation}
 #top:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
-@media(max-width:700px){.picks{grid-template-columns:1fr 1fr;gap:6px}.pick{padding:5px 10px;font-size:14px;line-height:1.25}.tools input{order:3;flex-basis:100%}#out{margin-left:auto;padding:9px 12px}#back{flex:1}.row{grid-template-columns:1fr;gap:6px;padding:10px 16px}.ch{padding:14px 16px 10px}.row .links{display:grid;grid-template-columns:1fr 1fr}.lv a{padding:0 14px}}
+@media(max-width:700px){.picks{grid-template-columns:1fr 1fr;gap:6px}.pick{padding:5px 10px;font-size:14px;line-height:1.25}.tools input{order:3;flex-basis:100%}#out{margin-left:auto;padding:9px 12px}#back{flex:1}.row{grid-template-columns:1fr;gap:6px;padding:10px 16px}.ch{padding:14px 16px 10px}.row .links{display:grid;grid-template-columns:1fr 1fr}#seg button{padding:0 9px;font-size:15px}}
+@media(max-width:420px){.lv a{font-size:16px;padding:0 10px}}
 </style>
 </head>
 <body>
 <div class="wrap">
- <nav class="lv" aria-label="สลับหน้า"><a href="../">ปวส.</a><a href="../pvc/">ปวช.</a><a class="on" aria-current="page" href="./">ครู <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg></a></nav>
+ <nav class="lv" aria-label="สลับหน้า"><a href="../">ปวส.</a><a href="../pvc/">ปวช.</a><a href="../btech/">ป.ตรี</a><a class="on" aria-current="page" href="./">ครู <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg></a></nav>
  <h1 id="h">ข้อสอบและเฉลย<br><em>สำหรับครู แผนกวิชาโยธา</em></h1>
- <p class="lead" id="lead">ข้อสอบ เฉลย และข้อสอบปรนัยของทุกรายวิชา ระดับ ปวส. และ ปวช. เปิดได้เฉพาะครูที่มีรหัส</p>
+ <p class="lead" id="lead">ข้อสอบ เฉลย และข้อสอบปรนัยของทุกรายวิชา ระดับ ปวส. ปวช. และ ป.ตรี เปิดได้เฉพาะครูที่มีรหัส</p>
  <div class="gate" id="gate" hidden></div>
  <noscript>หน้านี้ต้องเปิด JavaScript</noscript>
  <div id="body" hidden>
@@ -81,23 +83,24 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px calc(en
 <footer>นายจักรพงษ์ ศิริชัยราวรรณ์ · แผนกวิชาโยธา วิทยาลัยเทคนิคสกลนคร</footer>
 <button id="top" type="button" title="กลับขึ้นบนสุด" aria-label="กลับขึ้นบนสุด" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
 <script src="data.js?v=1"></script>
-<script src="lock.js?v=1"></script>
+<script src="btech.js?v=1"></script>
+<script src="lock.js?v=2"></script>
 <script>
 (function(){
 'use strict';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SHEET='1dNhB_X2lZUU7FSifaS1piGLrLx-vc6To',V=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view',LV=['ปวส.','ปวช.'];
+const SHEET='1dNhB_X2lZUU7FSifaS1piGLrLx-vc6To',V=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view',LV=['ปวส.','ปวช.','ป.ตรี'];
 let C=null,lv=LV[0],cur=null,listY=0; const H0=$('h').innerHTML,root=document.documentElement;
 const a=(id,t,m)=>`<a class="btn${m?' main':''}" href="${V(id)}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 const T=['ข้อสอบกลางภาค','เฉลยกลางภาค','ข้อสอบปลายภาค','เฉลยปลายภาค'];
 const links=f=>`<div class="links">${T.map((t,i)=>a(f[i],t,i%2===0)).join('')}</div>`;
 // เปิดหน้าตรวจด้วย rel=opener เพื่อให้แท็บใหม่ได้สิทธิ์ที่เปิดล็อกไว้แล้วในแท็บนี้ ไม่ต้องใส่รหัสซ้ำ
-const card=c=>`<section class="course"><div class="ch"><span class="code">${esc(c[0])}</span><h3>${esc(c[1])}</h3></div><div class="row"><b>ข้อสอบ</b>${links(c[4].slice(0,4))}</div><div class="row"><b>ปรนัย 30 ข้อ</b>${links(c[4].slice(4))}</div><div class="row"><b>ตรวจข้อสอบ</b><div class="links"><a class="btn" href="../../grader/?c=${esc(c[0])}" target="_blank" rel="opener">ตรวจกระดาษคำตอบ</a>${a(SHEET,'กระดาษคำตอบ')}</div></div></section>`;
+const card=c=>`<section class="course"><div class="ch"><span class="code">${esc(c[0])}</span><h3>${esc(c[1])}</h3></div><div class="row"><b>ข้อสอบ</b>${links(c[4].slice(0,4))}</div><div class="row"><b>ปรนัย 30 ข้อ</b>${links(c[4].slice(4))}</div><div class="row"><b>ตรวจข้อสอบ</b><div class="links"><a class="btn" href="../../grader/?c=${esc(c[0])}" target="_blank" rel="opener">ตรวจกระดาษคำตอบ</a>${a(SHEET,'กระดาษคำตอบ')}</div></div>${c[5]&&c[5].length?`<div class="row"><b>เฉลยใบงาน</b><div class="links">${c[5].map(x=>a(x[1],esc(x[0]))).join('')}</div></div>`:''}</section>`;
 const pick=c=>`<button type="button" class="pick" data-c="${esc(c[0])}"><span class="code">${esc(c[0])}</span>${esc(c[1])}</button>`;
 // สองหน้าในหน้าเดียว: รายการปุ่มเลือกวิชา ↔ วิชาที่เลือก (ที่อยู่ลงท้าย #รหัสวิชา ปุ่มย้อนกลับของเครื่องจึงใช้ได้)
 function draw(){
  const id=location.hash.slice(1); cur=C.find(c=>c[0]===id)||null; if(cur)lv=cur[2];
- root.dataset.level=lv===LV[1]?'pvc':'pvs';
+ root.dataset.level=lv===LV[2]?'btech':lv===LV[1]?'pvc':'pvs';
  $('back').hidden=!cur; $('seg').hidden=$('q').hidden=!!cur;
  $('h').textContent=cur?'ข้อสอบและเฉลย':'เลือกรายวิชา';
  if(cur){$('main').innerHTML=card(cur);return;}
@@ -110,7 +113,7 @@ $('main').onclick=e=>{const b=e.target.closest('.pick'); if(!b)return; listY=scr
 $('back').onclick=()=>{if(history.state&&history.state.t)history.back(); else{history.replaceState(null,'',location.pathname+location.search);draw();scrollTo(0,0);}};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('popstate',()=>{if(!C)return; const was=cur; draw(); scrollTo(0,cur?0:listY); const b=!cur&&was&&$('main').querySelector(`[data-c="${was[0]}"]`); if(b)b.focus({preventScroll:true});});
-function show(d){C=d.courses;$('gate').hidden=true;$('gate').innerHTML='';$('body').hidden=false;$('lead').hidden=true;root.classList.add('open');draw();scrollTo(0,0);}
+function show(d){C=d.courses.concat((d.more||[]).map(x=>x.course));$('gate').hidden=true;$('gate').innerHTML='';$('body').hidden=false;$('lead').hidden=true;root.classList.add('open');draw();scrollTo(0,0);}
 function gate(){C=cur=null;$('main').innerHTML='';$('q').value='';$('body').hidden=true;$('lead').hidden=false;$('gate').hidden=false;root.classList.remove('open');$('h').innerHTML=H0;TLock.form($('gate'),show);}
 const upd=()=>{$('top').hidden=scrollY<200;}; addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd);
 $('top').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});

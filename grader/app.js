@@ -43,6 +43,7 @@ const BKEY = 'grader.bank.v1';
 const siteList = (Array.isArray(window.GRADER_COURSES) ? window.GRADER_COURSES : []).map(x => ({ code: x[0], name: x[1], level: x[2] }));
 const listAll = () => BANK ? BANK.sets : siteList;
 let BANK = null, SITE = null;
+const BT = 'ป.ตรี'; // เฉลย ป.ตรี อยู่ในกล่องล็อกแยกรายวิชา (library/teacher/btech.js)
 const toKey = t => { const a = [...String(t || '')].map(c => CH.indexOf(c)); return a.length && a.length <= 30 && a.every(x => x >= 0) ? Array.from({ length: 30 }, (_, i) => i < a.length ? a[i] : -1) : null; };
 function bankParse(d) {
   if (!d || d.type !== 'grader-keybank' || !Array.isArray(d.sets)) return null;
@@ -52,14 +53,15 @@ function bankParse(d) {
 function bankLoad() {
   try { BANK = bankParse(JSON.parse(localStorage.getItem(BKEY))); } catch (e) { BANK = null; }
   if (SITE && !(BANK && BANK.made && BANK.made >= SITE.made)) BANK = SITE;
+  if (SITE && BANK !== SITE) BANK.sets.push(...SITE.sets.filter(x => x.level === BT && !BANK.sets.some(y => y.code === x.code)));
 }
 // เปิดกล่องล็อกได้แล้ว: เฉลยอยู่ในหน่วยความจำของหน้านี้เท่านั้น ไม่เขียนลงเครื่อง
-function siteUse(d) { SITE = linkParse(d.keys); if (SITE) SITE.made = d.made || ''; bankLoad(); return !!SITE; }
+function siteUse(d) { SITE = linkParse(d.keys); const m = SITE && bankParse({ type: 'grader-keybank', sets: (d.more || []).map(x => ({ code: x.course[0], name: x.course[1], level: x.course[2], mid: x.mid, fin: x.fin })) }); if (m) SITE.sets.push(...m.sets); if (SITE) SITE.made = d.made || ''; bankLoad(); return !!SITE; }
 const LOCKHTML = '<h2>🔒 ใส่รหัสครู</h2><p class="mute" style="margin:0 0 10px">เฉลยของคลังสื่อเปิดได้เฉพาะครูที่มีรหัส</p><div id="tlBox"></div>';
 function lockForm(done) { TLock.form($('#tlBox'), d => { if (!siteUse(d)) return alert('เปิดเฉลยไม่สำเร็จ ลองเปิดหน้านี้ใหม่'); done(); }); }
 // ถามรหัสก่อนแล้วทำงานต่อ · ครูที่มีเฉลยของตัวเองข้ามไปได้
 function needKeys(next) {
-  if (BANK) return next();
+  if (BANK && !(COURSE && COURSE.level === BT && !bankGet(COURSE.code))) return next();
   dialog(LOCKHTML + '<div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" id="tlSkip">ตั้งเฉลยเอง ไม่ใช้รหัส</button><button class="btn" data-close>ยกเลิก</button></div>');
   lockForm(() => { closeDlg(); render(); next(); });
   $('#tlSkip').onclick = () => { closeDlg(); next(); };
@@ -72,8 +74,8 @@ const bankGet = code => BANK && BANK.sets.find(x => x.code === code) || null;
 const courseGet = code => listAll().find(x => x.code === code) || null;
 // เปิดจากปุ่มในการ์ดรายวิชาของหน้าคลังสื่อ (?c=รหัสวิชา) = หน้าตรวจของวิชานั้นวิชาเดียว · ไม่มี ?c หรือรหัสไม่รู้จัก = หน้ารวมทุกวิชาเหมือนเดิม
 const COURSE = siteList.find(x => x.code === new URLSearchParams(location.search).get('c')) || null;
-const homeURL = COURSE && '../library/' + (COURSE.level === 'ปวช.' ? 'pvc/#cv' : '#c') + COURSE.code.slice(-4);
-if (COURSE) document.documentElement.dataset.level = COURSE.level === 'ปวช.' ? 'pvc' : 'pvs';
+const homeURL = COURSE && '../library/' + (COURSE.level === BT ? 'btech/#cb' : COURSE.level === 'ปวช.' ? 'pvc/#cv' : '#c') + COURSE.code.slice(-4);
+if (COURSE) document.documentElement.dataset.level = COURSE.level === BT ? 'btech' : COURSE.level === 'ปวช.' ? 'pvc' : 'pvs';
 const unb64 = t => { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 // เฉลยแบบย่อ ข้อละ 2 บิต เรียงตามรายชื่อใน bank.js ใช้ทั้งในกล่องล็อกและลิงก์สำหรับครูรุ่นก่อน (#k=…)
 function linkParse(t) {
@@ -209,7 +211,8 @@ function renderHome(app) {
    <button class="btn" id="goBank">ชุดเฉลยรายวิชา ${BANK ? `(${BANK.sets.length})` : '🔒'}</button>
    <button class="btn" id="goHelp">วิธีใช้</button>
    <a class="btn" href="../library/">คลังสื่อ ปวส.</a>
-   <a class="btn" href="../library/pvc/">คลังสื่อ ปวช.</a></div>
+   <a class="btn" href="../library/pvc/">คลังสื่อ ปวช.</a>
+   <a class="btn" href="../library/btech/">คลังสื่อ ป.ตรี</a></div>
    <p class="mute" style="margin:10px 0 0">คะแนนและรูปที่สแกนเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ควรกด “สำรองข้อมูล” เก็บไฟล์ไว้หลังตรวจเสร็จ และใช้ไฟล์นี้ย้ายไปเครื่องอื่น</p></div>`;
   app.querySelectorAll('[data-q]').forEach(a => a.onclick = () => go({ v: 'quiz', id: a.dataset.q, tab: 'scan' }));
   app.querySelectorAll('[data-new]').forEach(b => b.onclick = () => needKeys(() => newQuiz(b.dataset.new)));
@@ -443,7 +446,7 @@ function renderHelp(app) {
   setTitle('วิธีใช้', true);
   app.innerHTML = `<div class="card"><h2>ขั้นตอน</h2><ol class="how">
    <li>พิมพ์ <a href="${SHEET_PDF}" target="_blank" rel="noopener">กระดาษคำตอบ 30 ข้อ</a> (A4 ได้ 2 ชุด ตัดตามเส้นประ) ใช้ได้ทุกวิชา</li>
-   <li>เปิดหน้าตรวจของแต่ละวิชาได้จากปุ่ม “ตรวจกระดาษคำตอบวิชานี้” ในหน้าคลังสื่อ ปวส. และ ปวช. หน้านั้นแสดงเฉพาะชุดสอบของวิชานั้น</li>
+   <li>เปิดหน้าตรวจของแต่ละวิชาได้จากปุ่ม “ตรวจกระดาษคำตอบวิชานี้” ในหน้าคลังสื่อ ปวส. ปวช. และ ป.ตรี หน้านั้นแสดงเฉพาะชุดสอบของวิชานั้น</li>
    <li>สร้างชุดสอบ ตั้งเฉลยโดยแตะ ก ข ค ง หรือพิมพ์ต่อกัน หรือระบายกระดาษเฉลยหนึ่งแผ่นแล้วกด “สแกนกระดาษเฉลย”</li>
    <li>ข้อสอบในคลังสื่อ ใส่รหัสครู เลือกวิชาตอนสร้างชุดสอบ แล้วเฉลยเติมให้ครบ ไม่ต้องตั้งเฉลยเอง ชุดสอบที่สร้างไว้แล้วไม่ต้องใส่รหัสอีก</li>
    <li>ถ้ามีข้อสอบสองชุด (กลางภาค/ปลายภาค) ใส่เฉลยทั้งสองชุด ระบบเลือกตามช่องที่นักศึกษาระบาย</li>

@@ -14,6 +14,9 @@
 /* หน้าตรวจของวิชา ปวช. ใช้โทนฟ้าเดียวกับหน้าคลังสื่อ ปวช. */
 :root[data-level=pvc]{--bg:#e9f2fb;--paper:#fbfdff;--ink:#1b2b3d;--mute:#55657a;--line:#b9d1e8;--chip:#eef5fc;--acc:#1c6dc1;--acc2:#d8e8f9}
 :root[data-level=pvc] .bar{background:rgba(233,242,251,.96)}
+/* ป.ตรี ใช้โทนเขียวเดียวกับหน้าคลังสื่อ ป.ตรี */
+:root[data-level=btech]{--bg:#e6f3f0;--paper:#fbfefd;--ink:#17302c;--mute:#4d6661;--line:#b2d6ce;--chip:#ecf7f4;--acc:#0f766a;--acc2:#d3ece7}
+:root[data-level=btech] .bar{background:rgba(230,243,240,.96)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans Thai",sans-serif}
 a{color:inherit}
@@ -131,9 +134,10 @@ canvas.sheet{width:100%;height:auto;border-radius:10px;border:1px solid var(--li
 </div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <script src="omr.js"></script>
-<script src="bank.js?v=5"></script>
+<script src="bank.js?v=6"></script>
 <script src="../library/teacher/data.js?v=1"></script>
-<script src="../library/teacher/lock.js?v=1"></script>
-<script src="app.js?v=6"></script>
+<script src="../library/teacher/btech.js?v=1"></script>
+<script src="../library/teacher/lock.js?v=2"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
