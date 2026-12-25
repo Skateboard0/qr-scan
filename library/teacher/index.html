@@ -83,7 +83,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px calc(en
 <footer>นายจักรพงษ์ ศิริชัยราวรรณ์ · แผนกวิชาโยธา วิทยาลัยเทคนิคสกลนคร</footer>
 <button id="top" type="button" title="กลับขึ้นบนสุด" aria-label="กลับขึ้นบนสุด" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
 <script src="data.js?v=1"></script>
-<script src="btech.js?v=11"></script>
+<script src="btech.js?v=12"></script>
 <script src="lock.js?v=3"></script>
 <script>
 (function(){
@@ -95,7 +95,7 @@ const a=(id,t,m)=>`<a class="btn${m?' main':''}" href="${V(id)}" target="_blank"
 const T=['ข้อสอบกลางภาค','เฉลยกลางภาค','ข้อสอบปลายภาค','เฉลยปลายภาค'];
 const links=f=>`<div class="links">${T.map((t,i)=>a(f[i],t,i%2===0)).join('')}</div>`;
 // เปิดหน้าตรวจด้วย rel=opener เพื่อให้แท็บใหม่ได้สิทธิ์ที่เปิดล็อกไว้แล้วในแท็บนี้ ไม่ต้องใส่รหัสซ้ำ
-const card=c=>`<section class="course"><div class="ch"><span class="code">${esc(c[0])}</span><h3>${esc(c[1])}</h3></div>${c[4].length?`<div class="row"><b>ข้อสอบ</b>${links(c[4].slice(0,4))}</div><div class="row"><b>ปรนัย 30 ข้อ</b>${links(c[4].slice(4))}</div><div class="row"><b>ตรวจข้อสอบ</b><div class="links"><a class="btn" href="../../grader/?c=${esc(c[0])}" target="_blank" rel="opener">ตรวจกระดาษคำตอบ</a>${a(SHEET,'กระดาษคำตอบ')}</div></div>`:'<div class="row"><b>ข้อสอบ</b><div class="links">วิชานี้ประเมินจากการฝึก ไม่มีข้อสอบ</div></div>'}${c[5]&&c[5].length?`<div class="row"><b>${c[4].length?'เฉลยใบงาน':'เอกสารอาจารย์'}</b><div class="links">${c[5].map(x=>a(x[1],esc(x[0]))).join('')}</div></div>`:''}</section>`;
+const card=c=>`<section class="course"><div class="ch"><span class="code">${esc(c[0])}</span><h3>${esc(c[1])}</h3></div>${c[4].length?`<div class="row"><b>ข้อสอบ</b>${links(c[4].slice(0,4))}</div><div class="row"><b>ปรนัย 30 ข้อ</b>${links(c[4].slice(4))}</div><div class="row"><b>ตรวจข้อสอบ</b><div class="links"><a class="btn" href="../../grader/?c=${esc(c[0])}" target="_blank" rel="opener">ตรวจกระดาษคำตอบ</a>${a(SHEET,'กระดาษคำตอบ')}</div></div>`:'<div class="row"><b>ข้อสอบ</b><div class="links">วิชานี้ประเมินจากการฝึกหรือโครงงาน ไม่มีข้อสอบ</div></div>'}${c[5]&&c[5].length?`<div class="row"><b>${c[4].length?'เฉลยใบงาน':'เอกสารอาจารย์'}</b><div class="links">${c[5].map(x=>a(x[1],esc(x[0]))).join('')}</div></div>`:''}</section>`;
 const pick=c=>`<button type="button" class="pick" data-c="${esc(c[0])}"><span class="code">${esc(c[0])}</span>${esc(c[1])}</button>`;
 // สองหน้าในหน้าเดียว: รายการปุ่มเลือกวิชา ↔ วิชาที่เลือก (ที่อยู่ลงท้าย #รหัสวิชา ปุ่มย้อนกลับของเครื่องจึงใช้ได้)
 function draw(){
