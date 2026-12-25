@@ -3,7 +3,8 @@
   var E = {
     b2106: 'https://script.google.com/macros/s/AKfycbwST0fzyogJ8uE5vq3IJLYS-znGRhcxGNG3hi3aYC6BwBDD5jpMCa2r_7973X_9EADa/exec',
     b2202: '',
-    b2204: ''
+    b2204: '',
+    b2105: ''
   };
   var m = location.pathname.match(/\/m\/(b\d{4})\//);
   window.M3DB = { endpoint: (m && E[m[1]]) || '' };
