@@ -353,7 +353,14 @@ const M = Object.assign({}, CFG.model);           // ค่าที่โมเ
 
 /* ---------- ฉาก 3 มิติพื้นฐาน ---------- */
 const cv = $('cv'), stage = $('stage');
-const R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+/* เครื่องที่ไม่มี WebGL: ไม่วาดภาพ แต่ป้ายค่า ภารกิจ และแบบฝึกยังใช้ได้ */
+let R;
+try { R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); }
+catch (e) {
+  R = {shadowMap: {}, setPixelRatio() {}, setClearColor() {}, setSize() {}, render(s, c) { s.updateMatrixWorld(); c.updateMatrixWorld(); }};
+  const n = document.createElement('p'); n.id = 'noGL'; n.textContent = 'เครื่องนี้แสดงภาพ 3 มิติไม่ได้ แต่ทำแบบฝึกต่อได้';
+  n.style.cssText = 'position:absolute;left:12px;right:12px;bottom:68px;margin:0;text-align:center;font-size:13px;font-weight:600;color:var(--dark);pointer-events:none'; stage.appendChild(n);
+}
 R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setClearColor(0, 0);
 R.outputEncoding = THREE.LinearEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.4;
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
