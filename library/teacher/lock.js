@@ -11,12 +11,27 @@ function lock() { // TLOCK1.<กุญแจสาธารณะ>.<salt>.<iv>.<
   const D = window.TEACHER_LOCK, p = D && String(D.lock).split('.'); if (!p || p[0] !== 'TLOCK1' || p.length !== 5) return null;
   return { pub: p[1], salt: un(p[2]), iv: un(p[3]), key: un(p[4]), eph: un(D.eph), div: un(D.iv), ct: un(D.ct) };
 }
+// กล่องล็อกรายวิชาที่เพิ่มทีหลัง (btech.js) ใช้กุญแจสาธารณะเดียวกัน จึงเปิดด้วยรหัสครูเดิม · กล่องใดเสียหรือโหลดไม่ได้ วิชาอื่นยังเปิดได้
+async function more(k, pub) {
+  const M = window.TEACHER_MORE || {}, R = await Promise.all(Object.keys(M).sort().map(async c => {
+    try {
+      const d = JSON.parse(new TextDecoder().decode(await unseal(k, un(M[c].eph), un(M[c].iv), un(M[c].ct), 'teacher-more.v1', pub + '|' + c)));
+      return d.course[0] === c && d.course[4].length === 8 ? d : null;
+    } catch (e) { console.warn('เปิดกล่องวิชาไม่ได้', c); return null; }
+  }));
+  return R.filter(Boolean);
+}
 const priv = b => S.importKey('pkcs8', b, EC, false, ['deriveBits']);
-async function read(L, k) {
-  const eph = await S.importKey('raw', L.eph, EC, false, []), z = await S.deriveBits({ name: 'ECDH', public: eph }, k, 256);
+async function unseal(k, ephRaw, iv, ct, info, aad) {
+  const eph = await S.importKey('raw', ephRaw, EC, false, []), z = await S.deriveBits({ name: 'ECDH', public: eph }, k, 256);
   const h = await S.importKey('raw', z, 'HKDF', false, ['deriveKey']);
-  const a = await S.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: L.eph, info: te.encode('teacher-lock.v1') }, h, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  return JSON.parse(new TextDecoder().decode(await S.decrypt({ name: 'AES-GCM', iv: L.div, additionalData: te.encode(L.pub) }, a, L.ct)));
+  const a = await S.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: ephRaw, info: te.encode(info) }, h, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return S.decrypt({ name: 'AES-GCM', iv, additionalData: te.encode(aad) }, a, ct);
+}
+async function read(L, k) {
+  const d = JSON.parse(new TextDecoder().decode(await unseal(k, L.eph, L.div, L.ct, 'teacher-lock.v1', L.pub)));
+  d.more = await more(k, L.pub);
+  return d;
 }
 // จำเครื่องนี้: เก็บกุญแจแบบคัดลอกออกไม่ได้ใน IndexedDB ไม่เก็บตัวรหัส
 function db(mode, f) {
