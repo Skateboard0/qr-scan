@@ -6,7 +6,8 @@
     b2204: '',
     b2105: '',
     b2101: '',
-    b2102: ''
+    b2102: '',
+    b2103: ''
   };
   var m = location.pathname.match(/\/m\/(b\d{4})\//);
   window.M3DB = { endpoint: (m && E[m[1]]) || '' };
