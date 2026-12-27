@@ -77,15 +77,15 @@ summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44px;display:fl
 .note{max-width:1180px;margin:8px auto 0;color:var(--mute);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
 body{padding-bottom:64px} /* ที่ว่างท้ายหน้าให้ปุ่มกลับขึ้นบนสุดไม่ทับบรรทัดท้าย */
-/* แถบสลับหน้า: จอแคบแบ่งเป็นสองแถว ระดับ 3 ปุ่ม แล้วข้อสอบของครู */
-@media(max-width:640px){.lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.lv a{grid-column:span 2;font-size:16px;padding:0 4px}.lv a:nth-child(4){grid-column:1/-1}}
+/* แถบสลับหน้า 5 ปุ่ม: จอแคบแบ่งเป็นสองแถว ระดับ 3 ปุ่ม แล้วข้อสอบของครูกับส่งข้อผิดพลาด */
+@media(max-width:640px){.lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.lv a{grid-column:span 2;font-size:16px;padding:0 4px}.lv a:nth-child(n+4){grid-column:span 3}}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:440px}.row{grid-template-columns:1fr;gap:8px}}
 @media(prefers-reduced-motion:no-preference){.cube{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <nav class="lv" aria-label="สลับหน้า"><a href="../pvc/">ปวช.</a><a href="../">ปวส.</a><a class="on" aria-current="page" href="./">ป.ตรี</a><a href="../teacher/" aria-label="ข้อสอบของครู ข้อสอบและเฉลย ต้องใช้รหัส">ข้อสอบของครู <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg></a></nav>
+ <nav class="lv" aria-label="สลับหน้า"><a href="../pvc/">ปวช.</a><a href="../">ปวส.</a><a class="on" aria-current="page" href="./">ป.ตรี</a><a href="../teacher/" aria-label="ข้อสอบของครู ข้อสอบและเฉลย ต้องใช้รหัส">ข้อสอบของครู <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg></a><a href="../report/?l=btech">ส่งข้อผิดพลาด</a></nav>
  <div class="hero">
   <div>
    <h1>คลังสื่อการสอน<br><em>เทคโนโลยีโยธา ป.ตรี</em></h1>
