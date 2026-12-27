@@ -65,12 +65,13 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px calc(en
 #top:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 @media(max-width:700px){.picks{grid-template-columns:1fr 1fr;gap:6px}.pick{padding:5px 10px;font-size:14px;line-height:1.25}.tools input{order:3;flex-basis:100%}#out{margin-left:auto;padding:9px 12px}#back{flex:1}.row{grid-template-columns:1fr;gap:6px;padding:10px 16px}.ch{padding:14px 16px 10px}.row .links{display:grid;grid-template-columns:1fr 1fr}#seg button{padding:0 9px;font-size:15px}}
-@media(max-width:420px){.lv a{font-size:16px;padding:0 10px}}
+/* แถบสลับหน้า: จอแคบแบ่งเป็นสองแถว ระดับ 3 ปุ่ม แล้วข้อสอบของครู */
+@media(max-width:640px){.lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.lv a{grid-column:span 2;font-size:16px;padding:0 4px}.lv a:nth-child(4){grid-column:1/-1}}
 </style>
 </head>
 <body>
 <div class="wrap">
- <nav class="lv" aria-label="สลับหน้า"><a href="../">ปวส.</a><a href="../pvc/">ปวช.</a><a href="../btech/">ป.ตรี</a><a class="on" aria-current="page" href="./">ครู <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg></a></nav>
+ <nav class="lv" aria-label="สลับหน้า"><a href="../pvc/">ปวช.</a><a href="../">ปวส.</a><a href="../btech/">ป.ตรี</a><a class="on" aria-current="page" href="./" aria-label="ข้อสอบของครู ข้อสอบและเฉลย ต้องใช้รหัส">ข้อสอบของครู <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg></a></nav>
  <h1 id="h">ข้อสอบและเฉลย<br><em>สำหรับครู แผนกวิชาโยธา</em></h1>
  <p class="lead" id="lead">ข้อสอบ เฉลย และข้อสอบปรนัยของทุกรายวิชา ระดับ ปวส. ปวช. และ ป.ตรี เปิดได้เฉพาะครูที่มีรหัส</p>
  <div class="gate" id="gate" hidden></div>
