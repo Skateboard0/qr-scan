@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ส่งข้อผิดพลาด · คลังสื่อการสอน แผนกวิชาโยธา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* หน้าส่งข้อผิดพลาด: โครงและสีเดียวกับหน้าครู สีตามระดับที่เลือก (ฟ้า ปวช. ส้ม ปวส. เขียว ป.ตรี) · สร้างจาก kit/report/build.py */
+:root{color-scheme:light;--bg:#f6efe3;--dot:rgba(120,90,50,.13);--paper:#fffaf2;--ink:#23272b;--mute:#6d6a64;--line:#d9cbb2;--chip:#f8efe1;--acc:#c9531a;--bad:#b32d1f;--shadow:rgba(80,55,20,.18)}
+:root[data-level=pvc]{--bg:#e9f2fb;--dot:rgba(40,100,170,.13);--paper:#fbfdff;--ink:#1b2b3d;--mute:#55657a;--line:#b9d1e8;--chip:#eef5fc;--acc:#1c6dc1;--shadow:rgba(20,60,110,.18)}
+:root[data-level=btech]{--bg:#e6f3f0;--dot:rgba(20,110,95,.14);--paper:#fbfefd;--ink:#17302c;--mute:#4d6661;--line:#b2d6ce;--chip:#ecf7f4;--acc:#0f766a;--shadow:rgba(10,70,60,.18)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+h1,h2{font-family:"Chakra Petch",Anuphan,sans-serif;font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:24px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,4vw,52px) max(2vw,16px) 40px}
+.lead{color:var(--mute);max-width:38em;margin:8px 0 20px}
+.lv{display:inline-flex;max-width:100%;gap:4px;padding:4px;margin:0 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.lv a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 clamp(10px,3.2vw,20px);white-space:nowrap;border-radius:10px;text-decoration:none;font-weight:600;font-size:17px;color:var(--mute)}
+.lv a:hover{background:var(--chip);color:var(--ink)}.lv a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.lv a.on{background:var(--acc);color:#fff}
+/* แถบสลับหน้า 5 ปุ่ม: จอแคบแบ่งเป็นสองแถว ระดับ 3 ปุ่ม แล้วข้อสอบของครูกับส่งข้อผิดพลาด */
+@media(max-width:640px){.lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.lv a{grid-column:span 2;font-size:16px;padding:0 4px}.lv a:nth-child(n+4){grid-column:span 3}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:680px;box-shadow:0 10px 30px -12px var(--shadow)}
+.f{margin:0 0 20px;border:0;padding:0}
+.f>label,.f>legend{display:block;font-weight:600;margin:0 0 6px;padding:0}
+.f i{font-style:normal;font-weight:400;color:var(--mute);font-size:14px}
+.card input[type=text],.card select,.card textarea{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 12px;min-height:48px;font-size:16px}
+.card textarea{min-height:132px;resize:vertical;line-height:1.5}
+.card :is(input,select,textarea):focus-visible{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.pk{display:flex;flex-wrap:wrap;gap:8px}
+.pk label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--chip);cursor:pointer}
+.pk input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.pk label:has(:checked){background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.pk label:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.er{color:var(--bad);font-size:15px;margin:6px 0 0}
+[aria-invalid=true]{border-color:var(--bad)!important}
+.go{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:18px;cursor:pointer}
+.go:disabled{opacity:.65;cursor:default}.go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fine{color:var(--mute);font-size:14px;margin:12px 0 0}
+#msg{margin:12px 0 0;color:var(--bad);font-weight:500}#msg:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#ok p{margin:8px 0 18px}#ok h2:focus{outline:none}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px calc(env(safe-area-inset-bottom) + 40px)}
+[hidden]{display:none!important}
+@media(max-width:560px){.two{grid-template-columns:1fr}.card{padding:18px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <nav class="lv" aria-label="สลับหน้า"><a href="../pvc/">ปวช.</a><a href="../">ปวส.</a><a href="../btech/">ป.ตรี</a><a href="../teacher/" aria-label="ข้อสอบของครู ข้อสอบและเฉลย ต้องใช้รหัส">ข้อสอบของครู <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></svg></a><a class="on" aria-current="page" href="./">ส่งข้อผิดพลาด</a></nav>
+ <h1>ส่งข้อผิดพลาด</h1>
+ <p class="lead">ใช้สื่อแล้วเจอจุดที่ผิดหรือใช้งานไม่ได้ แจ้งไว้ที่นี่ได้เลย ครูจักรพงษ์จะนำไปแก้ไข</p>
+ <noscript>หน้านี้ต้องเปิด JavaScript</noscript>
+ <form class="card" id="fm" novalidate hidden>
+  <fieldset class="f" id="f-level"><legend>ระดับ</legend><div class="pk" id="lvs"></div><p class="er" hidden></p></fieldset>
+  <div class="f" id="f-course"><label for="course">รายวิชา</label><select id="course"></select><p class="er" hidden></p></div>
+  <div class="f" id="f-media"><label for="media">สื่อที่มีปัญหา</label><select id="media"><option value="">เลือกสื่อ</option><option>โมเดล 3 มิติ</option><option>คู่มือ</option><option>ใบงาน</option><option>สไลด์</option><option>แผนการสอน</option><option>ข้อสอบหรือเฉลย</option><option>โปรแกรมตรวจกระดาษคำตอบ</option><option>การส่งคะแนน</option><option>ลิงก์หรือหน้าเว็บ</option><option>อื่น ๆ</option></select><p class="er" hidden></p></div>
+  <div class="f"><label for="where">อยู่ตรงไหน <i>(ไม่บังคับ)</i></label><input type="text" id="where" maxlength="200" autocomplete="off" placeholder="เช่น ใบงานที่ 3 หน้า 2 หรือ แล็ป 5 ด่าน 2"></div>
+  <div class="f" id="f-detail"><label for="detail">พบปัญหาอะไร</label><textarea id="detail" maxlength="2000" placeholder="เช่น กดปุ่มถัดไปแล้วไม่ไปต่อ"></textarea><p class="er" hidden></p></div>
+  <div class="two">
+   <div class="f"><label for="name">ชื่อผู้แจ้ง <i>(ไม่บังคับ)</i></label><input type="text" id="name" maxlength="80" autocomplete="name"></div>
+   <div class="f"><label for="contact">ติดต่อกลับ <i>(ไม่บังคับ)</i></label><input type="text" id="contact" maxlength="120" autocomplete="off" placeholder="เบอร์โทร ไลน์ หรืออีเมล"></div>
+  </div>
+  <div class="hp" aria-hidden="true"><label>เว้นช่องนี้ว่างไว้<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+  <button class="go" id="go" type="submit">ส่งข้อผิดพลาด</button>
+  <p id="msg" role="alert"></p>
+  <p class="fine">ข้อมูลที่ส่งไม่แสดงบนเว็บ ครูจักรพงษ์เป็นผู้เปิดอ่าน ระบบแนบชนิดเบราว์เซอร์และขนาดจอไปด้วยเพื่อช่วยหาสาเหตุ</p>
+ </form>
+ <section class="card" id="ok" hidden>
+  <h2 id="okh" tabindex="-1">บันทึกแล้ว ขอบคุณครับ</h2>
+  <p id="okp"></p>
+  <button class="go" id="again" type="button">แจ้งข้อผิดพลาดอีกเรื่อง</button>
+ </section>
+</div>
+<footer>นายจักรพงษ์ ศิริชัยราวรรณ์ · แผนกวิชาโยธา วิทยาลัยเทคนิคสกลนคร</footer>
+<script src="../../m/config.js"></script>
+<script>
+(function(){
+'use strict';
+// รายวิชาที่มีสื่อ [รหัส, ชื่อ] ต่อระดับ
+const COURSES={"pvc": [["20100-1008", "พื้นฐานงานปูน"], ["20100-1009", "เขียนแบบเบื้องต้น"], ["20100-1010", "การสำรวจเบื้องต้น"], ["20100-1011", "ฝึกฝีมืองานไม้"], ["20100-1012", "ศิลปะและภาพร่าง"], ["20121-2001", "การระดับเพื่องานโยธา"], ["20121-2002", "การสำรวจเพื่อการก่อสร้าง"], ["20121-2003", "การสำรวจเส้นทาง"], ["20121-2004", "การประมาณราคางานก่อสร้างอาคาร"], ["20121-2005", "การประมาณราคางานโยธา"], ["20121-2006", "การเขียนแบบงานก่อสร้าง"], ["20121-2007", "การเขียนแบบโยธาเบื้องต้นด้วยคอมพิวเตอร์"], ["20121-2008", "เทคนิคคอนกรีตเสริมเหล็ก"], ["20121-2009", "เทคนิคงานโยธา"], ["20121-2010", "กลศาสตร์โครงสร้างเบื้องต้น"], ["20121-2011", "กลศาสตร์โครงสร้าง"], ["20121-2012", "เครื่องจักรกลงานโยธา"], ["20121-2013", "งานก่อสร้างอาคารคอนกรีตเสริมเหล็ก"], ["20121-2014", "งานก่อสร้างอาคารไม้และเหล็ก"], ["20121-2015", "เครื่องจักรกลงานไม้"], ["20121-2016", "งานโยธา"], ["20121-2017", "การอ่านแบบ"], ["20121-2018", "ท่อและสุขภัณฑ์"], ["20121-2019", "การเขียนแบบโยธาเบื้องต้น"], ["20121-2020", "การเขียนแบบโยธาด้วยคอมพิวเตอร์"], ["20121-2021", "การสำรวจเฉพาะแปลง"], ["20121-2022", "แบบหล่อคอนกรีตและโครงสร้างชั่วคราว"], ["20121-2023", "วัสดุก่อสร้าง"], ["20121-2024", "เทคนิคก่อสร้าง"], ["20121-2025", "หลักการพื้นฐานการออกแบบสถาปัตยกรรม"], ["20121-2026", "คณิตศาสตร์ช่างโยธา"], ["20121-2027", "โครงงานด้านโยธา"], ["20121-2028", "โครงงานด้านโยธา 1"], ["20121-2029", "โครงงานด้านโยธา 2"]], "pvs": [["30100-1005", "กฎหมายในงานอาชีพอุตสาหกรรมก่อสร้าง"], ["30100-1014", "กลศาสตร์วิศวกรรม"], ["30100-1015", "ความแข็งแรงของวัสดุ"], ["30121-0001", "กลศาสตร์โครงสร้าง"], ["30121-0002", "วัสดุก่อสร้าง"], ["30121-0003", "เทคนิคการก่อสร้างงานโยธา"], ["30121-0004", "พื้นฐานการประมาณราคางานโยธา"], ["30121-0005", "พื้นฐานงานโยธา"], ["30121-2001", "ทฤษฎีโครงสร้าง"], ["30121-2002", "การทดสอบวัสดุงานโยธา"], ["30121-2003", "คอนกรีตเทคโนโลยี"], ["30121-2004", "ปฐพีกลศาสตร์"], ["30121-2005", "การเขียนแบบโยธาด้วยคอมพิวเตอร์"], ["30121-2006", "การประมาณราคางานโยธา"], ["30121-2007", "การออกแบบโครงสร้างคอนกรีตเสริมเหล็ก"], ["30121-2008", "การสำรวจเส้นทาง"], ["30121-2009", "การควบคุมและวางแผนการก่อสร้างงานโยธา"], ["30121-2010", "เทคนิคงานโยธา"], ["30121-2011", "วิศวกรรมการทาง"], ["30121-2012", "วิศวกรรมฐานราก"], ["30121-2013", "งานโยธา"], ["30121-2014", "การออกแบบโครงสร้างไม้และเหล็ก"], ["30121-2015", "วัสดุงานทางและการทดสอบ"], ["30121-2016", "การวิเคราะห์โครงสร้าง"], ["30121-2017", "การสำรวจเพื่อการก่อสร้างงานโยธา"], ["30121-2018", "ระบบสุขาภิบาล"], ["30121-2019", "เทคโนโลยีเครื่องจักรกลงานโยธา"], ["30121-2020", "ชลศาสตร์"], ["30121-2021", "ความปลอดภัยในการปฏิบัติงานโยธา"], ["30121-2022", "นวัตกรรมชิ้นส่วนงานโครงสร้าง"], ["30121-2023", "เทคโนโลยีการสำรวจโยธา"], ["30121-2024", "หุ่นจำลองทางด้านงานโยธา"], ["30121-2025", "นวัตกรรมทางเทคโนโลยีโยธาในการออกแบบ"], ["30121-2026", "โครงงานด้านโยธา"], ["30121-2027", "โครงงานด้านโยธา 1"], ["30121-2028", "โครงงานด้านโยธา 2"]], "btech": [["25-40121-2101", "การประมาณราคางานโยธา"], ["25-40121-2102", "การเขียนแบบโยธาด้วยคอมพิวเตอร์"], ["25-40121-2103", "การออกแบบและการเขียนแบบด้วยคอมพิวเตอร์"], ["25-40121-2104", "การควบคุมงานก่อสร้าง"], ["25-40121-2105", "การประมาณราคาขั้นสูง"], ["25-40121-2106", "การทดสอบวัสดุเพื่องานโยธา"], ["25-40121-2107", "การสำรวจเพื่องานโยธาชั้นสูง"], ["25-40121-2201", "การวิเคราะห์ราคา"], ["25-40121-2202", "วิศวกรรมการทาง"], ["25-40121-2203", "การเขียนแบบ 3 มิติด้วยคอมพิวเตอร์"], ["25-40121-2204", "กฎหมาย สัญญา และรายการก่อสร้าง"], ["25-40121-2205", "การตรวจและควบคุมงานการก่อสร้าง"], ["25-40121-2301", "การฝึกประสบการณ์วิชาชีพ 1"], ["25-40121-2302", "การฝึกประสบการณ์วิชาชีพ 2"], ["25-40121-2401", "โครงงานพัฒนาด้านเทคโนโลยีโยธา 1"], ["25-40121-2402", "โครงงานพัฒนาด้านเทคโนโลยีโยธา 2"], ["25-40121-3001", "เทคโนโลยีการก่อสร้าง"], ["25-40121-3002", "การบริหารจัดการเครื่องจักรกลงานก่อสร้าง"]]};
+const LV=[['pvc','ปวช.'],['pvs','ปวส.'],['btech','ป.ตรี'],['etc','หน้าเว็บหรืออื่น ๆ']],KEY='library.report';
+const $=i=>document.getElementById(i),root=document.documentElement,T=['media','where','detail','name','contact'];
+let rid='',sending=false,tried=false;
+const newId=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const level=()=>(document.querySelector('input[name=lv]:checked')||{}).value||'';
+$('lvs').innerHTML=LV.map(l=>`<label><input type="radio" name="lv" value="${l[0]}">${l[1]}</label>`).join('');
+function fill(keep){ // รายการวิชาตามระดับ
+ const l=level(),L=COURSES[l]; root.dataset.level=l; $('f-course').hidden=!L; const s=$('course'); s.textContent='';
+ if(!L)return; const add=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.append(o);};
+ add('','เลือกรายวิชา'); L.forEach(c=>add(c[0]+' '+c[1],c[0]+' '+c[1])); add('หลายวิชาหรือไม่แน่ใจ','หลายวิชาหรือไม่แน่ใจ');
+ if(keep)s.value=keep; if(s.selectedIndex<0)s.value='';
+}
+const err=(k,t)=>{const p=$('f-'+k).querySelector('.er'),c=$(k);p.hidden=!t;p.textContent=t||'';if(c){t?c.setAttribute('aria-invalid','true'):c.removeAttribute('aria-invalid');p.id='e-'+k;t?c.setAttribute('aria-describedby',p.id):c.removeAttribute('aria-describedby');}return !!t;};
+const save=()=>{try{const d={rid,lv:level(),course:$('course').value};T.forEach(k=>d[k]=$(k).value);sessionStorage.setItem(KEY,JSON.stringify(d));}catch(e){}};
+function load(){
+ let d={}; try{d=JSON.parse(sessionStorage.getItem(KEY)||'{}')||{};}catch(e){}
+ const q=new URLSearchParams(location.search).get('l'),l=[q,d.lv].find(x=>LV.some(y=>y[0]===x)); rid=/^[a-z0-9]{24}$/.test(d.rid)?d.rid:newId();
+ T.forEach(k=>{if(typeof d[k]==='string')$(k).value=d[k];});
+ if(d.lv&&d.detail&&LV.some(y=>y[0]===d.lv))pick(d.lv,d.course); else if(l)pick(l,d.course); else fill();
+}
+function pick(l,c){const r=document.querySelector(`input[name=lv][value="${l}"]`); if(r)r.checked=true; fill(c);}
+const fresh=()=>{if(tried){rid=newId();tried=false;}}; // แก้ข้อความหลังส่งไม่สำเร็จ = เรื่องใหม่ ไม่ให้ระบบกันซ้ำทิ้งส่วนที่แก้
+$('lvs').onchange=()=>{fresh();fill();err('level');err('course');save();};
+$('fm').oninput=e=>{fresh();if(['course','media','detail'].includes(e.target.id))err(e.target.id);$('msg').textContent='';save();};
+async function post(data){
+ const ep=(window.M3D&&window.M3D.endpoint)||''; if(!ep)throw 0;
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+ try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'submitReport',args:[data]}),signal:c.signal});return await r.json();}finally{clearTimeout(t);}
+}
+$('fm').onsubmit=async e=>{
+ e.preventDefault(); if(sending)return; const l=level(),b=[];
+ if(err('level',l?'':'เลือกระดับก่อน'))b.push(document.querySelector('input[name=lv]'));
+ if(err('course',!COURSES[l]||$('course').value?'':'เลือกรายวิชา'))b.push($('course'));
+ if(err('media',$('media').value?'':'เลือกสื่อที่มีปัญหา'))b.push($('media'));
+ if(err('detail',$('detail').value.trim().length>=5?'':'เล่าสั้น ๆ ว่าพบปัญหาอะไร'))b.push($('detail'));
+ if(b.length){b[0].focus();return;}
+ sending=tried=true; $('msg').textContent=''; $('go').disabled=true; $('go').textContent='กำลังส่ง…'; [...$('fm').elements].forEach(x=>{if(x!==$('go'))x.disabled=true;});
+ let j=null,net=false;
+ try{j=await post({rid,hp:$('hp').value,level:LV.find(x=>x[0]===l)[1],course:COURSES[l]?$('course').value:'',media:$('media').value,where:$('where').value,detail:$('detail').value,name:$('name').value,contact:$('contact').value,device:navigator.userAgent.slice(0,180)+' · จอ '+innerWidth+'×'+innerHeight});}catch(x){net=true;}
+ sending=false; [...$('fm').elements].forEach(x=>x.disabled=false); $('go').textContent='ส่งข้อผิดพลาด';
+ const no=j&&j.ok&&j.result&&Number(j.result.no);
+ if(!(no>0)){ // ขึ้นว่าบันทึกแล้วเฉพาะเมื่อระบบตอบเลขที่กลับมาจริง
+  $('msg').textContent=(net?'ยังไม่ยืนยันว่าบันทึกแล้ว เพราะระบบไม่ตอบกลับ':'ยังไม่ได้บันทึก: '+(j&&j.error&&j.error!=='คำขอไม่ถูกต้อง'?String(j.error).slice(0,160):'ระบบบันทึกยังไม่พร้อม'))+' ข้อความที่พิมพ์ยังอยู่ กดส่งอีกครั้งได้'; return;
+ }
+ try{sessionStorage.removeItem(KEY);}catch(x){}
+ rid=newId(); tried=false; ['where','detail'].forEach(k=>$(k).value=''); $('media').value='';
+ $('okp').textContent='รับเรื่องไว้เป็นเลขที่ '+no; $('fm').hidden=true; $('ok').hidden=false; scrollTo(0,0); $('okh').focus({preventScroll:true});
+};
+$('again').onclick=()=>{$('ok').hidden=true;$('fm').hidden=false;$('media').focus();};
+load(); $('fm').hidden=false;
+})();
+</script>
+</body>
+</html>
