@@ -84,7 +84,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px calc(en
 <footer>นายจักรพงษ์ ศิริชัยราวรรณ์ · แผนกวิชาโยธา วิทยาลัยเทคนิคสกลนคร</footer>
 <button id="top" type="button" title="กลับขึ้นบนสุด" aria-label="กลับขึ้นบนสุด" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
 <script src="data.js?v=1"></script>
-<script src="btech.js?v=15"></script>
+<script src="btech.js?v=16"></script>
 <script src="lock.js?v=3"></script>
 <script>
 (function(){
@@ -114,7 +114,7 @@ $('main').onclick=e=>{const b=e.target.closest('.pick'); if(!b)return; listY=scr
 $('back').onclick=()=>{if(history.state&&history.state.t)history.back(); else{history.replaceState(null,'',location.pathname+location.search);draw();scrollTo(0,0);}};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('popstate',()=>{if(!C)return; const was=cur; draw(); scrollTo(0,cur?0:listY); const b=!cur&&was&&$('main').querySelector(`[data-c="${was[0]}"]`); if(b)b.focus({preventScroll:true});});
-function show(d){C=d.courses.concat((d.more||[]).map(x=>x.course));$('gate').hidden=true;$('gate').innerHTML='';$('body').hidden=false;$('lead').hidden=true;root.classList.add('open');draw();scrollTo(0,0);}
+function show(d){const M=(d.more||[]).map(x=>x.course),B=d.courses;C=B.map(c=>M.find(x=>x[0]===c[0])||c).concat(M.filter(x=>!B.some(c=>c[0]===x[0])));$('gate').hidden=true;$('gate').innerHTML='';$('body').hidden=false;$('lead').hidden=true;root.classList.add('open');draw();scrollTo(0,0);}
 function gate(){C=cur=null;$('main').innerHTML='';$('q').value='';$('body').hidden=true;$('lead').hidden=false;$('gate').hidden=false;root.classList.remove('open');$('h').innerHTML=H0;TLock.form($('gate'),show);}
 const upd=()=>{$('top').hidden=scrollY<200;}; addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd);
 $('top').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
