@@ -8,7 +8,7 @@
     '0003': '1wWP1sRquKw12wOFZcFdmB6_mMnL-kxbH',   // คู่มือใบงาน PDF 35 หน้า
     '0004': '1a6v-7eHx8sUXiwrR_pURsgukPkMTKclH',   // คู่มือใบงาน PDF 37 หน้า
     '0005': '1PJuoD9t6Jd1BSMfrDBAk9RogepqY1vIL',   // คู่มือใบงาน PDF 35 หน้า
-    '1005': '12CB4AIUDglASQgeo5SHQcVfhWwO8imj_',   // คู่มือใบงาน PDF 35 หน้า · มี QR
+    '1005': '1bj3wRNA-fSdZJOE20xiBuQ9F1o_KY6V2',   // คู่มือใบงาน PDF 35 หน้า · มี QR
     '1014': '1D_di7WrZ4BHQY_Ph1lyJSLv0FwAt3moa',   // คู่มือใบงาน PDF 34 หน้า
     '1015': '1GvqHK9pa7LfAvy0fmkVO_1Y20rBKCctu',   // คู่มือใบงาน PDF 34 หน้า
     '2001': '1Sjvi1c573mAsVPI7RMCrFUH5Qmcm3vCf',   // คู่มือใบงาน PDF 34 หน้า
