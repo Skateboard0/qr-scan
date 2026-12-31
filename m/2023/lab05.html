@@ -383,7 +383,7 @@ return {
    {type: 'mc', pts: 10, pen: 5, q: 'เลื่อน E′ ไปประมาณ ±180 กม. ค่า k ใกล้เคียงค่าใด', opts: ['0.9996 เท่ากับที่ CM', 'ประมาณ 1 เป็นแนวเส้นตัดที่ระยะกริดเท่าระยะบนทรงรี', 'ประมาณ 1.001', 'ติดลบ'], ans: 1}]},
  exercise: {model: X, pen: 2, done: `d กริด ${f4(XR.dg)} ม. · E′ ${f3(XR.Ep)} ม. · k ${f6(XR.k)} · EF ${f6(XR.ef)} · CSF ${f6(XR.csf)} · d ดิน ${f4(XR.dgr)} ม. ยาวกว่า ${f2(XR.diff)} มม.`,
   steps: [
-   {t: 'ระยะกริด', pts: 10, eq: 'd<sub>กริด</sub> = √({de:s}² + {dn:s}²) = {dg} ม.', ans: {de: Math.abs(XR.dE), dn: Math.abs(XR.dN), dg: XR.dg}, tol: {de: .002, dn: .002, dg: .005}},
+   {t: 'ระยะกริด', pts: 10, eq: 'd<sub>กริด</sub> = √({de:s}² + {dn:s}²) = {dg} ม.', ans: {de: Math.abs(XR.dE), dn: Math.abs(XR.dN), dg: XR.dg}, abs: ['de', 'dn'], tol: {de: .002, dn: .002, dg: .005}},
    {t: 'ตัวคูณมาตราส่วนกริด k = 0.9996 (1 + E′² / (2 × 6,371,000²))', pts: 12, eq: 'E′ = E<sub>เฉลี่ย</sub> − 500,000 = {ep} ม. · (1 − k) × 10⁶ = {kp} ppm', ans: {ep: XR.Ep, kp: (1 - XR.k) * 1e6}, tol: {ep: .01, kp: .3}},
    {t: 'ตัวคูณความสูงและตัวคูณรวม', pts: 10, eq: '(1 − EF) × 10⁶ = {efp} ppm · (1 − CSF) × 10⁶ = {cp} ppm', ans: {efp: (1 - XR.ef) * 1e6, cp: (1 - XR.csf) * 1e6}, tol: {efp: .05, cp: .3}},
    {t: 'ระยะพื้นดิน', pts: 12, eq: 'd<sub>ดิน</sub> = {dg2:s} / {cs:s} = {dgr} ม.', ans: {dg2: XR.dg, cs: XR.csf, dgr: XR.dgr}, tol: {dg2: .005, cs: .00002, dgr: .005}},
@@ -609,7 +609,7 @@ function stage2(el) {
       if (j === st.right) { b.classList.add('ok'); g.querySelectorAll('.opts button').forEach(x => x.disabled = true); pass(); }
       else { b.classList.add('bad'); b.disabled = true; miss('calc', X.pen); toast('ยังไม่ถูก', 'bad'); } });
     else $('xb' + i).onclick = () => { let ok = true;
-      Object.entries(st.ans).forEach(([id, v]) => { const e = $('x_' + id), good = near(num(e.value), v, st.tol && st.tol[id]); e.classList.toggle('ok', good); e.classList.toggle('bad', !good); ok = ok && good; });
+      Object.entries(st.ans).forEach(([id, v]) => { const e = $('x_' + id), raw = num(e.value), good = near(st.abs && st.abs.includes(id) ? Math.abs(raw) : raw, v, st.tol && st.tol[id]); e.classList.toggle('ok', good); e.classList.toggle('bad', !good); ok = ok && good; });
       if (ok) { g.querySelectorAll('input').forEach(e => e.disabled = true); $('xb' + i).disabled = true; $('xm' + i).textContent = '✓ ถูกต้อง'; $('xm' + i).className = 'msg ok'; pass(); }
       else { miss('calc', X.pen); $('xm' + i).textContent = '✗ ช่องกรอบแดงยังไม่ถูก ' + (st.hint || ''); $('xm' + i).className = 'msg bad'; } };
   });

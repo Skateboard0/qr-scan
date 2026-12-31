@@ -368,7 +368,7 @@ return {
        {k: 'Df', type: 'range', label: 'ความลึกฐาน Df', min: .5, max: 2.5, step: .1, unit: 'm'}],
  kpi: m => { const r = calc(m); return [['qu (kPa)', f2(r.qu)], ['qa = qu/3 (kPa)', f2(r.qa)], ['Qa (kN)', f0(r.Qa)], ['สัดส่วน qNq (%)', f0(r.t2 / r.qu * 100)]]; },
  freeAsk: 'เปลี่ยน φ แล้วดูผิววิบัติแผ่กว้างและลึกขึ้น เพิ่ม D<sub>f</sub> ดูพจน์ qN<sub>q</sub> เพิ่ม ลด c เหลือศูนย์ดูว่าทรายพึ่งพจน์ใด',
- freeExtra: `<p class="note">ฐานจัตุรัส q<sub>u</sub> = 1.3cN<sub>c</sub> + qN<sub>q</sub> + 0.4γBN<sub>γ</sub> · q = γD<sub>f</sub> · q<sub>a</sub> = q<sub>u</sub>/FS (FS = 3) · ค่า N ตามตารางในใบงาน · ผิววิบัติวาดตามแนวคิด และย่อให้อยู่ในบล็อกเมื่อกว้างเกิน · γ = 18 kN/m³ ในโมเดลอิสระ</p>`,
+ freeExtra: `<p class="note">ฐานจัตุรัส q<sub>u</sub> = 1.3cN<sub>c</sub> + qN<sub>q</sub> + 0.4γBN<sub>γ</sub> · q = γD<sub>f</sub> · q<sub>a</sub> = q<sub>u</sub>/FS (FS = 3) · กฎกระทรวงฐานราก 2566 ข้อ 15–16: ใช้ได้ไม่เกิน 0.33q<sub>u</sub> และถ้าเกิน 200 kPa ต้องทดสอบด้วยแผ่นเหล็ก · ค่า N ตามตารางในใบงาน · ผิววิบัติวาดตามแนวคิด และย่อให้อยู่ในบล็อกเมื่อกว้างเกิน · γ = 18 kN/m³ ในโมเดลอิสระ</p>`,
  build(api) { const {THREE} = api;
   Bk = SL.soilBlock(api, {x0: -3.5, x1: 1.3, Y0, k, dz: 1.6}); Bk.set([{h: ZM, c: C.sand}], null);
   ft = SL.footing(api); zone = SL.plate(api, C.load, .26); edge = SL.line(api, C.load, true); pA = SL.arrow(api, C.load, .045);

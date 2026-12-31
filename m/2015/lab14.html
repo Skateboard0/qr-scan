@@ -366,9 +366,9 @@ const LABCFG={
  std:'อ้างอิง มยผ. 2217-57 · เกณฑ์ มยผ. 2131-57 / ASTM D6927',
  lead:'ภารกิจ: เตรียมก้อนตัวอย่างมาร์แชลล์ 1 ก้อน ชั่ง 3 สภาพ ทดสอบ Stability และ Flow แล้วคำนวณ Gmb, Air Voids, VMA, VFB เทียบเกณฑ์ชั้นผิวทาง Wearing ทำครบ 5 ด่าน คะแนนเต็ม 100',
  gen(r){const b=4.5+0.5*Math.floor(r()*4);const Gag=Math.round((2.62+.08*r())*1000)/1000;const Gac=Math.round((1.015+.015*r())*1000)/1000;const Gmb0=2.31+.09*r();
-   const d=R1(1180+40*r());const d1=R1(d+3+4*r());const e=R1(d1-d/Gmb0);const Gmb=d/(d1-e);const i=b*Gmb/Gac;const j=(100-b)*Gmb/Gag;const Va=100-i-j;const VMA=100-j;const VFB=100*i/VMA;
-   const stab=R2(7.2+6*r());const flow=R1(2.2+2.0*r());
-   return{b,Gag,Gac,d,d1,e,Gmb,i,j,Va,VMA,VFB,stab,flow,pass:stab>=8&&flow>=2&&flow<=4&&Va>=3&&Va<=5&&VMA>=14}},
+   const d=R1(1180+40*r());const d1=R1(d+3+4*r());const e=R1(d1-d/Gmb0);const Gmb=d/(d1-e);
+   const stab=R2(7.2+6*r());const flow=R1(2.2+2.0*r());const x=R2(0.3+0.6*r());const b1=b-x*(100-b)/100;const i=b1*Gmb/Gac;const j=(100-b)*Gmb/Gag;const Va=100-i-j;const VMA=100-j;const VFB=100*i/VMA;const SF=stab*1000/(flow/0.25);
+   return{b,x,b1,Gag,Gac,d,d1,e,Gmb,i,j,Va,VMA,VFB,stab,flow,SF,pass:stab>=8.006&&flow>=2&&flow<=4&&SF>=712&&Va>=3&&Va<=5&&VMA>=14}},
  equip:[['mold','แบบ Ø 10.16 ซม. พร้อมปลอกและฐาน'],['hammer','ค้อนบดอัด 4,536 ก.'],['hot','เตา Hot Plate และภาชนะผสม'],['bath','อ่างน้ำ 60 ± 1 °C'],['press','เครื่องทดสอบมาร์แชลล์'],['balance','เครื่องชั่งพร้อมชุดชั่งในน้ำ']],
  steps:['อบมวลรวม 1,200 ก. ที่ 163 ± 8 °C อุ่นแอสฟัลต์ แบบและค้อน',
   'ผสมมวลรวมกับแอสฟัลต์บนเตาจนเคลือบทุกเม็ด ที่ 145 ± 5 °C',
@@ -404,11 +404,11 @@ const LABCFG={
      await K.count('press',0,D.stab,2,' kN',1500);K.disp('flow',D.flow.toFixed(1)+' มม.')},
    reads:[{k:'stab',l:'Stability สูงสุด (แก้ค่าความสูงแล้ว)',u:'kN',dp:2,on:'press',v:D=>D.stab,unitShow:' kN'},{k:'flow',l:'Flow ณ จุด Stability สูงสุด',u:'มม.',dp:1,on:'flow',v:D=>D.flow,unitShow:' มม.'}]}
  ],
- calcInfo:D=>`b = <b>${D.b.toFixed(1)}</b> % AC · Gac = <b>${D.Gac.toFixed(3)}</b> · Gag = <b>${D.Gag.toFixed(3)}</b> (จากการทดลองที่ 2)<br>d = <b>${D.d.toFixed(1)}</b> · d1 = <b>${D.d1.toFixed(1)}</b> · e = <b>${D.e.toFixed(1)}</b> ก.<br>Gmb = d / (d1 − e) · i = b·Gmb / Gac · j = (100 − b)·Gmb / Gag<br>Air Voids = 100 − i − j · VMA = 100 − j · VFB = 100 × i / VMA`,
- calc:[{k:'Gmb',l:'Gmb ความถ่วงจำเพาะรวมของก้อน',dp:3,tol:.002,v:D=>D.Gmb},{k:'i',l:'i ปริมาตรแอสฟัลต์ (%)',dp:2,tol:.05,v:D=>D.i},{k:'j',l:'j ปริมาตรมวลรวม (%)',dp:2,tol:.06,v:D=>D.j},
+ calcInfo:D=>`b = <b>${D.b.toFixed(1)}</b> % AC · Gac = <b>${D.Gac.toFixed(3)}</b> · Gag = <b>${D.Gag.toFixed(3)}</b> (ความถ่วงจำเพาะรวมของมวลรวม จากการทดลองที่ 2) · x = <b>${D.x.toFixed(2)}</b> ก. แอสฟัลต์ที่มวลรวมดูดซึม ต่อมวลรวม 100 ก.<br>d = <b>${D.d.toFixed(1)}</b> · d1 = <b>${D.d1.toFixed(1)}</b> · e = <b>${D.e.toFixed(1)}</b> ก.<br>Gmb = d / (d1 − e) · b1 = b − x(100 − b)/100 · i = b1·Gmb / Gac · j = (100 − b)·Gmb / Gag<br>Air Voids = 100 − i − j · VMA = 100 − j · VFB = 100 × i / VMA`,
+ calc:[{k:'Gmb',l:'Gmb ความถ่วงจำเพาะรวมของก้อน',dp:3,tol:.002,v:D=>D.Gmb},{k:'b1',l:'b1 แอสฟัลต์ประสิทธิผล (% โดยมวลส่วนผสม)',dp:2,tol:.02,v:D=>D.b1},{k:'i',l:'i ปริมาตรแอสฟัลต์ประสิทธิผล (%)',dp:2,tol:.05,v:D=>D.i},{k:'j',l:'j ปริมาตรมวลรวม (%)',dp:2,tol:.06,v:D=>D.j},
   {k:'Va',l:'Air Voids (%)',dp:2,tol:.08,v:D=>D.Va},{k:'VMA',l:'VMA (%)',dp:2,tol:.06,v:D=>D.VMA},{k:'VFB',l:'VFB (%)',dp:1,tol:.3,v:D=>D.VFB}],
- calcDone:D=>`เกณฑ์ Wearing (มยผ. 2131-57): Stability ≥ 8 kN · Flow 2–4 มม. · Air Voids 3–5 % · VMA ≥ 14 %<br>ผลของก้อนนี้: Stability ${D.stab.toFixed(2)} · Flow ${D.flow.toFixed(1)} · Va ${D.Va.toFixed(2)} · VMA ${D.VMA.toFixed(2)}`,
- mcq:[{q:D=>`ก้อนที่ ${D.b.toFixed(1)} % AC นี้ผ่านเกณฑ์ครบทุกข้อ (Stability, Flow, Air Voids, VMA) หรือไม่`,c:['ผ่านครบทุกข้อ','ไม่ผ่านอย่างน้อย 1 ข้อ'],a:D=>D.pass?0:1,why:'ต้องผ่านทุกเกณฑ์จึงเลือกปริมาณแอสฟัลต์นี้ได้ ปกติต้องทดสอบหลาย %AC แล้วหา OAC จากกราฟ'},
+ calcDone:D=>`เกณฑ์ Wearing 12.5 มม. (มยผ. 2131-57 ตารางที่ 2): Stability ≥ 8,006 N · Flow 8–16 (0.25 มม.) = 2–4 มม. · Stability/Flow ≥ 712 N/0.25 มม. · Air Voids 3–5 % · VMA ≥ 14 % · Strength Index ≥ 75 % (ต้องทดสอบแช่น้ำแยก ไม่ได้ตรวจในแล็บนี้)<br>ผลของก้อนนี้: Stability ${D.stab.toFixed(2)} kN · Flow ${D.flow.toFixed(1)} มม. · Stability/Flow ${D.SF.toFixed(0)} N/0.25 มม. · Va ${D.Va.toFixed(2)} · VMA ${D.VMA.toFixed(2)}`,
+ mcq:[{q:D=>`ก้อนที่ ${D.b.toFixed(1)} % AC นี้ผ่านเกณฑ์ที่ตรวจในแล็บนี้ครบทุกข้อ (Stability, Flow, Stability/Flow, Air Voids, VMA) หรือไม่`,c:['ผ่านครบทุกข้อ','ไม่ผ่านอย่างน้อย 1 ข้อ'],a:D=>D.pass?0:1,why:'ต้องผ่านทุกเกณฑ์จึงเลือกปริมาณแอสฟัลต์นี้ได้ ปกติต้องทดสอบหลาย %AC แล้วหา OAC จากกราฟ'},
   {q:'ทำไม Stability จึงเพิ่มแล้วลดเมื่อเพิ่มปริมาณแอสฟัลต์',c:['ช่วงแรกแอสฟัลต์ยึดเกาะดีขึ้น เมื่อมากเกินจะหล่อลื่นเม็ดหินจนกำลังลดลง','แอสฟัลต์ทำให้หินแข็งขึ้นเสมอ','ไม่เกี่ยวกับแอสฟัลต์'],a:0,why:'แอสฟัลต์เกินพอดีจะเป็นตัวหล่อลื่น ลดแรงเสียดทานระหว่างเม็ด'},
   {q:'Air Voids ต่ำเกินไปจะทำให้ผิวทางเกิดปัญหาอะไร',c:['แอสฟัลต์เยิ้ม (Bleeding) และร่องล้อ','ผิวทางแตกเป็นหลุมทันที','ไม่มีปัญหา'],a:0,why:'ช่องว่างน้อยเกินไม่มีที่ให้แอสฟัลต์ขยายตัวเมื่อร้อน จึงเยิ้มและเสียรูป'}],
  main:D=>`AC ${D.b.toFixed(1)} % · Gmb ${D.Gmb.toFixed(3)} · Va ${D.Va.toFixed(2)} · VMA ${D.VMA.toFixed(2)} · VFB ${D.VFB.toFixed(1)} · Stab ${D.stab.toFixed(2)} kN · Flow ${D.flow.toFixed(1)}`

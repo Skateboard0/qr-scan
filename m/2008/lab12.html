@@ -220,7 +220,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd36b;outline-offse
   </div>
  </header>
  <section class="stage3d" id="stage">
-  <div class="stage-head"><span class="badge"><i></i>R 150 ม. · คอร์ด 20 ม. · ใบงานที่ 12</span></div>
+  <div class="stage-head"><span class="badge"><i></i>R 150 ม. · ระยะตามโค้ง 20 ม. · ใบงานที่ 12</span></div>
   <canvas id="cv"></canvas>
   <div class="callouts" id="callouts"></div>
   <div class="toast" id="toast"></div>
@@ -377,7 +377,7 @@ return {
  model: {i: 1}, view: {pos: [0, 4.6, 3.8], target: [0, 0, -.2], min: 2.4, max: 12, table: [7.4, 4]},
  main: `c₁ ${r3(C1)} · δ₁ ${dmsS(D1)} · δ(20) ${dmsS(D20)} · Σ ${dmsS(cum[cum.length - 1])}`,
  ctl: [{k: 'i', type: 'choice', label: 'หมุดบนโค้ง', opts: pts.map((_, i) => i).slice(1), fmt: v => stn(pts[v]).slice(0, -4)}],
- kpi: m => [['สถานี', stn(pts[m.i])], ['คอร์ด (ม.)', r3(pts[m.i] - pts[m.i - 1])], ['มุมสะสม', dmsS(cum[m.i])]],
+ kpi: m => [['สถานี', stn(pts[m.i])], ['ระยะตามโค้ง (ม.)', r3(pts[m.i] - pts[m.i - 1])], ['มุมสะสม', dmsS(cum[m.i])]],
  freeAsk: 'เลือกหมุดบนโค้ง ดูมุมสะสมจากแนว P.C. → P.I.', freeExtra: `<p class="note">P.C. ${stn(PC)} · P.T. ${stn(PT)} · δ (ลิปดา) = 1718.873 c/R</p>`,
  build(K) {
   const {ground, peg, V3, scope, station} = K; ground(7.1, 3.7);
@@ -400,8 +400,8 @@ return {
   steps: [
    {t: 'ความยาวคอร์ดแรก', pts: 8, eq: 'c₁ = {a} − {b} = {c} ม.', ans: {a: pts[1], b: PC, c: C1}},
    {t: 'มุมเบี่ยงเบนคอร์ดแรก (ลิปดา)', pts: 12, eq: 'δ₁ = 1718.873 × {d} ÷ 150 = {e}′', ans: {d: C1, e: D1 * 60}, tol: {d: .002, e: .02}},
-   {t: 'มุมเบี่ยงเบนคอร์ดเต็ม 20 ม. (ลิปดา)', pts: 10, eq: 'δ = {f}′', ans: {f: D20 * 60}, tol: {f: .02}},
-   {t: 'ความยาวคอร์ดเส้นตรงของ 20 ม.', pts: 12, eq: '2 × 150 × sin δ = {g} ม.', ans: {g: CH20}},
+   {t: 'มุมเบี่ยงเบนของระยะตามโค้ง 20 ม. (ลิปดา)', pts: 10, eq: 'δ = {f}′', ans: {f: D20 * 60}, tol: {f: .02}},
+   {t: 'คอร์ดเส้นตรงที่วัดด้วยเทป (ระยะตามโค้ง 20 ม.)', pts: 12, eq: '2 × 150 × sin δ = {g} ม.', ans: {g: CH20}},
    {t: 'มุมสะสมที่ P.T. ต้องเท่ากับ', pts: 8, choice: ['Δ/2 = 20°00′00″', 'Δ = 40°00′00″', '90°'], right: 0}]},
  questions: [
   {pts: 15, pen: 5, q: 'ทำไมคอร์ดแรกมักสั้นกว่า 20 ม.', opts: ['P.C. ไม่ตรงสถานีเต็ม', 'กล้องวัดไม่ถึง', 'เทปสั้น', 'เพื่อความปลอดภัย'], ans: 0},

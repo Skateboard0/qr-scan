@@ -370,9 +370,9 @@ return {
  exercise: {model: X, pen: 2, done: `p = ${f4(R.p)} ม./ก้าว · ${f2(R.Dp)} ม. · H ${f3(R.Hd)} ม. · ต่าง ${f2(R.diff)} ม. · 1 : ${Math.round(R.rel)}`,
   steps: [
    {t: 'ก้าวเฉลี่ยและความยาวก้าว', pts: 12, eq: '(78 + 80 + 79 + 79) / 4 = {av} ก้าว · p = 60.00 / 79.0 = {p} ม./ก้าว', ans: {av: R.avg, p: R.p}, tol: {p: .0006}},
-   {t: 'ระยะจากการนับก้าว', pts: 10, eq: '145 × 0.759 = {Dp} ม.', ans: {Dp: R.Dp}, tol: {Dp: .1}},
+   {t: 'ระยะจากการนับก้าว', pts: 10, eq: '145 × (60.00 / 79.0) = {Dp} ม. (ใช้ p ไม่ปัด ถ้าใช้ 0.759 ได้ 110.055)', ans: {Dp: R.Dp}, tol: {Dp: .1}},
    {t: 'ทอนระยะลาดเป็นระยะราบ', pts: 13, eq: 'H = √(25.000² − 0.85²) = {H} ม.', ans: {H: R.Hd}, tol: {H: .005}},
-   {t: 'เปรียบเทียบกับเทป', pts: 12, eq: 'ผลต่าง = 110.70 − 110.13 = {df} ม. · ความละเอียด 1 : {rl}', ans: {df: R.diff, rl: R.rel}, tol: {df: .011, rl: 2}},
+   {t: 'เปรียบเทียบกับเทป', pts: 12, eq: 'ผลต่าง = 110.70 − 110.127 = {df} ม. · ความละเอียด 1 : {rl} (ถ้าใช้ p = 0.759 ได้ 0.645 ม. · 1 : 172 ก็ถือว่าถูก)', ans: {df: R.diff, rl: R.rel}, tol: {df: .011, rl: 2}, alt: {df: [110.70 - 145 * .759], rl: [110.70 / (110.70 - 145 * .759)]}},
    {t: 'วิธีใดละเอียดกว่าสำหรับวางผังอาคาร', pts: 8, choice: ['นับก้าว เพราะเร็ว', 'เทปวัดระยะ เพราะละเอียดราว 1 : 1,000 ขึ้นไป ส่วนนับก้าวราว 1 : 200', 'ใช้ได้เท่ากัน', 'กะด้วยสายตา'], right: 1}]},
  questions: [
   {pts: 8, pen: 3, q: 'ข้อใดเป็นการดูแลเทปเหล็กที่ถูกต้อง', opts: ['ลากเทปบนถนนให้ตึง', 'เช็ดให้แห้ง ทาน้ำมันบาง ๆ ไม่เหยียบหรือให้รถทับ ม้วนเก็บเมื่อเลิกใช้', 'ปล่อยเปียกน้ำไว้', 'พับเทปให้หักเพื่อเก็บง่าย'], ans: 1},
@@ -494,7 +494,7 @@ function hud() {
   $('hScore').textContent = score(); $('hMiss').textContent = S.miss; $('hWho').textContent = S.who ? S.who.name : '–';
 }
 setInterval(() => { if (!S.t0) return; const t = Math.floor(((S.tEnd || Date.now()) - S.t0) / 1000); $('hTime').textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }, 1000);
-const num = v => parseFloat(String(v).replace(/,/g, ''));
+const num = v => { const t = String(v).trim().replace(/\s/g, '').replace(/[−–]/g, '-'); if (/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) return parseFloat(t.replace(/,/g, '')); if (/^[-+]?\d+,\d{1,2}$|^[-+]?\d+,\d{4,}$/.test(t)) return parseFloat(t.replace(',', '.')); return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN; };
 const near = (x, v, tol) => isFinite(x) && Math.abs(x - v) <= (tol != null ? tol : Math.max(.011, Math.abs(v) * .005));
 
 /* ---------- แผงขวา ---------- */
@@ -596,7 +596,7 @@ function stage2(el) {
       if (j === st.right) { b.classList.add('ok'); g.querySelectorAll('.opts button').forEach(x => x.disabled = true); pass(); }
       else { b.classList.add('bad'); b.disabled = true; miss('calc', X.pen); toast('ยังไม่ถูก', 'bad'); } });
     else $('xb' + i).onclick = () => { let ok = true;
-      Object.entries(st.ans).forEach(([id, v]) => { const e = $('x_' + id), good = near(num(e.value), v, st.tol && st.tol[id]); e.classList.toggle('ok', good); e.classList.toggle('bad', !good); ok = ok && good; });
+      Object.entries(st.ans).forEach(([id, v]) => { const e = $('x_' + id), x = num(e.value), tl = st.tol && st.tol[id], good = near(x, v, tl) || ((st.alt && st.alt[id]) || []).some(a => near(x, a, tl)); e.classList.toggle('ok', good); e.classList.toggle('bad', !good); ok = ok && good; });
       if (ok) { g.querySelectorAll('input').forEach(e => e.disabled = true); $('xb' + i).disabled = true; $('xm' + i).textContent = '✓ ถูกต้อง'; $('xm' + i).className = 'msg ok'; pass(); }
       else { miss('calc', X.pen); $('xm' + i).textContent = '✗ ช่องกรอบแดงยังไม่ถูก ' + (st.hint || ''); $('xm' + i).className = 'msg bad'; } };
   });
